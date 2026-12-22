@@ -21,6 +21,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 import xml.sax.saxutils as xml_utils
 from typing import Any
 
@@ -28,6 +29,23 @@ SITE_URL = "https://wav.pub/"
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)"
 MAX_HISTORY_ITEMS = 120
 BEIJING_TZ = dt.timezone(dt.timedelta(hours=8))
+DETAILS_VERSION = 2
+UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+CACHED_DETAIL_KEYS = (
+    "shownotes_html",
+    "highlights",
+    "chapters",
+    "show_rss",
+    "summary",
+    "audience",
+    "school",
+    "mentions",
+    "ads",
+    "notes_marks",
+    "transcript_url",
+    "details_version",
+    "shownotes_fetched",
+)
 
 MIME_OVERRIDES = {
     ".m4a": "audio/mp4",
@@ -148,6 +166,30 @@ def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
         cleaned,
         flags=re.I,
     )
+    # Ensure responsive images inside original show notes
+    def _enhance_img(match: re.Match[str]) -> str:
+        tag = match.group(0)
+        if "max-width" not in tag.lower():
+            if re.search(r'style\s*=', tag, re.I):
+                tag = re.sub(
+                    r'style=([\'"])(.*?)\1',
+                    lambda sm: f'style={sm.group(1)}{sm.group(2).rstrip(";")};max-width:100%;height:auto;{sm.group(1)}',
+                    tag,
+                    count=1,
+                    flags=re.I,
+                )
+            elif tag.endswith("/>"):
+                tag = tag[:-2] + ' style="max-width:100%;height:auto;" />'
+            else:
+                tag = tag[:-1] + ' style="max-width:100%;height:auto;">'
+        if "loading=" not in tag.lower():
+            if tag.endswith("/>"):
+                tag = tag[:-2] + ' loading="lazy" />'
+            else:
+                tag = tag[:-1] + ' loading="lazy">'
+        return tag
+
+    cleaned = re.sub(r"<img\b[^>]*>", _enhance_img, cleaned, flags=re.I)
     return cleaned.strip()
 
 
@@ -190,12 +232,65 @@ def extract_episode_details(page_html: str) -> dict[str, Any]:
                 at_sec = int(ch.get("at") or 0)
             except (TypeError, ValueError):
                 at_sec = 0
+            try:
+                end_raw = ch.get("end")
+                end_sec = int(float(end_raw)) if end_raw is not None else None
+            except (TypeError, ValueError):
+                end_sec = None
             chapters.append(
                 {
                     "at": str(ch.get("at_text") or "").strip(),
                     "at_sec": at_sec,
+                    "end_sec": end_sec,
                     "title": str(ch.get("title") or "").strip(),
                     "summary": str(ch.get("summary") or "").strip(),
+                }
+            )
+
+    audience_raw = node.get("audience") if isinstance(node.get("audience"), dict) else {}
+    audience = {
+        "line": str(audience_raw.get("line") or "").strip(),
+        "who": str(audience_raw.get("who") or "").strip(),
+    }
+
+    school_raw = node.get("school") if isinstance(node.get("school"), dict) else {}
+    school = {
+        "label": str(school_raw.get("label") or "").strip(),
+        "note": str(school_raw.get("note") or "").strip(),
+        "pct": school_raw.get("pct"),
+    }
+
+    mentions: list[dict[str, str]] = []
+    for m in node.get("mentions") or []:
+        if isinstance(m, dict) and m.get("name"):
+            mentions.append(
+                {
+                    "at": str(m.get("at_text") or "").strip(),
+                    "name": str(m.get("name") or "").strip(),
+                    "note": str(m.get("note") or "").strip(),
+                    "word": str(m.get("word") or "").strip(),
+                }
+            )
+
+    ads: list[dict[str, str]] = []
+    for ad in node.get("ads") or []:
+        if isinstance(ad, dict) and (ad.get("brand") or ad.get("summary")):
+            ads.append(
+                {
+                    "range": str(ad.get("range") or "").strip(),
+                    "phrase": str(ad.get("phrase") or "").strip(),
+                    "brand": str(ad.get("brand") or "").strip(),
+                    "summary": str(ad.get("summary") or "").strip(),
+                }
+            )
+
+    notes_marks: list[dict[str, str]] = []
+    for mk in node.get("notes_marks") or []:
+        if isinstance(mk, dict) and mk.get("label"):
+            notes_marks.append(
+                {
+                    "at": str(mk.get("at_text") or "").strip(),
+                    "label": str(mk.get("label") or "").strip(),
                 }
             )
 
@@ -208,8 +303,83 @@ def extract_episode_details(page_html: str) -> dict[str, Any]:
         "highlights": highlights,
         "chapters": chapters,
         "show_rss": show_rss,
+        "summary": str(node.get("summary") or "").strip(),
+        "audience": audience,
+        "school": school,
+        "mentions": mentions,
+        "ads": ads,
+        "notes_marks": notes_marks,
+        "details_version": DETAILS_VERSION,
         "shownotes_fetched": True,
     }
+
+
+def _is_uuid(value: Any) -> bool:
+    return bool(value and UUID_RE.match(str(value).strip()))
+
+
+def _proxy_rss_transcript_url(rss_url: str, ep_uuid: str, rss_cache: dict[str, str]) -> str:
+    """Resolve canonical WavPub transcript URL from a proxy.wavpub.com RSS feed."""
+    if rss_url in rss_cache:
+        return rss_cache[rss_url]
+    result = ""
+    try:
+        xml_text = fetch_html(rss_url, timeout=20)
+        root = ET.fromstring(xml_text)
+        ns = {
+            "podcast": "https://podcastindex.org/namespace/1.0",
+            "wavpub": "https://wav.pub/ns/1.0",
+        }
+        for item in root.findall("./channel/item"):
+            wg = item.findtext("wavpub:guid", namespaces=ns) or ""
+            if wg.strip() == ep_uuid:
+                tr = item.find("podcast:transcript", ns)
+                if tr is not None and tr.attrib.get("url"):
+                    result = tr.attrib["url"].strip()
+                    break
+        if not result:
+            pg = (root.findtext("./channel/podcast:guid", namespaces=ns) or "").strip()
+            if _is_uuid(pg):
+                result = f"https://wav.pub/feed/{pg}/transcripts/{ep_uuid}.vtt"
+    except Exception:
+        result = ""
+    rss_cache[rss_url] = result
+    return result
+
+
+def resolve_transcript_url(ep: dict[str, Any], rss_cache: dict[str, str] | None = None) -> str:
+    """Resolve official WavPub WebVTT transcript URL for an episode."""
+    if rss_cache is None:
+        rss_cache = {}
+    ep_uuid = str(ep.get("id") or "").strip()
+    if not _is_uuid(ep_uuid):
+        return ""
+
+    show_rss = str(ep.get("show_rss") or "").strip()
+    if "proxy.wavpub.com" in show_rss:
+        direct = _proxy_rss_transcript_url(show_rss, ep_uuid, rss_cache)
+        if direct.startswith("http"):
+            return direct
+
+    pub_slug = urllib.parse.urlparse(str(ep.get("podcast_url") or "")).path.rstrip("/").rsplit("/", 1)[-1]
+    pub_uuid = pub_slug if _is_uuid(pub_slug) else ""
+    if not pub_uuid:
+        return ""
+
+    candidate = f"https://wav.pub/feed/{pub_uuid}/transcripts/{ep_uuid}.vtt"
+    try:
+        req = urllib.request.Request(
+            candidate,
+            method="HEAD",
+            headers={"User-Agent": DEFAULT_USER_AGENT},
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if resp.status == 200 and "text/vtt" in ctype:
+                return candidate
+    except Exception:
+        return ""
+    return ""
 
 
 def enrich_with_shownotes(
@@ -217,10 +387,11 @@ def enrich_with_shownotes(
     delay_sec: float = 0.3,
     limit: int = 12,
 ) -> int:
-    """Fetch original show notes for episodes not yet cached. Returns count fetched."""
+    """Fetch original show notes, AI analysis fields, and transcript URL for episodes not yet cached."""
     fetched = 0
+    rss_cache: dict[str, str] = {}
     for ep in episodes:
-        if ep.get("shownotes_fetched"):
+        if ep.get("shownotes_fetched") and ep.get("details_version") == DETAILS_VERSION:
             continue
         url = ep.get("url") or ""
         if not url.startswith("http"):
@@ -234,6 +405,9 @@ def enrich_with_shownotes(
             details = extract_episode_details(ep_html)
             if details:
                 ep.update(details)
+                transcript = resolve_transcript_url(ep, rss_cache)
+                if transcript:
+                    ep["transcript_url"] = transcript
                 fetched += 1
         except Exception as exc:
             print(f"[warn] Failed to fetch shownotes for {url}: {exc}", file=sys.stderr)
@@ -502,7 +676,7 @@ def merge_episodes(
             merged = dict(item)
             if existing.get("discovered_at"):
                 merged["discovered_at"] = existing["discovered_at"]
-            for cached_key in ("shownotes_html", "highlights", "chapters", "show_rss", "shownotes_fetched"):
+            for cached_key in CACHED_DETAIL_KEYS:
                 if cached_key in existing:
                     merged[cached_key] = existing[cached_key]
             by_id[eid] = merged
@@ -521,10 +695,12 @@ def build_item_html(ep: dict[str, Any]) -> str:
     parts: list[str] = []
     if ep.get("cover"):
         parts.append(
-            f'<p><img src="{html_lib.escape(ep["cover"], quote=True)}" alt="" style="max-width:320px;border-radius:8px;" /></p>'
+            f'<p><img src="{html_lib.escape(ep["cover"], quote=True)}" alt="{html_lib.escape(ep.get("podcast_title") or "封面", quote=True)}" style="max-width:320px;height:auto;border-radius:8px;" /></p>'
         )
 
     header_bits = []
+    if ep.get("is_hero"):
+        header_bits.append("<strong>今日首推</strong>")
     if ep.get("podcast_title"):
         if ep.get("podcast_url"):
             header_bits.append(
@@ -538,22 +714,27 @@ def build_item_html(ep: dict[str, Any]) -> str:
         header_bits.append(html_lib.escape(ep["dur_text"]))
     if ep.get("category"):
         header_bits.append(f'分类：{html_lib.escape(ep["category"])}')
-    if ep.get("is_hero"):
-        header_bits.insert(0, "<strong>今日首推</strong>")
     if header_bits:
         parts.append("<p>" + " · ".join(header_bits) + "</p>")
 
+    # 1. Original show notes from the podcast itself (text, images, links preserved)
+    parts.append("<hr/><h2>原节目 Shownotes</h2>")
+    if ep.get("shownotes_html"):
+        parts.append(ep["shownotes_html"])
+    else:
+        parts.append("<p><em>原节目未提供文字 Shownotes。</em></p>")
+
+    # 2. WavPub AI recommendation and analysis (clearly separated from original notes)
+    parts.append("<hr/><h2>声湃 AI 推荐与精读</h2>")
+    parts.append("<p><em>以下内容由声湃（wav.pub）AI 生成，供发现与速览参考，非原节目 Shownotes。</em></p>")
+
     if ep.get("why"):
+        parts.append("<h3>推荐理由</h3>")
         parts.append(f"<p>{html_lib.escape(ep['why'])}</p>")
 
-    if ep.get("dims"):
-        parts.append(
-            "<p><strong>入选亮点：</strong>" + html_lib.escape(" / ".join(ep["dims"])) + "</p>"
-        )
-
-    if ep.get("facts"):
-        li = "".join(f"<li>{html_lib.escape(f)}</li>" for f in ep["facts"])
-        parts.append(f"<ul>{li}</ul>")
+    if ep.get("summary"):
+        parts.append("<h3>AI 内容概要</h3>")
+        parts.append(f"<p>{html_lib.escape(ep['summary'])}</p>")
 
     highlights = ep.get("highlights") or []
     if highlights:
@@ -565,25 +746,10 @@ def build_item_html(ep: dict[str, Any]) -> str:
             text = html_lib.escape(h.get("text") or "")
             h_items.append(f"<li><strong>{label}：</strong>{text}</li>")
         if h_items:
-            parts.append("<h3>本期亮点</h3><ul>" + "".join(h_items) + "</ul>")
+            parts.append("<h3>本期看点</h3><ul>" + "".join(h_items) + "</ul>")
 
-    if ep.get("shownotes_html"):
-        parts.append("<hr/><h3>原节目 Shownotes</h3>")
-        parts.append(ep["shownotes_html"])
-    elif ep.get("chapters"):
-        ch_items = []
-        for ch in ep["chapters"]:
-            if not isinstance(ch, dict) or not ch.get("title"):
-                continue
-            at = f"{html_lib.escape(ch['at'])} " if ch.get("at") else ""
-            title = html_lib.escape(ch["title"])
-            summary = f" — {html_lib.escape(ch['summary'])}" if ch.get("summary") else ""
-            ch_items.append(f"<li>{at}{title}{summary}</li>")
-        if ch_items:
-            parts.append("<hr/><h3>章节概要</h3><ul>" + "".join(ch_items) + "</ul>")
-
-    # Plain-text chapter timestamps (no external <a> links) so podcast clients
-    # auto-detect them and seek inside the current episode player.
+    # Plain-text chapter timeline (no external <a> links) so podcast clients
+    # auto-detect timestamps and seek inside the current episode player.
     ch_lines = []
     for ch in ep.get("chapters") or []:
         if not isinstance(ch, dict) or not ch.get("title"):
@@ -594,7 +760,63 @@ def build_item_html(ep: dict[str, Any]) -> str:
         prefix = f"{html_lib.escape(at_text)} " if at_text else ""
         ch_lines.append(f"<li>{prefix}{title_html}{summary_html}</li>")
     if ch_lines:
-        parts.append("<hr/><h3>章节时间线</h3><ul>" + "".join(ch_lines) + "</ul>")
+        parts.append("<h3>章节时间线</h3><ul>" + "".join(ch_lines) + "</ul>")
+
+    # WavPub audience / style / facts / ads
+    profile_items: list[str] = []
+    audience = ep.get("audience") if isinstance(ep.get("audience"), dict) else {}
+    aud_line = str(audience.get("line") or "").strip()
+    aud_who = str(audience.get("who") or "").strip()
+    if aud_line or aud_who:
+        aud_text = aud_line
+        if aud_who:
+            aud_text = f"{aud_text}；{aud_who}" if aud_text else aud_who
+        profile_items.append(f"<li><strong>受众画像：</strong>{html_lib.escape(aud_text)}</li>")
+    school = ep.get("school") if isinstance(ep.get("school"), dict) else {}
+    school_label = str(school.get("label") or "").strip()
+    for fact in ep.get("facts") or []:
+        fact_text = str(fact).strip()
+        if not fact_text:
+            continue
+        if aud_line and fact_text == aud_line:
+            continue
+        if school_label and fact_text.startswith("风格："):
+            continue
+        profile_items.append(f"<li>{html_lib.escape(fact_text)}</li>")
+    if ep.get("dims"):
+        profile_items.append(
+            f"<li><strong>入选维度：</strong>{html_lib.escape(' / '.join(ep['dims']))}</li>"
+        )
+    if school_label:
+        pct = f"（{school.get('pct')}%）" if school.get("pct") is not None else ""
+        note = f"：{html_lib.escape(school['note'])}" if school.get("note") else ""
+        profile_items.append(
+            f"<li><strong>节目风格：</strong>{html_lib.escape(school_label)}{pct}{note}</li>"
+        )
+    for ad in ep.get("ads") or []:
+        if not isinstance(ad, dict):
+            continue
+        ad_bits = [str(b).strip() for b in (ad.get("range"), ad.get("phrase"), ad.get("brand")) if b]
+        ad_text = " · ".join(html_lib.escape(b) for b in ad_bits)
+        ad_sum = f" — {html_lib.escape(ad['summary'])}" if ad.get("summary") else ""
+        if ad_text or ad_sum:
+            profile_items.append(f"<li><strong>商业合作：</strong>{ad_text}{ad_sum}</li>")
+    if profile_items:
+        parts.append("<h3>声湃画像与参考</h3><ul>" + "".join(profile_items) + "</ul>")
+
+    mentions = ep.get("mentions") or []
+    if mentions:
+        m_items = []
+        for m in mentions[:12]:
+            if not isinstance(m, dict) or not m.get("name"):
+                continue
+            at = f"{html_lib.escape(str(m['at']))} " if m.get("at") else ""
+            name = f"<strong>{html_lib.escape(str(m['name']))}</strong>"
+            word = f"（{html_lib.escape(str(m['word']))}）" if m.get("word") else ""
+            note = f" — {html_lib.escape(str(m['note']))}" if m.get("note") else ""
+            m_items.append(f"<li>{at}{name}{word}{note}</li>")
+        if m_items:
+            parts.append("<h3>AI 提到的人物与品牌</h3><ul>" + "".join(m_items) + "</ul>")
 
     links = [f'<a href="{html_lib.escape(ep["url"], quote=True)}">在声湃查看详情与文字精读</a>']
     if ep.get("platform_url") and ep.get("platform_label"):
@@ -605,8 +827,20 @@ def build_item_html(ep: dict[str, Any]) -> str:
         links.append(
             f'<a href="{html_lib.escape(ep["show_rss"], quote=True)}">原节目 RSS</a>'
         )
-    parts.append("<hr/><p>" + " | ".join(links) + "</p>")
+    if ep.get("transcript_url"):
+        links.append(
+            f'<a href="{html_lib.escape(ep["transcript_url"], quote=True)}">WebVTT 逐字稿</a>'
+        )
+    parts.append("<hr/><h2>相关链接</h2><p>" + " | ".join(links) + "</p>")
     return "\n".join(parts)
+
+
+def build_subtitle(ep: dict[str, Any]) -> str:
+    text = str(ep.get("why") or ep.get("summary") or "").strip()
+    text = re.sub(r"\s+", " ", text)
+    if len(text) > 120:
+        return text[:119].rstrip("，。；、,.; ") + "…"
+    return text
 
 
 def build_plain_summary(ep: dict[str, Any]) -> str:
@@ -615,7 +849,9 @@ def build_plain_summary(ep: dict[str, Any]) -> str:
         bits.append(f"【{ep['podcast_title']}】")
     if ep.get("why"):
         bits.append(ep["why"])
-    elif ep.get("pub_date_orig"):
+    if ep.get("summary"):
+        bits.append(ep["summary"])
+    elif ep.get("pub_date_orig") and not ep.get("why"):
         bits.append(f"发布日期：{ep['pub_date_orig']}")
     return " ".join(bits)
 
@@ -643,6 +879,11 @@ def write_chapters_json(
                 "startTime": chapter_start_seconds(ch),
                 "title": ch["title"],
             }
+            if ch.get("end_sec") is not None:
+                try:
+                    entry["endTime"] = int(ch["end_sec"])
+                except (TypeError, ValueError):
+                    pass
             if ep.get("cover"):
                 entry["img"] = ep["cover"]
             if ch.get("summary"):
@@ -689,9 +930,11 @@ def render_rss(
         f"    <link>{xml_utils.escape(channel_link)}</link>",
         f"    <description>{xml_utils.escape(channel_desc)}</description>",
         "    <language>zh-CN</language>",
+        "    <copyright><![CDATA[原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。]]></copyright>",
         f"    <lastBuildDate>{xml_utils.escape(last_build)}</lastBuildDate>",
         "    <generator>wavpub-discover-rss</generator>",
         "    <itunes:author>声湃 WavPub (非官方聚合)</itunes:author>",
+        "    <itunes:type>episodic</itunes:type>",
         f"    <itunes:summary>{xml_utils.escape(channel_desc)}</itunes:summary>",
         "    <itunes:explicit>false</itunes:explicit>",
         '    <itunes:category text="Technology"/>',
@@ -719,6 +962,7 @@ def render_rss(
         pub_rfc822 = email.utils.format_datetime(pub_dt)
         desc_html = build_item_html(ep)
         summary = build_plain_summary(ep)
+        subtitle = build_subtitle(ep)
         dur_str = format_duration(ep.get("duration_sec"))
 
         lines.append("    <item>")
@@ -730,6 +974,8 @@ def render_rss(
         lines.append(f"      <content:encoded>{wrap_cdata(desc_html)}</content:encoded>")
         if ep.get("podcast_title"):
             lines.append(f"      <itunes:author>{xml_utils.escape(ep['podcast_title'])}</itunes:author>")
+        if subtitle:
+            lines.append(f"      <itunes:subtitle>{xml_utils.escape(subtitle)}</itunes:subtitle>")
         if summary:
             lines.append(f"      <itunes:summary>{xml_utils.escape(summary)}</itunes:summary>")
         if ep.get("category"):
@@ -757,6 +1003,11 @@ def render_rss(
                 lines.append(
                     f'      <podcast:chapters url="{ch_url}" type="application/json+chapters"/>'
                 )
+        if ep.get("transcript_url"):
+            esc_tr = xml_utils.escape(ep["transcript_url"], {'"': "&quot;"})
+            lines.append(
+                f'      <podcast:transcript url="{esc_tr}" type="text/vtt" language="zh-CN" rel="captions"/>'
+            )
         if ep.get("audio_url"):
             esc_audio = xml_utils.escape(ep["audio_url"], {'"': "&quot;"})
             audio_type = xml_utils.escape(ep.get("audio_type") or "audio/mp4", {'"': "&quot;"})

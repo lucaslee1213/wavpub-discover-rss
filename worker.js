@@ -9,6 +9,23 @@
 const SITE_URL = "https://wav.pub/";
 const CACHE_TTL_SECONDS = 3600;
 const MAX_ITEMS = 120;
+const DETAILS_VERSION = 2;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const CACHED_DETAIL_KEYS = [
+  "shownotes_html",
+  "highlights",
+  "chapters",
+  "show_rss",
+  "summary",
+  "audience",
+  "school",
+  "mentions",
+  "ads",
+  "notes_marks",
+  "transcript_url",
+  "details_version",
+  "shownotes_fetched",
+];
 const SPECIAL_WRAPPERS = new Set(["Reactive", "ShallowReactive", "Ref", "ShallowRef", "Set", "Date", "URL"]);
 
 export default {
@@ -30,6 +47,9 @@ export default {
         .filter((c) => c && c.title)
         .map((c) => {
           const item = { startTime: chapterStartSec(c), title: c.title };
+          if (c.end_sec !== undefined && c.end_sec !== null && Number.isFinite(Number(c.end_sec))) {
+            item.endTime = Math.floor(Number(c.end_sec));
+          }
           if (target.cover) item.img = target.cover;
           if (c.summary) item.summary = c.summary;
           return item;
@@ -307,7 +327,7 @@ function mergeEpisodes(fresh, history, maxItems) {
     if (prev) {
       const merged = { ...item };
       if (prev.discovered_at) merged.discovered_at = prev.discovered_at;
-      for (const k of ["shownotes_html", "highlights", "chapters", "show_rss", "shownotes_fetched"]) {
+      for (const k of CACHED_DETAIL_KEYS) {
         if (k in prev) merged[k] = prev[k];
       }
       byId.set(String(item.id), merged);
@@ -327,6 +347,24 @@ function cleanNotesHtml(rawHtml) {
   cleaned = cleaned.replace(/<button\b[^>]*>([\s\S]*?)<\/button>/gi, (_m, inner) => inner.trim() || "");
   cleaned = cleaned.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
   cleaned = cleaned.replace(/(href|src)=(["'])(\/[^"']*)\2/gi, (_m, attr, q, p) => `${attr}=${q}${absUrl(p)}${q}`);
+  cleaned = cleaned.replace(/<img\b[^>]*>/gi, (tag) => {
+    let out = tag;
+    if (!/max-width/i.test(out)) {
+      if (/style\s*=/i.test(out)) {
+        out = out.replace(/style=(["'])(.*?)\1/i, (_m, q, val) => `style=${q}${String(val).replace(/;+$/, "")};max-width:100%;height:auto;${q}`);
+      } else if (out.endsWith("/>")) {
+        out = out.slice(0, -2) + ' style="max-width:100%;height:auto;" />';
+      } else {
+        out = out.slice(0, -1) + ' style="max-width:100%;height:auto;">';
+      }
+    }
+    if (!/loading=/i.test(out)) {
+      out = out.endsWith("/>")
+        ? out.slice(0, -2) + ' loading="lazy" />'
+        : out.slice(0, -1) + ' loading="lazy">';
+    }
+    return out;
+  });
   return cleaned.trim();
 }
 
@@ -356,9 +394,46 @@ function extractEpisodeDetails(pageHtml) {
           .map((c) => ({
             at: String(c.at_text || "").trim(),
             at_sec: Number.isFinite(c.at) ? Math.floor(Number(c.at)) : 0,
+            end_sec: c.end !== undefined && c.end !== null && Number.isFinite(Number(c.end)) ? Math.floor(Number(c.end)) : null,
             title: String(c.title || "").trim(),
             summary: String(c.summary || "").trim(),
           }))
+      : [];
+    const audRaw = node.audience && typeof node.audience === "object" ? node.audience : {};
+    const audience = {
+      line: String(audRaw.line || "").trim(),
+      who: String(audRaw.who || "").trim(),
+    };
+    const schoolRaw = node.school && typeof node.school === "object" ? node.school : {};
+    const school = {
+      label: String(schoolRaw.label || "").trim(),
+      note: String(schoolRaw.note || "").trim(),
+      pct: schoolRaw.pct !== undefined ? schoolRaw.pct : null,
+    };
+    const mentions = Array.isArray(node.mentions)
+      ? node.mentions
+          .filter((x) => x && x.name)
+          .map((x) => ({
+            at: String(x.at_text || "").trim(),
+            name: String(x.name || "").trim(),
+            note: String(x.note || "").trim(),
+            word: String(x.word || "").trim(),
+          }))
+      : [];
+    const ads = Array.isArray(node.ads)
+      ? node.ads
+          .filter((x) => x && (x.brand || x.summary))
+          .map((x) => ({
+            range: String(x.range || "").trim(),
+            phrase: String(x.phrase || "").trim(),
+            brand: String(x.brand || "").trim(),
+            summary: String(x.summary || "").trim(),
+          }))
+      : [];
+    const notes_marks = Array.isArray(node.notes_marks)
+      ? node.notes_marks
+          .filter((x) => x && x.label)
+          .map((x) => ({ at: String(x.at_text || "").trim(), label: String(x.label || "").trim() }))
       : [];
     const podcastInfo = node.podcast && typeof node.podcast === "object" ? node.podcast : {};
     const whereInfo = node.where && typeof node.where === "object" ? node.where : {};
@@ -367,6 +442,13 @@ function extractEpisodeDetails(pageHtml) {
       highlights,
       chapters,
       show_rss: String(podcastInfo.rss || whereInfo.rss || "").trim(),
+      summary: String(node.summary || "").trim(),
+      audience,
+      school,
+      mentions,
+      ads,
+      notes_marks,
+      details_version: DETAILS_VERSION,
       shownotes_fetched: true,
     };
   } catch (_err) {
@@ -374,10 +456,66 @@ function extractEpisodeDetails(pageHtml) {
   }
 }
 
+function isUuid(val) {
+  return Boolean(val && UUID_RE.test(String(val).trim()));
+}
+
+async function resolveTranscriptUrl(ep, rssCache) {
+  const epUuid = String(ep.id || "").trim();
+  if (!isUuid(epUuid)) return "";
+  const showRss = String(ep.show_rss || "").trim();
+  if (showRss.includes("proxy.wavpub.com")) {
+    if (!rssCache.has(showRss)) {
+      try {
+        const rssResp = await fetch(showRss, { headers: { "User-Agent": "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)" } });
+        rssCache.set(showRss, rssResp.ok ? await rssResp.text() : "");
+      } catch (_err) {
+        rssCache.set(showRss, "");
+      }
+    }
+    const xml = rssCache.get(showRss) || "";
+    if (xml) {
+      // Match item block containing this episode uuid and pull podcast:transcript url
+      const itemBlocks = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+      for (const block of itemBlocks) {
+        if (block.includes(epUuid)) {
+          const tr = block.match(/<podcast:transcript\b[^>]*\burl=["']([^"']+)["']/i);
+          if (tr && tr[1]) return tr[1].trim();
+        }
+      }
+      const pg = xml.match(/<podcast:guid>([^<]+)<\/podcast:guid>/i);
+      if (pg && isUuid(pg[1])) {
+        return `https://wav.pub/feed/${pg[1].trim()}/transcripts/${epUuid}.vtt`;
+      }
+    }
+  }
+  let pubSlug = "";
+  try {
+    const p = new URL(String(ep.podcast_url || "")).pathname.replace(/\/+$/, "");
+    pubSlug = p.split("/").pop() || "";
+  } catch (_err) {
+    pubSlug = "";
+  }
+  if (!isUuid(pubSlug)) return "";
+  const candidate = `https://wav.pub/feed/${pubSlug}/transcripts/${epUuid}.vtt`;
+  try {
+    const hr = await fetch(candidate, {
+      method: "HEAD",
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)" },
+    });
+    const ct = String(hr.headers.get("Content-Type") || "").toLowerCase();
+    if (hr.ok && ct.includes("text/vtt")) return candidate;
+  } catch (_err) {
+    return "";
+  }
+  return "";
+}
+
 async function enrichWithShownotes(episodes, limit = 8) {
   let fetched = 0;
+  const rssCache = new Map();
   for (const ep of episodes) {
-    if (ep.shownotes_fetched) continue;
+    if (ep.shownotes_fetched && ep.details_version === DETAILS_VERSION) continue;
     if (!ep.url || !ep.url.startsWith("http")) continue;
     if (fetched >= limit) break;
     try {
@@ -392,6 +530,8 @@ async function enrichWithShownotes(episodes, limit = 8) {
       const details = extractEpisodeDetails(await r.text());
       if (details) {
         Object.assign(ep, details);
+        const transcriptUrl = await resolveTranscriptUrl(ep, rssCache);
+        if (transcriptUrl) ep.transcript_url = transcriptUrl;
         fetched += 1;
       }
     } catch (_err) {
@@ -450,7 +590,9 @@ function episodeSlug(ep) {
 function buildItemHtml(ep) {
   const parts = [];
   if (ep.cover) {
-    parts.push(`<p><img src="${escXml(ep.cover)}" alt="" style="max-width:320px;border-radius:8px;" /></p>`);
+    parts.push(
+      `<p><img src="${escXml(ep.cover)}" alt="${escXml(ep.podcast_title || "封面")}" style="max-width:320px;height:auto;border-radius:8px;" /></p>`
+    );
   }
   const bits = [];
   if (ep.is_hero) bits.push("<strong>今日首推</strong>");
@@ -461,31 +603,30 @@ function buildItemHtml(ep) {
   if (ep.dur_text) bits.push(escXml(ep.dur_text));
   if (ep.category) bits.push(`分类：${escXml(ep.category)}`);
   if (bits.length) parts.push(`<p>${bits.join(" · ")}</p>`);
-  if (ep.why) parts.push(`<p>${escXml(ep.why)}</p>`);
-  if (ep.dims && ep.dims.length) parts.push(`<p><strong>入选亮点：</strong>${escXml(ep.dims.join(" / "))}</p>`);
-  if (ep.facts && ep.facts.length) {
-    parts.push(`<ul>${ep.facts.map((f) => `<li>${escXml(f)}</li>`).join("")}</ul>`);
+
+  // 1. Original show notes (text, images, links from the podcast itself)
+  parts.push(`<hr/><h2>原节目 Shownotes</h2>`);
+  if (ep.shownotes_html) {
+    parts.push(ep.shownotes_html);
+  } else {
+    parts.push(`<p><em>原节目未提供文字 Shownotes。</em></p>`);
   }
+
+  // 2. WavPub AI recommendation and analysis (clearly separated)
+  parts.push(`<hr/><h2>声湃 AI 推荐与精读</h2>`);
+  parts.push(`<p><em>以下内容由声湃（wav.pub）AI 生成，供发现与速览参考，非原节目 Shownotes。</em></p>`);
+
+  if (ep.why) parts.push(`<h3>推荐理由</h3><p>${escXml(ep.why)}</p>`);
+  if (ep.summary) parts.push(`<h3>AI 内容概要</h3><p>${escXml(ep.summary)}</p>`);
+
   if (ep.highlights && ep.highlights.length) {
     const hItems = ep.highlights
       .filter((h) => h && h.text)
       .map((h) => `<li><strong>${escXml(h.label || "亮点")}：</strong>${escXml(h.text)}</li>`);
-    if (hItems.length) parts.push(`<h3>本期亮点</h3><ul>${hItems.join("")}</ul>`);
+    if (hItems.length) parts.push(`<h3>本期看点</h3><ul>${hItems.join("")}</ul>`);
   }
-  if (ep.shownotes_html) {
-    parts.push(`<hr/><h3>原节目 Shownotes</h3>`);
-    parts.push(ep.shownotes_html);
-  } else if (ep.chapters && ep.chapters.length) {
-    const chItems = ep.chapters
-      .filter((c) => c && c.title)
-      .map((c) => {
-        const at = c.at ? `${escXml(c.at)} ` : "";
-        const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
-        return `<li>${at}${escXml(c.title)}${sum}</li>`;
-      });
-    if (chItems.length) parts.push(`<hr/><h3>章节概要</h3><ul>${chItems.join("")}</ul>`);
-  }
-  // Plain-text chapter timestamps (no external <a> links) so podcast clients auto-link and seek in-app.
+
+  // Plain-text chapter timestamps so podcast clients auto-link and seek in-app
   if (ep.chapters && ep.chapters.length) {
     const chLines = ep.chapters
       .filter((c) => c && c.title)
@@ -494,8 +635,57 @@ function buildItemHtml(ep) {
         const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
         return `<li>${at}${escXml(c.title)}${sum}</li>`;
       });
-    parts.push(`<hr/><h3>章节时间线</h3><ul>${chLines.join("")}</ul>`);
+    if (chLines.length) parts.push(`<h3>章节时间线</h3><ul>${chLines.join("")}</ul>`);
   }
+
+  const profileItems = [];
+  const aud = ep.audience && typeof ep.audience === "object" ? ep.audience : {};
+  const audLine = String(aud.line || "").trim();
+  const audWho = String(aud.who || "").trim();
+  if (audLine || audWho) {
+    const audText = audLine && audWho ? `${audLine}；${audWho}` : audLine || audWho;
+    profileItems.push(`<li><strong>受众画像：</strong>${escXml(audText)}</li>`);
+  }
+  const sch = ep.school && typeof ep.school === "object" ? ep.school : {};
+  const schLabel = String(sch.label || "").trim();
+  for (const f of ep.facts || []) {
+    const ft = String(f || "").trim();
+    if (!ft) continue;
+    if (audLine && ft === audLine) continue;
+    if (schLabel && ft.startsWith("风格：")) continue;
+    profileItems.push(`<li>${escXml(ft)}</li>`);
+  }
+  if (ep.dims && ep.dims.length) {
+    profileItems.push(`<li><strong>入选维度：</strong>${escXml(ep.dims.join(" / "))}</li>`);
+  }
+  if (schLabel) {
+    const pct = sch.pct !== undefined && sch.pct !== null ? `（${sch.pct}%）` : "";
+    const note = sch.note ? `：${escXml(sch.note)}` : "";
+    profileItems.push(`<li><strong>节目风格：</strong>${escXml(schLabel)}${pct}${note}</li>`);
+  }
+  for (const ad of ep.ads || []) {
+    if (!ad || typeof ad !== "object") continue;
+    const adBits = [ad.range, ad.phrase, ad.brand].map((x) => String(x || "").trim()).filter(Boolean);
+    const adText = adBits.map((x) => escXml(x)).join(" · ");
+    const adSum = ad.summary ? ` — ${escXml(ad.summary)}` : "";
+    if (adText || adSum) profileItems.push(`<li><strong>商业合作：</strong>${adText}${adSum}</li>`);
+  }
+  if (profileItems.length) parts.push(`<h3>声湃画像与参考</h3><ul>${profileItems.join("")}</ul>`);
+
+  if (ep.mentions && ep.mentions.length) {
+    const mItems = ep.mentions
+      .filter((m) => m && m.name)
+      .slice(0, 12)
+      .map((m) => {
+        const at = m.at ? `${escXml(m.at)} ` : "";
+        const name = `<strong>${escXml(m.name)}</strong>`;
+        const word = m.word ? `（${escXml(m.word)}）` : "";
+        const note = m.note ? ` — ${escXml(m.note)}` : "";
+        return `<li>${at}${name}${word}${note}</li>`;
+      });
+    if (mItems.length) parts.push(`<h3>AI 提到的人物与品牌</h3><ul>${mItems.join("")}</ul>`);
+  }
+
   const links = [`<a href="${escXml(ep.url)}">在声湃查看详情与文字精读</a>`];
   if (ep.platform_url && ep.platform_label) {
     links.push(`<a href="${escXml(ep.platform_url)}">前往${escXml(ep.platform_label)}收听</a>`);
@@ -503,8 +693,17 @@ function buildItemHtml(ep) {
   if (ep.show_rss) {
     links.push(`<a href="${escXml(ep.show_rss)}">原节目 RSS</a>`);
   }
-  parts.push(`<hr/><p>${links.join(" | ")}</p>`);
+  if (ep.transcript_url) {
+    links.push(`<a href="${escXml(ep.transcript_url)}">WebVTT 逐字稿</a>`);
+  }
+  parts.push(`<hr/><h2>相关链接</h2><p>${links.join(" | ")}</p>`);
   return parts.join("\n");
+}
+
+function buildSubtitle(ep) {
+  const text = String(ep.why || ep.summary || "").trim().replace(/\s+/g, " ");
+  if (text.length > 120) return text.slice(0, 119).replace(/[，。；、,.;\s]+$/g, "") + "…";
+  return text;
 }
 
 function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
@@ -527,9 +726,11 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
     `    <link>${escXml(link)}</link>`,
     `    <description>${escXml(desc)}</description>`,
     "    <language>zh-CN</language>",
+    "    <copyright>原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。</copyright>",
     `    <lastBuildDate>${escXml(lastBuild)}</lastBuildDate>`,
     "    <generator>wavpub-discover-rss-worker</generator>",
     "    <itunes:author>声湃 WavPub (非官方聚合)</itunes:author>",
+    "    <itunes:type>episodic</itunes:type>",
     `    <itunes:summary>${escXml(desc)}</itunes:summary>`,
     "    <itunes:explicit>false</itunes:explicit>",
     '    <itunes:category text="Technology"/>',
@@ -548,7 +749,8 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
     const itemTitle = ep.podcast_title ? `${ep.title} — ${ep.podcast_title}` : ep.title;
     const pubDate = new Date(Date.parse(ep.discovered_at || ep.pub_date_orig) || Date.now()).toUTCString();
     const html = buildItemHtml(ep);
-    const summary = [ep.podcast_title ? `【${ep.podcast_title}】` : "", ep.why || ""].filter(Boolean).join(" ");
+    const summary = [ep.podcast_title ? `【${ep.podcast_title}】` : "", ep.why || "", ep.summary || ""].filter(Boolean).join(" ");
+    const subtitle = buildSubtitle(ep);
     const dur = formatDuration(ep.duration_sec);
 
     out.push("    <item>");
@@ -559,6 +761,7 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
     out.push(`      <description>${cdata(html)}</description>`);
     out.push(`      <content:encoded>${cdata(html)}</content:encoded>`);
     if (ep.podcast_title) out.push(`      <itunes:author>${escXml(ep.podcast_title)}</itunes:author>`);
+    if (subtitle) out.push(`      <itunes:subtitle>${escXml(subtitle)}</itunes:subtitle>`);
     if (summary) out.push(`      <itunes:summary>${escXml(summary)}</itunes:summary>`);
     if (ep.category) out.push(`      <category>${escXml(ep.category)}</category>`);
     if (ep.cover) out.push(`      <itunes:image href="${escXml(ep.cover)}"/>`);
@@ -583,6 +786,9 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
     }
     if (ep.audio_url) {
       out.push(`      <enclosure url="${escXml(ep.audio_url)}" length="0" type="${escXml(ep.audio_type || "audio/mp4")}"/>`);
+    }
+    if (ep.transcript_url) {
+      out.push(`      <podcast:transcript url="${escXml(ep.transcript_url)}" type="text/vtt" language="zh-CN" rel="captions"/>`);
     }
     out.push("    </item>");
   }
