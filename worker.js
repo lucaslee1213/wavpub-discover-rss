@@ -51,10 +51,15 @@ export default {
         const stored = await env.HISTORY_KV.get("episodes", { type: "json" });
         const history = Array.isArray(stored) ? stored : [];
         episodes = mergeEpisodes(freshEpisodes, history, MAX_ITEMS);
-        ctx.waitUntil(env.HISTORY_KV.put("episodes", JSON.stringify(episodes)));
       } catch (_err) {
         episodes = freshEpisodes;
       }
+    }
+
+    // Fetch original show notes for episodes not yet cached (up to 8 per run)
+    const enrichedCount = await enrichWithShownotes(episodes, 8);
+    if (env && env.HISTORY_KV && enrichedCount > 0) {
+      ctx.waitUntil(env.HISTORY_KV.put("episodes", JSON.stringify(episodes)));
     }
 
     const selfUrl = reqUrl.origin + "/feed.xml";
@@ -99,9 +104,14 @@ function decodeNuxtArray(arr) {
     return val;
   }
 
+  return { resolve };
+}
+
+function extractHomeFromNuxt(arr) {
+  const { resolve } = decodeNuxtArray(arr);
   for (const item of arr) {
     if (item && typeof item === "object" && !Array.isArray(item) && "hero" in item && "discover" in item) {
-      return resolve(item);
+      return resolve(item, new Set());
     }
   }
   return null;
@@ -175,7 +185,7 @@ function extractDiscover(pageHtml) {
     try {
       const arr = JSON.parse(m[1]);
       if (Array.isArray(arr)) {
-        const home = decodeNuxtArray(arr);
+        const home = extractHomeFromNuxt(arr);
         if (home && typeof home === "object") {
           const site = home.site && typeof home.site === "object" ? home.site : {};
           const parsedTime = Date.parse(site.generated_at || "");
@@ -260,11 +270,103 @@ function mergeEpisodes(fresh, history, maxItems) {
   }
   for (const item of fresh) {
     const prev = byId.get(String(item.id));
-    byId.set(String(item.id), prev && prev.discovered_at ? { ...item, discovered_at: prev.discovered_at } : item);
+    if (prev) {
+      const merged = { ...item };
+      if (prev.discovered_at) merged.discovered_at = prev.discovered_at;
+      for (const k of ["shownotes_html", "highlights", "chapters", "show_rss", "shownotes_fetched"]) {
+        if (k in prev) merged[k] = prev[k];
+      }
+      byId.set(String(item.id), merged);
+    } else {
+      byId.set(String(item.id), item);
+    }
   }
   return [...byId.values()]
     .sort((a, b) => (Date.parse(b.discovered_at || b.pub_date_orig) || 0) - (Date.parse(a.discovered_at || a.pub_date_orig) || 0))
     .slice(0, maxItems);
+}
+
+function cleanNotesHtml(rawHtml) {
+  if (!rawHtml) return "";
+  let cleaned = String(rawHtml);
+  cleaned = cleaned.replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  cleaned = cleaned.replace(/<button\b[^>]*>([\s\S]*?)<\/button>/gi, (_m, inner) => {
+    const text = inner.trim();
+    return text ? `<strong>${text}</strong>` : "";
+  });
+  cleaned = cleaned.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  cleaned = cleaned.replace(/(href|src)=(["'])(\/[^"']*)\2/gi, (_m, attr, q, p) => `${attr}=${q}${absUrl(p)}${q}`);
+  return cleaned.trim();
+}
+
+function extractEpisodeDetails(pageHtml) {
+  const m = pageHtml.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i);
+  if (!m) return null;
+  try {
+    const arr = JSON.parse(m[1]);
+    if (!Array.isArray(arr)) return null;
+    const { resolve } = decodeNuxtArray(arr);
+    let node = null;
+    for (const item of arr) {
+      if (item && typeof item === "object" && !Array.isArray(item) && "notes_html" in item && "episode" in item) {
+        node = resolve(item, new Set());
+        break;
+      }
+    }
+    if (!node || typeof node !== "object") return null;
+    const highlights = Array.isArray(node.highlights)
+      ? node.highlights
+          .filter((h) => h && h.text)
+          .map((h) => ({ label: String(h.label || "").trim(), text: String(h.text || "").trim() }))
+      : [];
+    const chapters = Array.isArray(node.chapters)
+      ? node.chapters
+          .filter((c) => c && c.title)
+          .map((c) => ({
+            at: String(c.at_text || "").trim(),
+            title: String(c.title || "").trim(),
+            summary: String(c.summary || "").trim(),
+          }))
+      : [];
+    const podcastInfo = node.podcast && typeof node.podcast === "object" ? node.podcast : {};
+    const whereInfo = node.where && typeof node.where === "object" ? node.where : {};
+    return {
+      shownotes_html: cleanNotesHtml(node.notes_html || ""),
+      highlights,
+      chapters,
+      show_rss: String(podcastInfo.rss || whereInfo.rss || "").trim(),
+      shownotes_fetched: true,
+    };
+  } catch (_err) {
+    return null;
+  }
+}
+
+async function enrichWithShownotes(episodes, limit = 8) {
+  let fetched = 0;
+  for (const ep of episodes) {
+    if (ep.shownotes_fetched) continue;
+    if (!ep.url || !ep.url.startsWith("http")) continue;
+    if (fetched >= limit) break;
+    try {
+      const r = await fetch(ep.url, {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)",
+          Accept: "text/html,application/xhtml+xml",
+          "Accept-Language": "zh-CN,zh;q=0.9",
+        },
+      });
+      if (!r.ok) continue;
+      const details = extractEpisodeDetails(await r.text());
+      if (details) {
+        Object.assign(ep, details);
+        fetched += 1;
+      }
+    } catch (_err) {
+      // skip failed episode page
+    }
+  }
+  return fetched;
 }
 
 function escXml(str) {
@@ -308,11 +410,33 @@ function buildItemHtml(ep) {
   if (ep.facts && ep.facts.length) {
     parts.push(`<ul>${ep.facts.map((f) => `<li>${escXml(f)}</li>`).join("")}</ul>`);
   }
+  if (ep.highlights && ep.highlights.length) {
+    const hItems = ep.highlights
+      .filter((h) => h && h.text)
+      .map((h) => `<li><strong>${escXml(h.label || "亮点")}：</strong>${escXml(h.text)}</li>`);
+    if (hItems.length) parts.push(`<h3>本期亮点</h3><ul>${hItems.join("")}</ul>`);
+  }
+  if (ep.shownotes_html) {
+    parts.push(`<hr/><h3>原节目 Shownotes</h3>`);
+    parts.push(ep.shownotes_html);
+  } else if (ep.chapters && ep.chapters.length) {
+    const chItems = ep.chapters
+      .filter((c) => c && c.title)
+      .map((c) => {
+        const at = c.at ? `<strong>${escXml(c.at)}</strong> ` : "";
+        const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
+        return `<li>${at}${escXml(c.title)}${sum}</li>`;
+      });
+    if (chItems.length) parts.push(`<hr/><h3>章节概要</h3><ul>${chItems.join("")}</ul>`);
+  }
   const links = [`<a href="${escXml(ep.url)}">在声湃查看详情与文字精读</a>`];
   if (ep.platform_url && ep.platform_label) {
     links.push(`<a href="${escXml(ep.platform_url)}">前往${escXml(ep.platform_label)}收听</a>`);
   }
-  parts.push(`<p>${links.join(" | ")}</p>`);
+  if (ep.show_rss) {
+    links.push(`<a href="${escXml(ep.show_rss)}">原节目 RSS</a>`);
+  }
+  parts.push(`<hr/><p>${links.join(" | ")}</p>`);
   return parts.join("\n");
 }
 

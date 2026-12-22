@@ -4,7 +4,7 @@
 
 ## 设计说明
 
-- **数据来源**：仅抓取公开 SSR 页面 `https://wav.pub/` 的 `__NUXT_DATA__` 结构化数据（`robots.txt` 允许访问），解析失败时自动降级到页面 JSON-LD。
+- **数据来源**：抓取公开 SSR 页面 `https://wav.pub/` 的 `__NUXT_DATA__` 结构化数据（`robots.txt` 允许访问），解析失败时降级到页面 JSON-LD；并抓取每期单集页的原始 Shownotes（`notes_html`）、本期亮点（`highlights`）、章节概要（`chapters`）与节目原 RSS 链接，缓存到 `history.json` 中避免重复请求（结果为空时自动回退渲染章节列表）。
 - **合规与播放**：**不下载、不缓存、不代理音频**，`<enclosure>` 直接指向声湃官方 `https://tk.wavpub.com/...` 地址，客户端直接回源收听（符合声湃[合作伙伴接入说明](https://wav.pub/about/partner)中对泛用型客户端回源播放的规范），同时保留原文链接、原播客节目链接与外部平台（小宇宙/喜马拉雅等）链接。
 - **排序优化**：按发现时间（`site.generated_at`）写入 `<pubDate>`，避免原发布日期较早的推荐单集被客户端压在列表底部；推荐摘要中会保留原发布日期。
 

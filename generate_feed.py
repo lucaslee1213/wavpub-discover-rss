@@ -18,6 +18,7 @@ import mimetypes
 import pathlib
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.sax.saxutils as xml_utils
@@ -96,6 +97,142 @@ def _decode_nuxt_array(arr: list[Any]) -> Any:
     if arr:
         return find_home_node(resolve(arr[0]))
     return None
+
+
+def _decode_nuxt_episode_node(arr: list[Any]) -> dict[str, Any] | None:
+    """Resolve the episode detail object inside a /e/{id} page __NUXT_DATA__ payload."""
+    special_wrappers = {"Reactive", "ShallowReactive", "Ref", "ShallowRef", "Set", "Date", "URL"}
+
+    def resolve(val: Any, seen: frozenset[int] = frozenset()) -> Any:
+        if isinstance(val, int) and not isinstance(val, bool) and 0 <= val < len(arr):
+            if val in seen:
+                return None
+            target = arr[val]
+            if isinstance(target, (dict, list)):
+                return resolve(target, seen | {val})
+            return target
+        if isinstance(val, list):
+            if len(val) == 2 and isinstance(val[0], str) and val[0] in special_wrappers:
+                return resolve(val[1], seen)
+            return [resolve(x, seen) for x in val]
+        if isinstance(val, dict):
+            return {k: resolve(v, seen) for k, v in val.items()}
+        return val
+
+    for item in arr:
+        if isinstance(item, dict) and "notes_html" in item and "episode" in item:
+            return resolve(item)
+    return None
+
+
+def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
+    """Clean wav.pub episode notes_html for standard podcast/RSS clients."""
+    if not raw_html:
+        return ""
+    cleaned = raw_html
+    # Drop embedded interactive/decorative blocks defensively
+    cleaned = re.sub(r"<(script|style|svg)\b[^>]*>.*?</\1>", "", cleaned, flags=re.S | re.I)
+    # Turn play-timestamp buttons into bold timestamps (podcast apps auto-link them)
+    cleaned = re.sub(
+        r"<button\b[^>]*>(.*?)</button>",
+        lambda m: f"<strong>{m.group(1).strip()}</strong>" if m.group(1).strip() else "",
+        cleaned,
+        flags=re.S | re.I,
+    )
+    # Remove any inline event handlers (defensive)
+    cleaned = re.sub(r'\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)', "", cleaned, flags=re.I)
+    # Resolve relative links against wav.pub
+    cleaned = re.sub(
+        r'(href|src)=([\'"])(/[^\'"]*)\2',
+        lambda m: f'{m.group(1)}={m.group(2)}{urllib.parse.urljoin(base_url, m.group(3))}{m.group(2)}',
+        cleaned,
+        flags=re.I,
+    )
+    return cleaned.strip()
+
+
+def extract_episode_details(page_html: str) -> dict[str, Any]:
+    """Extract original show notes HTML, highlights, chapters, and show RSS from an episode page."""
+    match = re.search(
+        r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>',
+        page_html,
+        flags=re.S | re.I,
+    )
+    if not match:
+        return {}
+    try:
+        payload = json.loads(match.group(1))
+    except (json.JSONDecodeError, ValueError):
+        return {}
+    if not isinstance(payload, list):
+        return {}
+
+    node = _decode_nuxt_episode_node(payload)
+    if not isinstance(node, dict):
+        return {}
+
+    notes_html = clean_notes_html(str(node.get("notes_html") or ""))
+
+    highlights: list[dict[str, str]] = []
+    for h in node.get("highlights") or []:
+        if isinstance(h, dict) and h.get("text"):
+            highlights.append(
+                {
+                    "label": str(h.get("label") or "").strip(),
+                    "text": str(h.get("text") or "").strip(),
+                }
+            )
+
+    chapters: list[dict[str, str]] = []
+    for ch in node.get("chapters") or []:
+        if isinstance(ch, dict) and ch.get("title"):
+            chapters.append(
+                {
+                    "at": str(ch.get("at_text") or "").strip(),
+                    "title": str(ch.get("title") or "").strip(),
+                    "summary": str(ch.get("summary") or "").strip(),
+                }
+            )
+
+    podcast_info = node.get("podcast") if isinstance(node.get("podcast"), dict) else {}
+    where_info = node.get("where") if isinstance(node.get("where"), dict) else {}
+    show_rss = str(podcast_info.get("rss") or where_info.get("rss") or "").strip()
+
+    return {
+        "shownotes_html": notes_html,
+        "highlights": highlights,
+        "chapters": chapters,
+        "show_rss": show_rss,
+        "shownotes_fetched": True,
+    }
+
+
+def enrich_with_shownotes(
+    episodes: list[dict[str, Any]],
+    delay_sec: float = 0.3,
+    limit: int = 12,
+) -> int:
+    """Fetch original show notes for episodes not yet cached. Returns count fetched."""
+    fetched = 0
+    for ep in episodes:
+        if ep.get("shownotes_fetched"):
+            continue
+        url = ep.get("url") or ""
+        if not url.startswith("http"):
+            continue
+        if fetched >= limit:
+            break
+        if fetched > 0 and delay_sec > 0:
+            time.sleep(delay_sec)
+        try:
+            ep_html = fetch_html(url, timeout=20)
+            details = extract_episode_details(ep_html)
+            if details:
+                ep.update(details)
+                fetched += 1
+        except Exception as exc:
+            print(f"[warn] Failed to fetch shownotes for {url}: {exc}", file=sys.stderr)
+    return fetched
 
 
 def parse_iso_datetime(value: str | None) -> dt.datetime:
@@ -323,10 +460,13 @@ def merge_episodes(
         eid = str(item["id"])
         if eid in by_id:
             existing = by_id[eid]
-            # Keep the earliest discovered_at so re-polling doesn't bump old picks as brand new
+            # Keep the earliest discovered_at and cached shownotes so we don't re-fetch
             merged = dict(item)
             if existing.get("discovered_at"):
                 merged["discovered_at"] = existing["discovered_at"]
+            for cached_key in ("shownotes_html", "highlights", "chapters", "show_rss", "shownotes_fetched"):
+                if cached_key in existing:
+                    merged[cached_key] = existing[cached_key]
             by_id[eid] = merged
         else:
             by_id[eid] = item
@@ -377,12 +517,43 @@ def build_item_html(ep: dict[str, Any]) -> str:
         li = "".join(f"<li>{html_lib.escape(f)}</li>" for f in ep["facts"])
         parts.append(f"<ul>{li}</ul>")
 
+    highlights = ep.get("highlights") or []
+    if highlights:
+        h_items = []
+        for h in highlights:
+            if not isinstance(h, dict) or not h.get("text"):
+                continue
+            label = html_lib.escape(h.get("label") or "亮点")
+            text = html_lib.escape(h.get("text") or "")
+            h_items.append(f"<li><strong>{label}：</strong>{text}</li>")
+        if h_items:
+            parts.append("<h3>本期亮点</h3><ul>" + "".join(h_items) + "</ul>")
+
+    if ep.get("shownotes_html"):
+        parts.append("<hr/><h3>原节目 Shownotes</h3>")
+        parts.append(ep["shownotes_html"])
+    elif ep.get("chapters"):
+        ch_items = []
+        for ch in ep["chapters"]:
+            if not isinstance(ch, dict) or not ch.get("title"):
+                continue
+            at = f"<strong>{html_lib.escape(ch['at'])}</strong> " if ch.get("at") else ""
+            title = html_lib.escape(ch["title"])
+            summary = f" — {html_lib.escape(ch['summary'])}" if ch.get("summary") else ""
+            ch_items.append(f"<li>{at}{title}{summary}</li>")
+        if ch_items:
+            parts.append("<hr/><h3>章节概要</h3><ul>" + "".join(ch_items) + "</ul>")
+
     links = [f'<a href="{html_lib.escape(ep["url"], quote=True)}">在声湃查看详情与文字精读</a>']
     if ep.get("platform_url") and ep.get("platform_label"):
         links.append(
             f'<a href="{html_lib.escape(ep["platform_url"], quote=True)}">前往{html_lib.escape(ep["platform_label"])}收听</a>'
         )
-    parts.append("<p>" + " | ".join(links) + "</p>")
+    if ep.get("show_rss"):
+        links.append(
+            f'<a href="{html_lib.escape(ep["show_rss"], quote=True)}">原节目 RSS</a>'
+        )
+    parts.append("<hr/><p>" + " | ".join(links) + "</p>")
     return "\n".join(parts)
 
 
@@ -494,6 +665,7 @@ def main() -> int:
     parser.add_argument("--history", type=pathlib.Path, help="Optional JSON history file to accumulate daily discoveries")
     parser.add_argument("--max-items", type=int, default=MAX_HISTORY_ITEMS, help="Max episodes kept in feed")
     parser.add_argument("--feed-url", default="", help="Public self URL for atom:link")
+    parser.add_argument("--no-shownotes", action="store_true", help="Skip fetching per-episode original shownotes")
     args = parser.parse_args()
 
     page_html = (
@@ -509,15 +681,24 @@ def main() -> int:
     if args.history:
         history = load_history(args.history)
         episodes = merge_episodes(new_items, history, max_items=args.max_items)
-        args.history.parent.mkdir(parents=True, exist_ok=True)
-        args.history.write_text(json.dumps(episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:
         episodes = new_items[: args.max_items]
+
+    fetched_notes = 0
+    if not args.no_shownotes and not args.input_html:
+        fetched_notes = enrich_with_shownotes(episodes)
+
+    if args.history:
+        args.history.parent.mkdir(parents=True, exist_ok=True)
+        args.history.write_text(json.dumps(episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     rss_xml = render_rss(meta, episodes, feed_url=args.feed_url)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(rss_xml, encoding="utf-8")
-    print(f"Generated {args.output} with {len(episodes)} episodes (fresh batch: {len(new_items)}, batch time: {meta.get('generated_at')}).")
+    print(
+        f"Generated {args.output} with {len(episodes)} episodes "
+        f"(fresh batch: {len(new_items)}, shownotes fetched: {fetched_notes}, batch time: {meta.get('generated_at')})."
+    )
     return 0
 
 
