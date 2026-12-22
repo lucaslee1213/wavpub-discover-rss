@@ -46,6 +46,7 @@ CACHED_DETAIL_KEYS = (
     "notes_marks",
     "transcript_url",
     "audio_size",
+    "artwork_url",
     "details_version",
     "shownotes_fetched",
 )
@@ -146,8 +147,50 @@ def _decode_nuxt_episode_node(arr: list[Any]) -> dict[str, Any] | None:
     return None
 
 
-def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
-    """Clean wav.pub episode notes_html for standard podcast/RSS clients."""
+def normalize_timestamp(ts: str) -> str:
+    """Normalize H:MM:SS timestamps to HH:MM:SS for reliable in-app seeking."""
+    raw = str(ts or "").strip()
+    m = re.match(r"^(\d+):(\d{1,2}):(\d{1,2})$", raw)
+    if m:
+        return f"{int(m.group(1)):02d}:{int(m.group(2)):02d}:{int(m.group(3)):02d}"
+    m = re.match(r"^(\d+):(\d{1,2})$", raw)
+    if m:
+        return f"{int(m.group(1)):02d}:{int(m.group(2)):02d}"
+    return raw
+
+
+def _normalize_leading_timestamps(html_text: str) -> str:
+    """Pad single-digit hour timestamps (e.g. 1:00:03 -> 01:00:03) right after block starts."""
+    return re.sub(
+        r"(^|<p\b[^>]*>|<li\b[^>]*>|<br\s*/?>)(\s*)(\d):(\d{2}):(\d{2})(?=\s|[^\d:])",
+        lambda m: f"{m.group(1)}{m.group(2)}0{m.group(3)}:{m.group(4)}:{m.group(5)}",
+        html_text,
+        flags=re.I,
+    )
+
+
+def _enhance_img_tag(tag: str) -> str:
+    """Ensure <img> is responsive, lazy-loaded, and self-closed (XHTML-safe)."""
+    # Strip trailing slash/gt to normalize cleanly
+    inner = re.sub(r"\s*/?>$", "", tag)
+    if "max-width" not in inner.lower():
+        if re.search(r'\bstyle\s*=', inner, re.I):
+            inner = re.sub(
+                r'\bstyle=([\'"])(.*?)\1',
+                lambda sm: f'style={sm.group(1)}{sm.group(2).rstrip(";")};max-width:100%;height:auto;{sm.group(1)}',
+                inner,
+                count=1,
+                flags=re.I,
+            )
+        else:
+            inner += ' style="max-width:100%;height:auto;"'
+    if not re.search(r'\bloading\s*=', inner, re.I):
+        inner += ' loading="lazy"'
+    return inner + " />"
+
+
+def _clean_shownotes_common(raw_html: str, base_url: str = SITE_URL) -> str:
+    """Shared sanitization and structural cleanup for wav.pub episode notes_html."""
     if not raw_html:
         return ""
     cleaned = raw_html
@@ -160,8 +203,8 @@ def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
         cleaned,
         flags=re.S | re.I,
     )
-    # Remove any inline event handlers (defensive)
-    cleaned = re.sub(r'\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)', "", cleaned, flags=re.I)
+    # Remove any inline event handlers, class, and data-* attributes (defensive)
+    cleaned = re.sub(r'\s+(?:on[a-z]+|class|data-[\w-]+)\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)', "", cleaned, flags=re.I)
     # Resolve relative links against wav.pub
     cleaned = re.sub(
         r'(href|src)=([\'"])(/[^\'"]*)\2',
@@ -169,30 +212,156 @@ def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
         cleaned,
         flags=re.I,
     )
-    # Ensure responsive images inside original show notes
-    def _enhance_img(match: re.Match[str]) -> str:
-        tag = match.group(0)
-        if "max-width" not in tag.lower():
-            if re.search(r'style\s*=', tag, re.I):
-                tag = re.sub(
-                    r'style=([\'"])(.*?)\1',
-                    lambda sm: f'style={sm.group(1)}{sm.group(2).rstrip(";")};max-width:100%;height:auto;{sm.group(1)}',
-                    tag,
-                    count=1,
-                    flags=re.I,
-                )
-            elif tag.endswith("/>"):
-                tag = tag[:-2] + ' style="max-width:100%;height:auto;" />'
-            else:
-                tag = tag[:-1] + ' style="max-width:100%;height:auto;">'
-        if "loading=" not in tag.lower():
-            if tag.endswith("/>"):
-                tag = tag[:-2] + ' loading="lazy" />'
-            else:
-                tag = tag[:-1] + ' loading="lazy">'
-        return tag
+    # Normalize semantic bold/italic tags and self-close <br/>
+    cleaned = re.sub(r"<(/?)b\b[^>]*>", r"<\1strong>", cleaned, flags=re.I)
+    cleaned = re.sub(r"<(/?)i\b[^>]*>", r"<\1em>", cleaned, flags=re.I)
+    cleaned = re.sub(r"<br\b[^>]*>", "<br/>", cleaned, flags=re.I)
+    # Unwrap redundant <span> wrappers (preserving inner content)
+    cleaned = re.sub(r"</?span\b[^>]*>", "", cleaned, flags=re.I)
+    # Remove standalone <br/> immediately wrapping block transitions or empty <p>
+    cleaned = re.sub(r"<p\b[^>]*>\s*(?:<br/>\s*)*</p>", "", cleaned, flags=re.I)
+    # Collapse 3+ consecutive <br/> tags into 2
+    cleaned = re.sub(r"(?:<br/>\s*){3,}", "<br/><br/>", cleaned, flags=re.I)
+    # Unwrap single <p> inside <li> to prevent double spacing in podcast apps
+    cleaned = re.sub(r"<li\b[^>]*>\s*<p\b[^>]*>(.*?)</p>\s*</li>", r"<li>\1</li>", cleaned, flags=re.S | re.I)
+    cleaned = _normalize_leading_timestamps(cleaned)
+    return cleaned.strip()
 
-    cleaned = re.sub(r"<img\b[^>]*>", _enhance_img, cleaned, flags=re.I)
+
+def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
+    """Clean wav.pub episode notes_html for standard podcast/RSS clients."""
+    cleaned = _clean_shownotes_common(raw_html, base_url)
+    if not cleaned:
+        return ""
+    cleaned = re.sub(r"<img\b[^>]*>", lambda m: _enhance_img_tag(m.group(0)), cleaned, flags=re.I)
+    return cleaned.strip()
+
+
+def _extract_img_urls(html_text: str) -> list[str]:
+    urls: list[str] = []
+    for m in re.finditer(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', html_text, flags=re.I):
+        u = html_lib.unescape(m.group(1).strip())
+        if u and u not in urls:
+            urls.append(u)
+    return urls
+
+
+def format_shownotes_rich(raw_html: str, base_url: str = SITE_URL) -> tuple[str, list[str]]:
+    """Format shownotes for <content:encoded> (RSS readers & rich podcast clients)."""
+    cleaned = _clean_shownotes_common(raw_html, base_url)
+    if not cleaned:
+        return "", []
+    # Normalize headings to <h3> for clean hierarchy inside RSS readers
+    cleaned = re.sub(r"<(/?)h[1-6]\b[^>]*>", r"<\1h3>", cleaned, flags=re.I)
+    cleaned = re.sub(r"<hr\b[^>]*>", "<hr/>", cleaned, flags=re.I)
+    cleaned = re.sub(r"<img\b[^>]*>", lambda m: _enhance_img_tag(m.group(0)), cleaned, flags=re.I)
+    # Remove empty paragraphs created by unwrapping
+    cleaned = re.sub(r"<p\b[^>]*>\s*</p>", "", cleaned, flags=re.I)
+    img_urls = _extract_img_urls(cleaned)
+    return cleaned.strip(), img_urls
+
+
+def format_shownotes_compat(raw_html: str, base_url: str = SITE_URL) -> str:
+    """Format shownotes for <description> using only universally supported tags.
+
+    Allowed tags: <p>, <br/>, <ul>, <ol>, <li>, <a>, <strong>, <em>.
+    Safe for Apple Podcasts, Spotify, Pocket Casts, Overcast, Castro, Xiaoyuzhou.
+    """
+    cleaned = _clean_shownotes_common(raw_html, base_url)
+    if not cleaned:
+        return ""
+
+    # Convert headings to bold paragraphs
+    cleaned = re.sub(
+        r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>",
+        lambda m: f"<p><strong>{m.group(1).strip()}</strong></p>" if m.group(1).strip() else "",
+        cleaned,
+        flags=re.S | re.I,
+    )
+
+    # Convert horizontal rules to clean visual dividers
+    cleaned = re.sub(r"<hr\b[^>]*>", "<p>──────────</p>", cleaned, flags=re.I)
+
+    # Replace inline <img> tags with clickable links (Apple Podcasts / Spotify strip <img>)
+    img_counter = 0
+
+    def _img_link_html(tag: str) -> str:
+        nonlocal img_counter
+        src_m = re.search(r'\bsrc=["\']([^"\']+)["\']', tag, flags=re.I)
+        if not src_m:
+            return ""
+        src = html_lib.unescape(src_m.group(1).strip())
+        if not src:
+            return ""
+        img_counter += 1
+        return f'<a href="{html_lib.escape(src, quote=True)}">[查看原节目图片 {img_counter}]</a>'
+
+    def _replace_imgs_aware(html_text: str) -> str:
+        out: list[str] = []
+        in_p = False
+        for token in re.split(r"(</?p\b[^>]*>|<img\b[^>]*>)", html_text, flags=re.I):
+            if not token:
+                continue
+            low = token.lower()
+            if low.startswith("<p"):
+                in_p = True
+                out.append(token)
+            elif low.startswith("</p"):
+                in_p = False
+                out.append(token)
+            elif low.startswith("<img"):
+                link = _img_link_html(token)
+                if link:
+                    out.append(f"{link}<br/>" if in_p else f"<p>{link}</p>")
+            else:
+                out.append(token)
+        return "".join(out)
+
+    cleaned = _replace_imgs_aware(cleaned)
+    cleaned = re.sub(r"<br/>\s*(?=</p>)", "", cleaned, flags=re.I)
+
+    # Convert <blockquote> to paragraphs prefixed with "▎ " (avoids unsupported tags & nested <p>)
+    def _replace_blockquote(match: re.Match[str]) -> str:
+        inner = match.group(1).strip()
+        if not inner:
+            return ""
+        if "<p" in inner.lower():
+            return re.sub(
+                r"<p\b[^>]*>(.*?)</p>",
+                lambda pm: f"<p>▎ {pm.group(1).strip()}</p>" if pm.group(1).strip() else "",
+                inner,
+                flags=re.S | re.I,
+            )
+        return f"<p>▎ {inner}</p>"
+
+    cleaned = re.sub(r"<blockquote\b[^>]*>(.*?)</blockquote>", _replace_blockquote, cleaned, flags=re.S | re.I)
+
+    # Strip attributes from allowed tags except href on <a>
+    def _sanitize_tag(match: re.Match[str]) -> str:
+        slash = match.group(1) or ""
+        name = match.group(2).lower()
+        attrs = match.group(3) or ""
+        if name == "br":
+            return "<br/>"
+        if name in {"p", "ul", "ol", "li", "strong", "em"}:
+            return f"<{slash}{name}>"
+        if name == "a":
+            if slash:
+                return "</a>"
+            href_m = re.search(r'\bhref=(["\'])(.*?)\1', attrs, flags=re.I)
+            if href_m:
+                href = html_lib.unescape(href_m.group(2).strip())
+                return f'<a href="{html_lib.escape(href, quote=True)}">'
+            return "<a>"
+        # Drop any other disallowed wrapper tag while keeping inner text
+        return ""
+
+    cleaned = re.sub(r"<\s*(/?)\s*([a-zA-Z0-9]+)\b([^>]*)>", _sanitize_tag, cleaned)
+
+    # Clean up empty wrappers left behind by replacements
+    cleaned = re.sub(r"<p>\s*(?:<br/>\s*)*</p>", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"<a>(.*?)</a>", r"\1", cleaned, flags=re.S | re.I)
+    cleaned = re.sub(r"(?:<br/>\s*){3,}", "<br/><br/>", cleaned, flags=re.I)
     return cleaned.strip()
 
 
@@ -432,6 +601,9 @@ def artwork_url(cover: str, min_size: int = 1400) -> str:
 def pick_channel_artwork(episodes: list[dict[str, Any]]) -> str:
     """Pick a >=1400x1400 compliant cover for the channel (fallback to any resized cover)."""
     for ep in episodes:
+        cached = str(ep.get("artwork_url") or "").strip()
+        if cached:
+            return cached
         art = artwork_url(ep.get("cover") or "", 1400)
         if art:
             return art
@@ -497,6 +669,9 @@ def enrich_with_shownotes(
                 transcript = resolve_transcript_url(ep, rss_cache)
                 if transcript:
                     ep["transcript_url"] = transcript
+                art = artwork_url(ep.get("cover") or "", 1400)
+                if art:
+                    ep["artwork_url"] = art
                 _resolve_audio_size(ep)
                 fetched += 1
         except Exception as exc:
@@ -781,11 +956,14 @@ def merge_episodes(
     return merged_list[:max_items]
 
 
-def build_item_html(ep: dict[str, Any]) -> str:
+def build_item_html(ep: dict[str, Any], mode: str = "rich") -> str:
+    rich = mode == "rich"
     parts: list[str] = []
-    if ep.get("cover"):
+    if rich and ep.get("cover"):
         parts.append(
-            f'<p><img src="{html_lib.escape(ep["cover"], quote=True)}" alt="{html_lib.escape(ep.get("podcast_title") or "封面", quote=True)}" style="max-width:320px;height:auto;border-radius:8px;" /></p>'
+            f'<p><img src="{html_lib.escape(ep["cover"], quote=True)}" '
+            f'alt="{html_lib.escape(ep.get("podcast_title") or "封面", quote=True)}" '
+            f'style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>'
         )
 
     header_bits = []
@@ -809,36 +987,36 @@ def build_item_html(ep: dict[str, Any]) -> str:
     if header_bits:
         parts.append("<p>" + " · ".join(header_bits) + "</p>")
 
+    divider = "<hr/>" if rich else "<p>──────────</p>"
+    section_heading = (lambda text: f"<h3>{text}</h3>") if rich else (lambda text: f"<p><strong>{text}</strong></p>")
+
     # 1. Original show notes from the podcast itself (same label as WavPub detail page)
-    parts.append("<hr/>")
-    parts.append("<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>")
-    if ep.get("shownotes_html"):
-        parts.append(ep["shownotes_html"])
-        # Apple Podcasts strips <img>; expose clickable image links as fallback
-        img_urls: list[str] = []
-        for m in re.finditer(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', ep["shownotes_html"], flags=re.I):
-            u = m.group(1).strip()
-            if u and u not in img_urls:
-                img_urls.append(u)
-        if img_urls:
-            img_links = [
-                f'<a href="{html_lib.escape(u, quote=True)}">图片 {idx}</a>'
-                for idx, u in enumerate(img_urls, 1)
-            ]
-            parts.append(
-                "<p><em>原节目图片（Apple 播客不支持内嵌图片，可点击查看）：</em>"
-                + " | ".join(img_links)
-                + "</p>"
-            )
+    parts.append(divider)
+    parts.append(section_heading("创作者写的节目说明（原节目 Shownotes）"))
+    raw_shownotes = ep.get("shownotes_html") or ""
+    if raw_shownotes:
+        if rich:
+            rich_notes, img_urls = format_shownotes_rich(raw_shownotes)
+            parts.append(rich_notes)
+            if img_urls:
+                img_links = [
+                    f'<a href="{html_lib.escape(u, quote=True)}">图片 {idx}</a>'
+                    for idx, u in enumerate(img_urls, 1)
+                ]
+                parts.append(
+                    "<p><em>原节目图片（若客户端未显示内嵌图片，可点击查看）：</em>"
+                    + " | ".join(img_links)
+                    + "</p>"
+                )
+        else:
+            parts.append(format_shownotes_compat(raw_shownotes))
     else:
         parts.append("<p><em>原节目未提供文字 Shownotes。</em></p>")
 
     # 2. WavPub AI recommendation & analysis, mirroring detail page section order/names
-    parts.append("<hr/>")
-    parts.append(
-        "<p><strong>声湃 AI 推荐与精读</strong><br/>"
-        "<em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>"
-    )
+    parts.append(divider)
+    parts.append(section_heading("声湃 AI 推荐与精读"))
+    parts.append("<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>")
 
     highlights = ep.get("highlights") or []
     if highlights:
@@ -865,7 +1043,7 @@ def build_item_html(ep: dict[str, Any]) -> str:
     for ch in ep.get("chapters") or []:
         if not isinstance(ch, dict) or not ch.get("title"):
             continue
-        at_text = str(ch.get("at") or "").strip()
+        at_text = normalize_timestamp(str(ch.get("at") or ""))
         title_html = html_lib.escape(ch["title"])
         summary_html = f" — {html_lib.escape(ch['summary'])}" if ch.get("summary") else ""
         prefix = f"{html_lib.escape(at_text)} " if at_text else ""
@@ -879,7 +1057,8 @@ def build_item_html(ep: dict[str, Any]) -> str:
         for m in mentions[:12]:
             if not isinstance(m, dict) or not m.get("name"):
                 continue
-            at = f"{html_lib.escape(str(m['at']))} " if m.get("at") else ""
+            at_norm = normalize_timestamp(str(m.get("at") or ""))
+            at = f"{html_lib.escape(at_norm)} " if at_norm else ""
             name = f"<strong>{html_lib.escape(str(m['name']))}</strong>"
             word = f"（{html_lib.escape(str(m['word']))}）" if m.get("word") else ""
             note = f" — {html_lib.escape(str(m['note']))}" if m.get("note") else ""
@@ -941,9 +1120,23 @@ def build_item_html(ep: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
+def build_item_compat_html(ep: dict[str, Any]) -> str:
+    """Strict-client HTML for <description> (Apple Podcasts, Spotify, Overcast, Pocket Casts)."""
+    return build_item_html(ep, mode="compat")
+
+
+def build_item_rich_html(ep: dict[str, Any]) -> str:
+    """Rich HTML for <content:encoded> (RSS readers & rich podcast clients)."""
+    return build_item_html(ep, mode="rich")
+
+
+def _strip_html(text: str) -> str:
+    no_tags = re.sub(r"<[^>]+>", " ", str(text or ""))
+    return re.sub(r"\s+", " ", html_lib.unescape(no_tags)).strip()
+
+
 def build_subtitle(ep: dict[str, Any]) -> str:
-    text = str(ep.get("why") or ep.get("summary") or "").strip()
-    text = re.sub(r"\s+", " ", text)
+    text = _strip_html(ep.get("why") or ep.get("summary") or "")
     if len(text) > 120:
         return text[:119].rstrip("，。；、,.; ") + "…"
     return text
@@ -952,14 +1145,17 @@ def build_subtitle(ep: dict[str, Any]) -> str:
 def build_plain_summary(ep: dict[str, Any]) -> str:
     bits = []
     if ep.get("podcast_title"):
-        bits.append(f"【{ep['podcast_title']}】")
+        bits.append(f"【{_strip_html(ep['podcast_title'])}】")
     if ep.get("why"):
-        bits.append(ep["why"])
+        bits.append(_strip_html(ep["why"]))
     if ep.get("summary"):
-        bits.append(ep["summary"])
+        bits.append(_strip_html(ep["summary"]))
     elif ep.get("pub_date_orig") and not ep.get("why"):
         bits.append(f"发布日期：{ep['pub_date_orig']}")
-    return " ".join(bits)
+    text = " ".join(b for b in bits if b)
+    if len(text) > 4000:
+        return text[:3999].rstrip() + "…"
+    return text
 
 
 def wrap_cdata(text: str) -> str:
@@ -1022,6 +1218,7 @@ def render_rss(
         "聚合声湃（wav.pub）每日发现的值得听的中文播客单集。"
         "音频直连官方地址播放，详情与更多节目请访问声湃官网。"
     )
+    channel_copyright = "原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。"
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1036,7 +1233,7 @@ def render_rss(
         f"    <link>{xml_utils.escape(channel_link)}</link>",
         f"    <description>{xml_utils.escape(channel_desc)}</description>",
         "    <language>zh-cn</language>",
-        "    <copyright><![CDATA[原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。]]></copyright>",
+        f"    <copyright>{xml_utils.escape(channel_copyright)}</copyright>",
         f"    <lastBuildDate>{xml_utils.escape(last_build)}</lastBuildDate>",
         "    <generator>wavpub-discover-rss</generator>",
         "    <itunes:author>声湃 WavPub (非官方聚合)</itunes:author>",
@@ -1070,7 +1267,8 @@ def render_rss(
         )
         pub_dt = parse_iso_datetime(ep.get("discovered_at") or ep.get("pub_date_orig"))
         pub_rfc822 = email.utils.format_datetime(pub_dt)
-        desc_html = build_item_html(ep)
+        compat_html = build_item_compat_html(ep)
+        rich_html = build_item_rich_html(ep)
         summary = build_plain_summary(ep)
         subtitle = build_subtitle(ep)
         dur_str = format_duration(ep.get("duration_sec"))
@@ -1080,21 +1278,23 @@ def render_rss(
         lines.append(f"      <link>{xml_utils.escape(ep['url'])}</link>")
         lines.append(f'      <guid isPermaLink="true">{xml_utils.escape(ep["url"])}</guid>')
         lines.append(f"      <pubDate>{xml_utils.escape(pub_rfc822)}</pubDate>")
-        lines.append(f"      <description>{wrap_cdata(desc_html)}</description>")
-        lines.append(f"      <content:encoded>{wrap_cdata(desc_html)}</content:encoded>")
+        lines.append(f"      <description>{wrap_cdata(compat_html)}</description>")
+        lines.append(f"      <content:encoded>{wrap_cdata(rich_html)}</content:encoded>")
         if ep.get("podcast_title"):
             lines.append(f"      <itunes:author>{xml_utils.escape(ep['podcast_title'])}</itunes:author>")
+        lines.append("      <itunes:episodeType>full</itunes:episodeType>")
         if subtitle:
             lines.append(f"      <itunes:subtitle>{xml_utils.escape(subtitle)}</itunes:subtitle>")
         if summary:
             lines.append(f"      <itunes:summary>{xml_utils.escape(summary)}</itunes:summary>")
         if ep.get("category"):
             lines.append(f"      <category>{xml_utils.escape(ep['category'])}</category>")
-        if ep.get("cover"):
+        item_art = str(ep.get("artwork_url") or "").strip()
+        if not item_art and ep.get("cover"):
             item_art = artwork_url(ep["cover"], 1400)
-            if item_art:
-                esc_cover = xml_utils.escape(item_art, {'"': "&quot;"})
-                lines.append(f'      <itunes:image href="{esc_cover}"/>')
+        if item_art:
+            esc_cover = xml_utils.escape(item_art, {'"': "&quot;"})
+            lines.append(f'      <itunes:image href="{esc_cover}"/>')
         if dur_str:
             lines.append(f"      <itunes:duration>{xml_utils.escape(dur_str)}</itunes:duration>")
         chapters = ep.get("chapters") or []
@@ -1115,16 +1315,16 @@ def render_rss(
                 lines.append(
                     f'      <podcast:chapters url="{ch_url}" type="application/json+chapters"/>'
                 )
-        if ep.get("transcript_url"):
-            esc_tr = xml_utils.escape(ep["transcript_url"], {'"': "&quot;"})
-            lines.append(
-                f'      <podcast:transcript url="{esc_tr}" type="text/vtt" language="zh-CN" rel="captions"/>'
-            )
         if ep.get("audio_url"):
             esc_audio = xml_utils.escape(ep["audio_url"], {'"': "&quot;"})
             audio_type = xml_utils.escape(ep.get("audio_type") or "audio/mp4", {'"': "&quot;"})
             audio_len = int(ep.get("audio_size") or 0)
             lines.append(f'      <enclosure url="{esc_audio}" length="{audio_len}" type="{audio_type}"/>')
+        if ep.get("transcript_url"):
+            esc_tr = xml_utils.escape(ep["transcript_url"], {'"': "&quot;"})
+            lines.append(
+                f'      <podcast:transcript url="{esc_tr}" type="text/vtt" language="zh-CN" rel="captions"/>'
+            )
         lines.append("    </item>")
 
     lines.extend(["  </channel>", "</rss>", ""])

@@ -70,8 +70,9 @@ export default {
       return new Response("Not Found. Use /feed.xml", { status: 404 });
     }
 
+    const canonicalPath = reqUrl.pathname === "/rss.xml" ? "/rss.xml" : "/feed.xml";
     const cache = caches.default;
-    const cacheKey = new Request(reqUrl.origin + "/feed.xml", { method: "GET" });
+    const cacheKey = new Request(reqUrl.origin + canonicalPath, { method: "GET" });
     const cached = await cache.match(cacheKey);
     if (cached && reqUrl.searchParams.get("refresh") !== "1") {
       return cached;
@@ -111,7 +112,7 @@ export default {
       ctx.waitUntil(env.HISTORY_KV.put("episodes", JSON.stringify(episodes)));
     }
 
-    const selfUrl = reqUrl.origin + "/feed.xml";
+    const selfUrl = reqUrl.origin + canonicalPath;
     const chaptersBase = reqUrl.origin + "/chapters/";
     let channelArtwork = "";
     for (const ep of episodes) {
@@ -355,31 +356,168 @@ function mergeEpisodes(fresh, history, maxItems) {
     .slice(0, maxItems);
 }
 
-function cleanNotesHtml(rawHtml) {
+function unescapeHtml(str) {
+  return String(str || "")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#34;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&apos;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+}
+
+function stripHtml(str) {
+  return unescapeHtml(String(str || "").replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeTimestamp(ts) {
+  const raw = String(ts || "").trim();
+  const hms = raw.match(/^(\d+):(\d{1,2}):(\d{1,2})$/);
+  if (hms) {
+    return `${String(Number(hms[1])).padStart(2, "0")}:${String(Number(hms[2])).padStart(2, "0")}:${String(Number(hms[3])).padStart(2, "0")}`;
+  }
+  const ms = raw.match(/^(\d+):(\d{1,2})$/);
+  if (ms) {
+    return `${String(Number(ms[1])).padStart(2, "0")}:${String(Number(ms[2])).padStart(2, "0")}`;
+  }
+  return raw;
+}
+
+function normalizeLeadingTimestamps(htmlText) {
+  return String(htmlText || "").replace(
+    /(^|<p\b[^>]*>|<li\b[^>]*>|<br\s*\/?>)(\s*)(\d):(\d{2}):(\d{2})(?=\s|[^\d:])/gi,
+    (_m, prefix, ws, h, mi, s) => `${prefix}${ws}0${h}:${mi}:${s}`
+  );
+}
+
+function enhanceImgTag(tag) {
+  let inner = tag.replace(/\s*\/?>$/, "");
+  if (!/max-width/i.test(inner)) {
+    if (/\bstyle\s*=/i.test(inner)) {
+      inner = inner.replace(
+        /\bstyle=(["'])(.*?)\1/i,
+        (_m, q, val) => `style=${q}${String(val).replace(/;+$/, "")};max-width:100%;height:auto;${q}`
+      );
+    } else {
+      inner += ' style="max-width:100%;height:auto;"';
+    }
+  }
+  if (!/\bloading\s*=/i.test(inner)) {
+    inner += ' loading="lazy"';
+  }
+  return `${inner} />`;
+}
+
+function cleanShownotesCommon(rawHtml) {
   if (!rawHtml) return "";
   let cleaned = String(rawHtml);
   cleaned = cleaned.replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
   cleaned = cleaned.replace(/<button\b[^>]*>([\s\S]*?)<\/button>/gi, (_m, inner) => inner.trim() || "");
-  cleaned = cleaned.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  cleaned = cleaned.replace(/\s+(?:on[a-z]+|class|data-[\w-]+)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
   cleaned = cleaned.replace(/(href|src)=(["'])(\/[^"']*)\2/gi, (_m, attr, q, p) => `${attr}=${q}${absUrl(p)}${q}`);
-  cleaned = cleaned.replace(/<img\b[^>]*>/gi, (tag) => {
-    let out = tag;
-    if (!/max-width/i.test(out)) {
-      if (/style\s*=/i.test(out)) {
-        out = out.replace(/style=(["'])(.*?)\1/i, (_m, q, val) => `style=${q}${String(val).replace(/;+$/, "")};max-width:100%;height:auto;${q}`);
-      } else if (out.endsWith("/>")) {
-        out = out.slice(0, -2) + ' style="max-width:100%;height:auto;" />';
-      } else {
-        out = out.slice(0, -1) + ' style="max-width:100%;height:auto;">';
+  cleaned = cleaned.replace(/<(\/?)b\b[^>]*>/gi, "<$1strong>");
+  cleaned = cleaned.replace(/<(\/?)i\b[^>]*>/gi, "<$1em>");
+  cleaned = cleaned.replace(/<br\b[^>]*>/gi, "<br/>");
+  cleaned = cleaned.replace(/<\/?span\b[^>]*>/gi, "");
+  cleaned = cleaned.replace(/<p\b[^>]*>\s*(?:<br\/>\s*)*<\/p>/gi, "");
+  cleaned = cleaned.replace(/(?:<br\/>\s*){3,}/gi, "<br/><br/>");
+  cleaned = cleaned.replace(/<li\b[^>]*>\s*<p\b[^>]*>([\s\S]*?)<\/p>\s*<\/li>/gi, "<li>$1</li>");
+  cleaned = normalizeLeadingTimestamps(cleaned);
+  return cleaned.trim();
+}
+
+function cleanNotesHtml(rawHtml) {
+  const cleaned = cleanShownotesCommon(rawHtml);
+  if (!cleaned) return "";
+  return cleaned.replace(/<img\b[^>]*>/gi, (tag) => enhanceImgTag(tag)).trim();
+}
+
+function extractImgUrls(htmlText) {
+  const urls = [];
+  const imgRe = /<img\b[^>]*\bsrc=["']([^"']+)["']/gi;
+  let m;
+  while ((m = imgRe.exec(htmlText)) !== null) {
+    const u = unescapeHtml(String(m[1] || "").trim());
+    if (u && !urls.includes(u)) urls.push(u);
+  }
+  return urls;
+}
+
+function formatShownotesRich(rawHtml) {
+  let cleaned = cleanShownotesCommon(rawHtml);
+  if (!cleaned) return { html: "", imgUrls: [] };
+  cleaned = cleaned.replace(/<(\/?)h[1-6]\b[^>]*>/gi, "<$1h3>");
+  cleaned = cleaned.replace(/<hr\b[^>]*>/gi, "<hr/>");
+  cleaned = cleaned.replace(/<img\b[^>]*>/gi, (tag) => enhanceImgTag(tag));
+  cleaned = cleaned.replace(/<p\b[^>]*>\s*<\/p>/gi, "");
+  return { html: cleaned.trim(), imgUrls: extractImgUrls(cleaned) };
+}
+
+function formatShownotesCompat(rawHtml) {
+  let cleaned = cleanShownotesCommon(rawHtml);
+  if (!cleaned) return "";
+  cleaned = cleaned.replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi, (_m, inner) =>
+    inner.trim() ? `<p><strong>${inner.trim()}</strong></p>` : ""
+  );
+  cleaned = cleaned.replace(/<hr\b[^>]*>/gi, "<p>──────────</p>");
+  let imgCounter = 0;
+  let inP = false;
+  cleaned = cleaned
+    .split(/(<\/?p\b[^>]*>|<img\b[^>]*>)/gi)
+    .map((token) => {
+      if (!token) return "";
+      const low = token.toLowerCase();
+      if (low.startsWith("<p")) {
+        inP = true;
+        return token;
       }
+      if (low.startsWith("</p")) {
+        inP = false;
+        return token;
+      }
+      if (low.startsWith("<img")) {
+        const sm = token.match(/\bsrc=["']([^"']+)["']/i);
+        if (!sm) return "";
+        const src = unescapeHtml(String(sm[1] || "").trim());
+        if (!src) return "";
+        imgCounter += 1;
+        const link = `<a href="${escXml(src)}">[查看原节目图片 ${imgCounter}]</a>`;
+        return inP ? `${link}<br/>` : `<p>${link}</p>`;
+      }
+      return token;
+    })
+    .join("");
+  cleaned = cleaned.replace(/<br\/>\s*(?=<\/p>)/gi, "");
+  cleaned = cleaned.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_m, inner) => {
+    const trimmed = String(inner || "").trim();
+    if (!trimmed) return "";
+    if (/<p\b/i.test(trimmed)) {
+      return trimmed.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (_pm, pInner) =>
+        pInner.trim() ? `<p>▎ ${pInner.trim()}</p>` : ""
+      );
     }
-    if (!/loading=/i.test(out)) {
-      out = out.endsWith("/>")
-        ? out.slice(0, -2) + ' loading="lazy" />'
-        : out.slice(0, -1) + ' loading="lazy">';
-    }
-    return out;
+    return `<p>▎ ${trimmed}</p>`;
   });
+  cleaned = cleaned.replace(/<\s*(\/?)\s*([a-zA-Z0-9]+)\b([^>]*)>/g, (_m, slash, rawName, attrs) => {
+    const name = rawName.toLowerCase();
+    if (name === "br") return "<br/>";
+    if (name === "p" || name === "ul" || name === "ol" || name === "li" || name === "strong" || name === "em") {
+      return `<${slash}${name}>`;
+    }
+    if (name === "a") {
+      if (slash) return "</a>";
+      const hm = String(attrs || "").match(/\bhref=(["'])(.*?)\1/i);
+      if (hm) return `<a href="${escXml(unescapeHtml(hm[2].trim()))}">`;
+      return "<a>";
+    }
+    return "";
+  });
+  cleaned = cleaned.replace(/<p>\s*(?:<br\/>\s*)*<\/p>/gi, "");
+  cleaned = cleaned.replace(/<a>([\s\S]*?)<\/a>/gi, "$1");
+  cleaned = cleaned.replace(/(?:<br\/>\s*){3,}/gi, "<br/><br/>");
   return cleaned.trim();
 }
 
@@ -667,11 +805,12 @@ function episodeSlug(ep) {
   }
 }
 
-function buildItemHtml(ep) {
+function buildItemHtml(ep, mode = "rich") {
+  const rich = mode === "rich";
   const parts = [];
-  if (ep.cover) {
+  if (rich && ep.cover) {
     parts.push(
-      `<p><img src="${escXml(ep.cover)}" alt="${escXml(ep.podcast_title || "封面")}" style="max-width:320px;height:auto;border-radius:8px;" /></p>`
+      `<p><img src="${escXml(ep.cover)}" alt="${escXml(ep.podcast_title || "封面")}" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>`
     );
   }
   const bits = [];
@@ -685,27 +824,31 @@ function buildItemHtml(ep) {
   if (ep.dims && ep.dims.length) bits.push(`声湃维度：${escXml(ep.dims.join(" / "))}`);
   if (bits.length) parts.push(`<p>${bits.join(" · ")}</p>`);
 
+  const divider = rich ? "<hr/>" : "<p>──────────</p>";
+  const sectionHeading = (text) => (rich ? `<h3>${text}</h3>` : `<p><strong>${text}</strong></p>`);
+
   // 1. Original show notes (same label as WavPub detail page)
-  parts.push(`<hr/><p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>`);
+  parts.push(divider);
+  parts.push(sectionHeading("创作者写的节目说明（原节目 Shownotes）"));
   if (ep.shownotes_html) {
-    parts.push(ep.shownotes_html);
-    const imgUrls = [];
-    const imgRe = /<img\b[^>]*\bsrc=["']([^"']+)["']/gi;
-    let m;
-    while ((m = imgRe.exec(ep.shownotes_html)) !== null) {
-      const u = String(m[1] || "").trim();
-      if (u && !imgUrls.includes(u)) imgUrls.push(u);
-    }
-    if (imgUrls.length) {
-      const imgLinks = imgUrls.map((u, i) => `<a href="${escXml(u)}">图片 ${i + 1}</a>`);
-      parts.push(`<p><em>原节目图片（Apple 播客不支持内嵌图片，可点击查看）：</em>${imgLinks.join(" | ")}</p>`);
+    if (rich) {
+      const { html: richNotes, imgUrls } = formatShownotesRich(ep.shownotes_html);
+      parts.push(richNotes);
+      if (imgUrls.length) {
+        const imgLinks = imgUrls.map((u, i) => `<a href="${escXml(u)}">图片 ${i + 1}</a>`);
+        parts.push(`<p><em>原节目图片（若客户端未显示内嵌图片，可点击查看）：</em>${imgLinks.join(" | ")}</p>`);
+      }
+    } else {
+      parts.push(formatShownotesCompat(ep.shownotes_html));
     }
   } else {
     parts.push(`<p><em>原节目未提供文字 Shownotes。</em></p>`);
   }
 
   // 2. WavPub AI recommendation & analysis, mirroring detail page order/names
-  parts.push(`<hr/><p><strong>声湃 AI 推荐与精读</strong><br/><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>`);
+  parts.push(divider);
+  parts.push(sectionHeading("声湃 AI 推荐与精读"));
+  parts.push(`<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>`);
 
   if (ep.highlights && ep.highlights.length) {
     const hItems = ep.highlights
@@ -721,7 +864,8 @@ function buildItemHtml(ep) {
     const chLines = ep.chapters
       .filter((c) => c && c.title)
       .map((c) => {
-        const at = c.at ? `${escXml(c.at)} ` : "";
+        const atNorm = normalizeTimestamp(c.at || "");
+        const at = atNorm ? `${escXml(atNorm)} ` : "";
         const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
         return `<li>${at}${escXml(c.title)}${sum}</li>`;
       });
@@ -733,7 +877,8 @@ function buildItemHtml(ep) {
       .filter((m) => m && m.name)
       .slice(0, 12)
       .map((m) => {
-        const at = m.at ? `${escXml(m.at)} ` : "";
+        const atNorm = normalizeTimestamp(m.at || "");
+        const at = atNorm ? `${escXml(atNorm)} ` : "";
         const name = `<strong>${escXml(m.name)}</strong>`;
         const word = m.word ? `（${escXml(m.word)}）` : "";
         const note = m.note ? ` — ${escXml(m.note)}` : "";
@@ -788,8 +933,19 @@ function buildItemHtml(ep) {
 }
 
 function buildSubtitle(ep) {
-  const text = String(ep.why || ep.summary || "").trim().replace(/\s+/g, " ");
+  const text = stripHtml(ep.why || ep.summary || "");
   if (text.length > 120) return text.slice(0, 119).replace(/[，。；、,.;\s]+$/g, "") + "…";
+  return text;
+}
+
+function buildPlainSummary(ep) {
+  const bits = [];
+  if (ep.podcast_title) bits.push(`【${stripHtml(ep.podcast_title)}】`);
+  if (ep.why) bits.push(stripHtml(ep.why));
+  if (ep.summary) bits.push(stripHtml(ep.summary));
+  else if (ep.pub_date_orig && !ep.why) bits.push(`发布日期：${ep.pub_date_orig}`);
+  const text = bits.filter(Boolean).join(" ");
+  if (text.length > 4000) return text.slice(0, 3999).trimEnd() + "…";
   return text;
 }
 
@@ -805,7 +961,7 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "", channelArtwork = 
     '<rss version="2.0"',
     '  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"',
     '  xmlns:atom="http://www.w3.org/2005/Atom"',
-    '  xmlns:content="http://purl.org/rss/1.0/modules/content/",',
+    '  xmlns:content="http://purl.org/rss/1.0/modules/content/"',
     '  xmlns:psc="http://podlove.org/simple-chapters"',
     '  xmlns:podcast="https://podcastindex.org/namespace/1.0">',
     "  <channel>",
@@ -839,8 +995,9 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "", channelArtwork = 
   for (const ep of episodes) {
     const itemTitle = ep.podcast_title ? `${ep.title} — ${ep.podcast_title}` : ep.title;
     const pubDate = new Date(Date.parse(ep.discovered_at || ep.pub_date_orig) || Date.now()).toUTCString();
-    const html = buildItemHtml(ep);
-    const summary = [ep.podcast_title ? `【${ep.podcast_title}】` : "", ep.why || "", ep.summary || ""].filter(Boolean).join(" ");
+    const compatHtml = buildItemHtml(ep, "compat");
+    const richHtml = buildItemHtml(ep, "rich");
+    const summary = buildPlainSummary(ep);
     const subtitle = buildSubtitle(ep);
     const dur = formatDuration(ep.duration_sec);
 
@@ -849,9 +1006,10 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "", channelArtwork = 
     out.push(`      <link>${escXml(ep.url)}</link>`);
     out.push(`      <guid isPermaLink="true">${escXml(ep.url)}</guid>`);
     out.push(`      <pubDate>${escXml(pubDate)}</pubDate>`);
-    out.push(`      <description>${cdata(html)}</description>`);
-    out.push(`      <content:encoded>${cdata(html)}</content:encoded>`);
+    out.push(`      <description>${cdata(compatHtml)}</description>`);
+    out.push(`      <content:encoded>${cdata(richHtml)}</content:encoded>`);
     if (ep.podcast_title) out.push(`      <itunes:author>${escXml(ep.podcast_title)}</itunes:author>`);
+    out.push("      <itunes:episodeType>full</itunes:episodeType>");
     if (subtitle) out.push(`      <itunes:subtitle>${escXml(subtitle)}</itunes:subtitle>`);
     if (summary) out.push(`      <itunes:summary>${escXml(summary)}</itunes:summary>`);
     if (ep.category) out.push(`      <category>${escXml(ep.category)}</category>`);

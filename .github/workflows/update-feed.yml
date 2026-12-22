@@ -28,13 +28,13 @@ jobs:
             --history docs/history.json \
             --max-items 120 \
             --feed-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/feed.xml"
-          cp docs/feed.xml docs/rss.xml
+          python -c 'import pathlib; p=pathlib.Path("docs/feed.xml").read_text(encoding="utf-8"); pathlib.Path("docs/rss.xml").write_text(p.replace("/feed.xml\" rel=\"self\"", "/rss.xml\" rel=\"self\"", 1), encoding="utf-8")'
 
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.xml docs/rss.xml docs/history.json
+          git add docs/feed.xml docs/rss.xml docs/history.json docs/chapters
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

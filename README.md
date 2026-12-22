@@ -5,8 +5,11 @@
 ## 设计说明
 
 - **数据来源**：抓取公开 SSR 页面 `https://wav.pub/` 的 `__NUXT_DATA__` 结构化数据（`robots.txt` 允许访问），解析失败时降级到页面 JSON-LD；并逐期读取单集详情页，完整提取**原节目 Shownotes（文字 + 图片 + 原始链接）**与**声湃 AI 推荐/精读字段**（`summary`、`why`、`highlights`、`chapters`、`audience`、`school`、`mentions`、`ads`、`facts`、`dims`），以及逐字稿 VTT 地址，缓存到 `history.json` 避免重复请求。
-- **内容分区排版**：遵循播客通用规范及 Apple Podcasts Show Notes 标签限制（优先使用 `<p>`、`<strong>`、`<em>`、`<br/>`、`<ul>`、`<li>`、`<a>`），按声湃详情页顺序组织栏目：「创作者写的节目说明」（原节目 Shownotes 原文、图片与外部链接）→「声湃 AI 推荐与精读」（含免责声明：本期看点、为什么值得听、本期概要、章节、本期提到的品牌与产品、商业合作、这一期适合谁、这一期偏哪一派、在哪里听）。Apple Podcasts 不渲染 `<img>`，因此同时列出原节目图片的点击链接。
-- **逐字稿（Apple Podcasts / Podcasting 2.0 标准）**：提取声湃官方 WebVTT 逐字稿地址，写入每期 `<podcast:transcript url="...vtt" type="text/vtt" language="zh-CN" rel="captions"/>`（格式与声湃官方 `proxy.wavpub.com` RSS 一致）；同时在章节 JSON 中添加 `endTime`，并补充 `<itunes:type>`、`<itunes:subtitle>`、`<copyright>` 等标准播客标签。
+- **双层内容排版（适配不同客户端标准）**：
+  - `<description>` 输出严格白名单 HTML（仅 `<p>`、`<strong>`、`<em>`、`<br/>`、`<ul>`、`<ol>`、`<li>`、`<a>`），移除 `<img>`、`<hr/>`、`<span>`、`<h2>`、`<blockquote>` 与内联 `style`，将 `<img>` 转为可点击链接、`<hr/>` 转为文本分隔线、`<blockquote>` 转为带 `▎ ` 前缀的段落，并拆掉 `<li><p>` 双重行距，确保在 Apple Podcasts、Spotify、Pocket Casts、Overcast、Castro、小宇宙等播客客户端中排版整洁。
+  - `<content:encoded>` 输出完整富文本 HTML（保留封面、内嵌图片、`<hr/>`、`<h3>`、`<blockquote>` 及图片链接兜底），供 Folo/Follow、NetNewsWire、Reeder、Inoreader、AntennaPod 等 RSS 阅读器与富文本播客客户端使用。
+  - `<itunes:summary>` 与 `<itunes:subtitle>` 输出纯文本（无 HTML 标签，分别限制在 4000 / 120 字符以内），并按声湃详情页顺序组织「创作者写的节目说明」→「声湃 AI 推荐与精读」各栏目。
+- **逐字稿（Apple Podcasts / Podcasting 2.0 标准）**：提取声湃官方 WebVTT 逐字稿地址，写入每期 `<podcast:transcript url="...vtt" type="text/vtt" language="zh-CN" rel="captions"/>`（格式与声湃官方 `proxy.wavpub.com` RSS 一致）；同时在章节 JSON 中添加 `endTime`，并补充 `<itunes:type>`、`<itunes:episodeType>`、`<itunes:subtitle>`、`<copyright>` 等标准播客标签。
 - **Apple Podcasts 兼容性**：补充 `<itunes:owner>`（含邮箱）、`<link>https://wav.pub/</link>`、`zh-cn` 语言；封面图通过声湃图片处理参数生成 **1400×1400、<512KB 的 JPEG**（仅对原图 ≥1400 的封面写入 `<itunes:image>`）；通过 `HEAD` 获取真实音频字节数并缓存到 `audio_size`，写入标准 `<enclosure length="...">`。
 - **合规与播放**：**不下载、不缓存、不代理音频**，`<enclosure>` 直接指向声湃官方 `https://tk.wavpub.com/...` 地址，客户端直接回源收听（符合声湃[合作伙伴接入说明](https://wav.pub/about/partner)中对泛用型客户端回源播放的规范），同时保留原文链接、原播客节目链接与外部平台（小宇宙/喜马拉雅等）链接。
 - **排序优化**：按发现时间（`site.generated_at`）写入 `<pubDate>`，避免原发布日期较早的推荐单集被客户端压在列表底部；推荐摘要中会保留原发布日期。
