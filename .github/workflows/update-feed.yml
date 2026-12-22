@@ -28,12 +28,13 @@ jobs:
             --history docs/history.json \
             --max-items 120 \
             --feed-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/feed.xml"
+          cp docs/feed.xml docs/rss.xml
 
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.xml docs/history.json
+          git add docs/feed.xml docs/rss.xml docs/history.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
