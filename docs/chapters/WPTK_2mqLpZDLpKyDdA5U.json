@@ -1,0 +1,95 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "一条消息引发的恐慌",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "主播交代自己持有比特币十几年，因 NSA 建议更换加密算法、八家公司联合声明的消息陷入第二次深度恐慌，找来自己组装全节点的阿剑对谈。"
+    },
+    {
+      "startTime": 180,
+      "title": "如果算法真被攻破，会发生什么",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑从安全行业惯例判断消息本身可疑，但推演了最坏情况：所有非对称密码系统需仓促迁移，后量子签名体积膨胀数十倍，比特币区块容量可能骤降。"
+    },
+    {
+      "startTime": 662,
+      "title": "金丝雀与审美判断",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "主播用俄乌战争类比安全假设被击碎，阿剑引用汉娜·阿伦特对康德判断力的解读，说明比特币因足够特殊而只能用审美能力面对。"
+    },
+    {
+      "startTime": 1061,
+      "title": "现代密码学与开源运动的路线",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑梳理现代密码学“系统公开、密钥保密”的假设，以及它与互联网、开源运动、个体主义路线的关系，指出比特币是这条路的集大成者。"
+    },
+    {
+      "startTime": 1525,
+      "title": "个人能做什么：多签与不重复地址",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑给出普通用户可执行的安全习惯：不重复使用地址、使用多签钱包；随后转入量子计算威胁的技术背景，介绍 Shor 算法与计算性密码学。"
+    },
+    {
+      "startTime": 1874,
+      "title": "抗量子升级需要哪些步骤",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑列出比特币抗量子迁移的技术清单：选定签名算法、新地址类型、区块容量、二层网络升级，以及如何处理中本聪等丢失私钥的“量子脆弱钱币”。"
+    },
+    {
+      "startTime": 2259,
+      "title": "真正的难题是社会协作",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑指出技术之上是几百万用户如何达成共识的社会协作问题，并提到新提出的签名方案综合了两种算法，争议很大，过程不会快。"
+    },
+    {
+      "startTime": 2466,
+      "title": "2017 年扩容之争：一场社会协作实验",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑回顾 2015 年 Gavin 与 Mike Hearn 推出 Bitcoin XT、BIP 101 等提案、大公司公开信、Scaling Bitcoin 大会与分叉期货，认为这是人们不断沟通信念、寻求合作的过程。"
+    },
+    {
+      "startTime": 2954,
+      "title": "分叉的代价与 Taproot 的教训",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑讨论分叉对算力稳定性的影响，以及 2021 年 Taproot 升级仍选择矿工投票发信号，说明比特币既分散又存在有影响力的人，但人们总会想办法合作。"
+    },
+    {
+      "startTime": 3299,
+      "title": "新增土地怎么分：加州淘金热的启示",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "主播用“国家多出三分之一土地”比喻利益冲突，阿剑引用昂伯克《加州淘金热的产权研究》，说明无法律状态下私人合约如何分配采矿权，并认为不光彩的做法难以笑到最后。"
+    },
+    {
+      "startTime": 3700,
+      "title": "智者和愚人各留见解",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "两人讨论公共空间中专业判断与个人信念的关系，阿剑自认在部分领域可当“智者”，并点名 Gregory Maxwell、Pieter Wuille 等人更专业。"
+    },
+    {
+      "startTime": 3904,
+      "title": "欣赏没有单一意志的秩序",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑从亚当·斯密讲到托马斯·曼家族，说明欣赏自发秩序有审美门槛；主播则对比不同代际对开放与安全的默认感受。"
+    },
+    {
+      "startTime": 4429,
+      "title": "中本聪为什么不循规蹈矩",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑分析中本聪选择 ECDSA、secp256k1 曲线、脚本化公钥、双重 SHA-256 等设计，认为他展现了资深应用密码学家的功力与践行勇气的快乐。"
+    },
+    {
+      "startTime": 4971,
+      "title": "比特币可能怎么失败",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "阿剑列举量子计算机突袭、脚本漏洞等失败可能，但更担心慢性死亡：如果没人再在乎验证成本、都把钱存交易所，系统会逐渐失去吸引力。"
+    },
+    {
+      "startTime": 5321,
+      "title": "近地轨道上的飞船",
+      "img": "https://media-one.wavpub.com/covers/cbd163a7-5542-47ee-abde-28aa43c8f252/b6d6e17c4585605d.jpg",
+      "summary": "主播用飞船和元气弹比喻比特币：装的人不多、门槛高，但地球上很多人像跑全节点一样贡献能量托着它飞。阿剑说这段一定要录进去。"
+    }
+  ]
+}

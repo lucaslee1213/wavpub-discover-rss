@@ -132,10 +132,10 @@ def clean_notes_html(raw_html: str, base_url: str = SITE_URL) -> str:
     cleaned = raw_html
     # Drop embedded interactive/decorative blocks defensively
     cleaned = re.sub(r"<(script|style|svg)\b[^>]*>.*?</\1>", "", cleaned, flags=re.S | re.I)
-    # Turn play-timestamp buttons into bold timestamps (podcast apps auto-link them)
+    # Turn play-timestamp buttons into plain timestamps so podcast clients auto-link and seek in-app
     cleaned = re.sub(
         r"<button\b[^>]*>(.*?)</button>",
-        lambda m: f"<strong>{m.group(1).strip()}</strong>" if m.group(1).strip() else "",
+        lambda m: m.group(1).strip() if m.group(1).strip() else "",
         cleaned,
         flags=re.S | re.I,
     )
@@ -279,6 +279,39 @@ def format_duration(seconds: int | float | None) -> str:
     if h:
         return f"{h:02d}:{m:02d}:{s:02d}"
     return f"{m:02d}:{s:02d}"
+
+
+def chapter_start_seconds(ch: dict[str, Any]) -> int:
+    """Return chapter start time in seconds from at_sec or HH:MM:SS / MM:SS string."""
+    raw_sec = ch.get("at_sec")
+    if raw_sec is not None:
+        try:
+            return max(0, int(float(raw_sec)))
+        except (TypeError, ValueError):
+            pass
+    at_text = str(ch.get("at") or "").strip()
+    if not at_text:
+        return 0
+    seg = at_text.split(":")
+    try:
+        nums = [int(float(x)) for x in seg]
+        if len(nums) == 3:
+            return max(0, nums[0] * 3600 + nums[1] * 60 + nums[2])
+        if len(nums) == 2:
+            return max(0, nums[0] * 60 + nums[1])
+        if len(nums) == 1:
+            return max(0, nums[0])
+    except (ValueError, IndexError):
+        pass
+    return 0
+
+
+def episode_slug(ep: dict[str, Any]) -> str:
+    """URL-safe unique slug derived from the episode page URL basename."""
+    path = urllib.parse.urlparse(str(ep.get("url") or "")).path.rstrip("/")
+    candidate = path.rsplit("/", 1)[-1] if path else ""
+    candidate = re.sub(r"[^A-Za-z0-9._-]+", "_", candidate)
+    return candidate or re.sub(r"[^A-Za-z0-9._-]+", "_", str(ep.get("id") or "episode"))
 
 
 def absolute_url(path_or_url: str | None, base: str = SITE_URL) -> str:
@@ -542,40 +575,26 @@ def build_item_html(ep: dict[str, Any]) -> str:
         for ch in ep["chapters"]:
             if not isinstance(ch, dict) or not ch.get("title"):
                 continue
-            at = f"<strong>{html_lib.escape(ch['at'])}</strong> " if ch.get("at") else ""
+            at = f"{html_lib.escape(ch['at'])} " if ch.get("at") else ""
             title = html_lib.escape(ch["title"])
             summary = f" — {html_lib.escape(ch['summary'])}" if ch.get("summary") else ""
             ch_items.append(f"<li>{at}{title}{summary}</li>")
         if ch_items:
             parts.append("<hr/><h3>章节概要</h3><ul>" + "".join(ch_items) + "</ul>")
 
-    # Interactive chapter timeline: click a timestamp to jump to that moment.
-    # Podcast apps also expose the same chapters natively via psc:chapters.
-    seek_base = ep.get("url") or ""
-    ch_links = []
+    # Plain-text chapter timestamps (no external <a> links) so podcast clients
+    # auto-detect them and seek inside the current episode player.
+    ch_lines = []
     for ch in ep.get("chapters") or []:
         if not isinstance(ch, dict) or not ch.get("title"):
             continue
         at_text = str(ch.get("at") or "").strip()
-        at_sec = ch.get("at_sec")
-        if at_sec is None and at_text:
-            seg = at_text.split(":")
-            try:
-                nums = [int(float(x)) for x in seg]
-                at_sec = nums[0] * 3600 + nums[1] * 60 + nums[2] if len(nums) == 3 else nums[0] * 60 + nums[1]
-            except (ValueError, IndexError):
-                at_sec = None
-        href = f"{seek_base}#t={int(at_sec)}" if seek_base and at_sec is not None else seek_base
-        time_html = (
-            f'<a href="{html_lib.escape(href, quote=True)}"><strong>{html_lib.escape(at_text)}</strong></a>'
-            if at_text else ""
-        )
         title_html = html_lib.escape(ch["title"])
         summary_html = f" — {html_lib.escape(ch['summary'])}" if ch.get("summary") else ""
-        sep = " " if time_html else ""
-        ch_links.append(f"<li>{time_html}{sep}{title_html}{summary_html}</li>")
-    if ch_links:
-        parts.append("<hr/><h3>章节时间线（点击跳转）</h3><ul>" + "".join(ch_links) + "</ul>")
+        prefix = f"{html_lib.escape(at_text)} " if at_text else ""
+        ch_lines.append(f"<li>{prefix}{title_html}{summary_html}</li>")
+    if ch_lines:
+        parts.append("<hr/><h3>章节时间线</h3><ul>" + "".join(ch_lines) + "</ul>")
 
     links = [f'<a href="{html_lib.escape(ep["url"], quote=True)}">在声湃查看详情与文字精读</a>']
     if ep.get("platform_url") and ep.get("platform_label"):
@@ -605,10 +624,47 @@ def wrap_cdata(text: str) -> str:
     return "<![CDATA[" + text.replace("]]>", "]]]]><![CDATA[>") + "]]>"
 
 
+def write_chapters_json(
+    episodes: list[dict[str, Any]],
+    chapters_dir: pathlib.Path,
+) -> int:
+    """Write Podcasting 2.0 chapters JSON files (application/json+chapters)."""
+    chapters_dir.mkdir(parents=True, exist_ok=True)
+    written = 0
+    for ep in episodes:
+        chapters = ep.get("chapters") or []
+        if not chapters:
+            continue
+        payload_chapters = []
+        for ch in chapters:
+            if not isinstance(ch, dict) or not ch.get("title"):
+                continue
+            entry: dict[str, Any] = {
+                "startTime": chapter_start_seconds(ch),
+                "title": ch["title"],
+            }
+            if ep.get("cover"):
+                entry["img"] = ep["cover"]
+            if ch.get("summary"):
+                entry["summary"] = ch["summary"]
+            payload_chapters.append(entry)
+        if not payload_chapters:
+            continue
+        data = {
+            "version": "1.2.0",
+            "chapters": payload_chapters,
+        }
+        out_path = chapters_dir / f"{episode_slug(ep)}.json"
+        out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        written += 1
+    return written
+
+
 def render_rss(
     meta: dict[str, Any],
     episodes: list[dict[str, Any]],
     feed_url: str = "",
+    chapters_base: str = "",
 ) -> str:
     generated_dt = parse_iso_datetime(meta.get("generated_at"))
     last_build = email.utils.format_datetime(generated_dt)
@@ -626,7 +682,8 @@ def render_rss(
         '  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"',
         '  xmlns:atom="http://www.w3.org/2005/Atom"',
         '  xmlns:content="http://purl.org/rss/1.0/modules/content/"',
-        '  xmlns:psc="http://podlove.org/simple-chapters">',
+        '  xmlns:psc="http://podlove.org/simple-chapters"',
+        '  xmlns:podcast="https://podcastindex.org/namespace/1.0">',
         "  <channel>",
         f"    <title>{xml_utils.escape(channel_title)}</title>",
         f"    <link>{xml_utils.escape(channel_link)}</link>",
@@ -688,26 +745,18 @@ def render_rss(
             for ch in chapters:
                 if not isinstance(ch, dict) or not ch.get("title"):
                     continue
-                start = ch.get("at_sec")
-                if start is None and ch.get("at"):
-                    seg = str(ch["at"]).split(":")
-                    try:
-                        nums = [int(float(x)) for x in seg]
-                        start = nums[0] * 3600 + nums[1] * 60 + nums[2] if len(nums) == 3 else nums[0] * 60 + nums[1]
-                    except (ValueError, IndexError):
-                        start = 0
-                if start is None:
-                    start = 0
-                try:
-                    start = int(start)
-                except (TypeError, ValueError):
-                    start = 0
-                h, rem = divmod(max(start, 0), 3600)
+                start = chapter_start_seconds(ch)
+                h, rem = divmod(start, 3600)
                 mi, s = divmod(rem, 60)
                 start_str = f"{h:02d}:{mi:02d}:{s:02d}.000"
                 title_esc = xml_utils.escape(ch["title"], {'"': "&quot;"})
                 lines.append(f'        <psc:chapter start="{start_str}" title="{title_esc}" />')
             lines.append("      </psc:chapters>")
+            if chapters_base:
+                ch_url = xml_utils.escape(f"{chapters_base}{episode_slug(ep)}.json", {'"': "&quot;"})
+                lines.append(
+                    f'      <podcast:chapters url="{ch_url}" type="application/json+chapters"/>'
+                )
         if ep.get("audio_url"):
             esc_audio = xml_utils.escape(ep["audio_url"], {'"': "&quot;"})
             audio_type = xml_utils.escape(ep.get("audio_type") or "audio/mp4", {'"': "&quot;"})
@@ -752,7 +801,12 @@ def main() -> int:
         args.history.parent.mkdir(parents=True, exist_ok=True)
         args.history.write_text(json.dumps(episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    rss_xml = render_rss(meta, episodes, feed_url=args.feed_url)
+    chapters_base = ""
+    if args.feed_url:
+        chapters_base = args.feed_url.rsplit("/", 1)[0] + "/chapters/"
+        write_chapters_json(episodes, args.output.parent / "chapters")
+
+    rss_xml = render_rss(meta, episodes, feed_url=args.feed_url, chapters_base=chapters_base)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(rss_xml, encoding="utf-8")
     print(

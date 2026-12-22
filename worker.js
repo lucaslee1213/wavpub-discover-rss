@@ -17,6 +17,31 @@ export default {
     if (reqUrl.pathname === "/favicon.ico") {
       return new Response(null, { status: 204 });
     }
+    const chaptersMatch = reqUrl.pathname.match(/^\/chapters\/([A-Za-z0-9._-]+)\.json$/);
+    if (chaptersMatch) {
+      const cache = caches.default;
+      const epCache = await cache.match(new Request(reqUrl.origin + "/__episodes.json", { method: "GET" }));
+      const list = epCache ? await epCache.json() : [];
+      const target = list.find((ep) => episodeSlug(ep) === chaptersMatch[1]);
+      if (!target || !Array.isArray(target.chapters) || !target.chapters.length) {
+        return new Response("Not Found", { status: 404 });
+      }
+      const chapters = target.chapters
+        .filter((c) => c && c.title)
+        .map((c) => {
+          const item = { startTime: chapterStartSec(c), title: c.title };
+          if (target.cover) item.img = target.cover;
+          if (c.summary) item.summary = c.summary;
+          return item;
+        });
+      return new Response(JSON.stringify({ version: "1.2.0", chapters }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json+chapters; charset=utf-8",
+          "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}`,
+        },
+      });
+    }
     if (reqUrl.pathname !== "/" && reqUrl.pathname !== "/feed.xml" && reqUrl.pathname !== "/rss.xml") {
       return new Response("Not Found. Use /feed.xml", { status: 404 });
     }
@@ -63,7 +88,8 @@ export default {
     }
 
     const selfUrl = reqUrl.origin + "/feed.xml";
-    const xml = renderRss(meta, episodes, selfUrl);
+    const chaptersBase = reqUrl.origin + "/chapters/";
+    const xml = renderRss(meta, episodes, selfUrl, chaptersBase);
     const out = new Response(xml, {
       status: 200,
       headers: {
@@ -72,6 +98,14 @@ export default {
       },
     });
     ctx.waitUntil(cache.put(cacheKey, out.clone()));
+    ctx.waitUntil(
+      cache.put(
+        new Request(reqUrl.origin + "/__episodes.json", { method: "GET" }),
+        new Response(JSON.stringify(episodes), {
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}` },
+        })
+      )
+    );
     return out;
   },
 };
@@ -290,10 +324,7 @@ function cleanNotesHtml(rawHtml) {
   if (!rawHtml) return "";
   let cleaned = String(rawHtml);
   cleaned = cleaned.replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
-  cleaned = cleaned.replace(/<button\b[^>]*>([\s\S]*?)<\/button>/gi, (_m, inner) => {
-    const text = inner.trim();
-    return text ? `<strong>${text}</strong>` : "";
-  });
+  cleaned = cleaned.replace(/<button\b[^>]*>([\s\S]*?)<\/button>/gi, (_m, inner) => inner.trim() || "");
   cleaned = cleaned.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
   cleaned = cleaned.replace(/(href|src)=(["'])(\/[^"']*)\2/gi, (_m, attr, q, p) => `${attr}=${q}${absUrl(p)}${q}`);
   return cleaned.trim();
@@ -392,6 +423,30 @@ function formatDuration(sec) {
   return h ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
+function chapterStartSec(ch) {
+  if (ch && ch.at_sec !== undefined && Number.isFinite(Number(ch.at_sec))) {
+    return Math.max(0, Math.floor(Number(ch.at_sec)));
+  }
+  const atText = String((ch && ch.at) || "").trim();
+  if (!atText) return 0;
+  const parts = atText.split(":").map((x) => Number.parseFloat(x));
+  if (parts.some((n) => !Number.isFinite(n))) return 0;
+  if (parts.length === 3) return Math.max(0, Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2]));
+  if (parts.length === 2) return Math.max(0, Math.floor(parts[0] * 60 + parts[1]));
+  if (parts.length === 1) return Math.max(0, Math.floor(parts[0]));
+  return 0;
+}
+
+function episodeSlug(ep) {
+  try {
+    const path = new URL(ep.url).pathname.replace(/\/+$/, "");
+    const base = path.split("/").pop() || "";
+    return base.replace(/[^A-Za-z0-9._-]+/g, "_") || String(ep.id || "episode").replace(/[^A-Za-z0-9._-]+/g, "_");
+  } catch (_err) {
+    return String(ep.id || "episode").replace(/[^A-Za-z0-9._-]+/g, "_");
+  }
+}
+
 function buildItemHtml(ep) {
   const parts = [];
   if (ep.cover) {
@@ -424,24 +479,22 @@ function buildItemHtml(ep) {
     const chItems = ep.chapters
       .filter((c) => c && c.title)
       .map((c) => {
-        const at = c.at ? `<strong>${escXml(c.at)}</strong> ` : "";
+        const at = c.at ? `${escXml(c.at)} ` : "";
         const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
         return `<li>${at}${escXml(c.title)}${sum}</li>`;
       });
     if (chItems.length) parts.push(`<hr/><h3>章节概要</h3><ul>${chItems.join("")}</ul>`);
   }
-  // Interactive chapter timeline: click a timestamp to jump to that moment.
+  // Plain-text chapter timestamps (no external <a> links) so podcast clients auto-link and seek in-app.
   if (ep.chapters && ep.chapters.length) {
-    const seekBase = ep.url || "";
-    const chLinks = ep.chapters
+    const chLines = ep.chapters
       .filter((c) => c && c.title)
       .map((c) => {
-        const href = Number.isFinite(c.at_sec) ? `${seekBase}#t=${Math.floor(c.at_sec)}` : seekBase;
-        const timeHtml = c.at ? `<a href="${escXml(href)}"><strong>${escXml(c.at)}</strong></a> ` : "";
+        const at = c.at ? `${escXml(c.at)} ` : "";
         const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
-        return `<li>${timeHtml}${escXml(c.title)}${sum}</li>`;
+        return `<li>${at}${escXml(c.title)}${sum}</li>`;
       });
-    parts.push(`<hr/><h3>章节时间线（点击跳转）</h3><ul>${chLinks.join("")}</ul>`);
+    parts.push(`<hr/><h3>章节时间线</h3><ul>${chLines.join("")}</ul>`);
   }
   const links = [`<a href="${escXml(ep.url)}">在声湃查看详情与文字精读</a>`];
   if (ep.platform_url && ep.platform_label) {
@@ -454,7 +507,7 @@ function buildItemHtml(ep) {
   return parts.join("\n");
 }
 
-function renderRss(meta, episodes, feedUrl) {
+function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
   const title = "声湃 · 每日发现";
   const link = "https://wav.pub/#discover";
   const desc = "聚合声湃（wav.pub）每日发现的值得听的中文播客单集。音频直连官方地址播放，详情与更多节目请访问声湃官网。";
@@ -467,7 +520,8 @@ function renderRss(meta, episodes, feedUrl) {
     '  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"',
     '  xmlns:atom="http://www.w3.org/2005/Atom"',
     '  xmlns:content="http://purl.org/rss/1.0/modules/content/",',
-    '  xmlns:psc="http://podlove.org/simple-chapters">',
+    '  xmlns:psc="http://podlove.org/simple-chapters"',
+    '  xmlns:podcast="https://podcastindex.org/namespace/1.0">',
     "  <channel>",
     `    <title>${escXml(title)}</title>`,
     `    <link>${escXml(link)}</link>`,
@@ -509,6 +563,24 @@ function renderRss(meta, episodes, feedUrl) {
     if (ep.category) out.push(`      <category>${escXml(ep.category)}</category>`);
     if (ep.cover) out.push(`      <itunes:image href="${escXml(ep.cover)}"/>`);
     if (dur) out.push(`      <itunes:duration>${escXml(dur)}</itunes:duration>`);
+    if (ep.chapters && ep.chapters.length) {
+      out.push('      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">');
+      for (const c of ep.chapters) {
+        if (!c || !c.title) continue;
+        const start = chapterStartSec(c);
+        const h = Math.floor(start / 3600);
+        const mi = Math.floor((start % 3600) / 60);
+        const s = start % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        const startStr = `${pad(h)}:${pad(mi)}:${pad(s)}.000`;
+        out.push(`        <psc:chapter start="${startStr}" title="${escXml(c.title)}" />`);
+      }
+      out.push("      </psc:chapters>");
+      if (chaptersBase) {
+        const chUrl = `${chaptersBase}${episodeSlug(ep)}.json`;
+        out.push(`      <podcast:chapters url="${escXml(chUrl)}" type="application/json+chapters"/>`);
+      }
+    }
     if (ep.audio_url) {
       out.push(`      <enclosure url="${escXml(ep.audio_url)}" length="0" type="${escXml(ep.audio_type || "audio/mp4")}"/>`);
     }
