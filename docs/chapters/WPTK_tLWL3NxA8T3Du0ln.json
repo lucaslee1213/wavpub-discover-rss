@@ -1,0 +1,89 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 1,
+      "title": "把产品测试现场搬进录音棚",
+      "endTime": 333,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "节目开场介绍两位嘉宾：饮料行业研究负责人程皓和新生代研究员 Serena。Cecilia 说明本期要微缩还原产品测试现场，并交代三个局限：样本量小、测试者构成不具代表性、场景受限。随后介绍三轮测试设计：盲测、品牌测试、场景测试。"
+    },
+    {
+      "startTime": 334,
+      "title": "为什么产品测试要分三个阶段",
+      "endTime": 652,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "程皓解释三轮测试分别对应研发部门看纯粹产品力、上市前看品牌与概念加持、以及模拟真实使用场景。Patrick 用可口可乐与百事可乐的盲测案例说明盲测的局限，Serena 提到 Q Grader 专业感官测试与普通消费者测试的区别。"
+    },
+    {
+      "startTime": 652,
+      "title": "第一轮盲测：编号、问卷与第一口",
+      "endTime": 1074,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "程皓发放纸质问卷，解释编号用 P、Q、R 而非 1、2、3 是为了避免顺序暗示，并说明实际测试会循环顺序。三人用吸管小口品尝第一杯，对总体喜好度、苦味等级与喜好度、开放题分别作答，过程中对题目设计提出疑问。"
+    },
+    {
+      "startTime": 1074,
+      "title": "同一杯咖啡，三种评价线",
+      "endTime": 1309,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "三人分享第一杯打分：Cecilia 7 分、Patrick 6 分、Serena 4 分。Serena 和 Patrick 喝出木质味、杂质味、纸板味，Cecilia 只觉得跟普通冰美式差不多。程皓指出实际分析会分人群，并解释九分量表为何不用 0 到 10 分。"
+    },
+    {
+      "startTime": 1309,
+      "title": "第二杯：比较干扰与余味后劲",
+      "endTime": 1710,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "第二杯上来，Patrick 感到比较带来的打分困难，Serena 觉得更涩、有拉舌头感，Cecilia 因余味越来越不喜欢当场改分。程皓解释实际测试会提供足量产品、记录饮用量，并提到余味题和购买意向题的作用。"
+    },
+    {
+      "startTime": 1710,
+      "title": "第三杯：有人锁死，有人被期望拉低",
+      "endTime": 1920,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "第三杯 Cecilia 给出特别喜欢，Serena 喝出花香也选最高分，Patrick 整体不错但单项分不高，程皓因第一杯印象好、期望被拉高而给低分。程皓指出三杯同时上导致冰块融化速度不同，严谨测试应控制温度。"
+    },
+    {
+      "startTime": 1920,
+      "title": "盲测复盘：它到底测什么",
+      "endTime": 2090,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "程皓总结盲测用于研发早期，降低大批量上市的风险，产品是承诺，盲测是兑现承诺的门槛。他还提到有时“吃不出差别”反而是好事，比如低成本原料替换时消费者感知不到差异。"
+    },
+    {
+      "startTime": 2090,
+      "title": "品牌揭晓：分数剧烈波动",
+      "endTime": 2545,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "答案揭晓：Manner SOE、星巴克精粹浓缩、瑞幸小黑杯。Patrick 因确认杂质味和对 Manner 出品不稳定的印象大幅降分，Cecilia 因没有杯套降分，Serena 因熟悉感和店员态度升分。星巴克让 Patrick 震惊于自己盲测时写下“不熟悉”，Cecilia 知道价格后更失落。"
+    },
+    {
+      "startTime": 2545,
+      "title": "品牌滤镜与产品承诺",
+      "endTime": 2889,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "程皓用纸吸管案例说明品牌概念可以反转评价，Cecilia 分享红酒价位实验，说明价格预期影响大脑愉悦反应。程皓强调营销决定尝试、产品决定复购，产品测试中品牌、价格、包装、规格都会影响结果。"
+    },
+    {
+      "startTime": 2889,
+      "title": "瑞幸的反向惊喜与包装的作用",
+      "endTime": 3137,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "第三杯瑞幸揭晓后，Cecilia 和 Serena 维持最高分，Patrick 觉得超出预期。程皓解释带品牌测试中包装是重要元素，不同包装会影响味觉体验和饮用场景期待。"
+    },
+    {
+      "startTime": 3137,
+      "title": "场景测试：何时何地与谁",
+      "endTime": 3645,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "程皓用洗衣凝珠留置测试、辣味咖啡区域限定、百奇百醇上市调研等案例说明场景测试的逻辑。Patrick 分享买两百杯咖啡给客户的犹豫，Cecilia 分享电影院爆米花经历，说明场景会改变消费判断。"
+    },
+    {
+      "startTime": 3645,
+      "title": "三种测试的适用阶段与收尾",
+      "endTime": 3794,
+      "img": "https://media-one.wavpub.com/covers/6603de3e-bc89-4aa0-8dbe-163ec78744ea/2bca46afb8b656ef.jpg",
+      "summary": "程皓梳理盲测用于研发早期、品牌测试用于上市前验证、场景测试用于场景强相关产品，强调没有哪种方法最好，只有阶段是否合适。Cecilia 总结盲测和会议室讨论都不够，真实场景才算数，节目在致谢中结束。"
+    }
+  ]
+}
