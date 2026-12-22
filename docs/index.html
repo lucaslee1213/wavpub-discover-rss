@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>声湃 · 每日发现 RSS</title>
+  <link rel="alternate" type="application/rss+xml" title="声湃 · 每日发现" href="./feed.xml" />
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; }
+    body { max-width: 640px; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; }
+    .box { display: flex; gap: .5rem; margin: 1.25rem 0; }
+    input { flex: 1; padding: .55rem .75rem; font-size: .95rem; border: 1px solid #8886; border-radius: 8px; }
+    button { padding: .55rem 1rem; font-size: .95rem; border: 1px solid #8886; border-radius: 8px; cursor: pointer; }
+    a { color: #2563eb; }
+    .note { opacity: .75; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>声湃 · 每日发现 RSS</h1>
+  <p>自动聚合 <a href="https://wav.pub/#discover" target="_blank" rel="noopener">声湃（wav.pub）每日发现</a> 的中文播客单集，音频直连官方回源播放。</p>
+  <div class="box">
+    <input id="rss" type="text" readonly />
+    <button id="copy" type="button">复制链接</button>
+  </div>
+  <p><a href="./feed.xml">直接打开 feed.xml</a></p>
+  <p class="note">每天北京时间 09:30 与 21:30 由 GitHub Actions 自动更新，并保留历史发现单集。</p>
+  <script>
+    const url = new URL("./feed.xml", location.href).toString();
+    const input = document.getElementById("rss");
+    const btn = document.getElementById("copy");
+    input.value = url;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = "已复制";
+        setTimeout(() => (btn.textContent = "复制链接"), 1800);
+      } catch {
+        input.select();
+      }
+    });
+  </script>
+</body>
+</html>

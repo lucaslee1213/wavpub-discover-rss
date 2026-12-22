@@ -1,0 +1,8 @@
+name = "wavpub-discover-rss"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Optional: uncomment after creating a KV namespace to accumulate historical daily discoveries
+# [[kv_namespaces]]
+# binding = "HISTORY_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
