@@ -9,8 +9,10 @@
 const SITE_URL = "https://wav.pub/";
 const CACHE_TTL_SECONDS = 3600;
 const MAX_ITEMS = 120;
-const DETAILS_VERSION = 2;
+const DETAILS_VERSION = 3;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ARTWORK_PROCESS = "image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82";
+const IMAGE_INFO_CACHE = new Map();
 const CACHED_DETAIL_KEYS = [
   "shownotes_html",
   "highlights",
@@ -23,6 +25,8 @@ const CACHED_DETAIL_KEYS = [
   "ads",
   "notes_marks",
   "transcript_url",
+  "audio_size",
+  "artwork_url",
   "details_version",
   "shownotes_fetched",
 ];
@@ -109,7 +113,18 @@ export default {
 
     const selfUrl = reqUrl.origin + "/feed.xml";
     const chaptersBase = reqUrl.origin + "/chapters/";
-    const xml = renderRss(meta, episodes, selfUrl, chaptersBase);
+    let channelArtwork = "";
+    for (const ep of episodes) {
+      if (ep.artwork_url) {
+        channelArtwork = ep.artwork_url;
+        break;
+      }
+    }
+    if (!channelArtwork && episodes.length) {
+      const firstCover = episodes.find((e) => e.cover);
+      if (firstCover) channelArtwork = ossResize(firstCover.cover);
+    }
+    const xml = renderRss(meta, episodes, selfUrl, chaptersBase, channelArtwork);
     const out = new Response(xml, {
       status: 200,
       headers: {
@@ -460,6 +475,65 @@ function isUuid(val) {
   return Boolean(val && UUID_RE.test(String(val).trim()));
 }
 
+function ossResize(cover) {
+  if (!cover) return "";
+  if (cover.includes("x-oss-process=")) return cover;
+  if (!cover.includes("media-one.wavpub.com")) return cover;
+  const sep = cover.includes("?") ? "&" : "?";
+  return `${cover}${sep}x-oss-process=${ARTWORK_PROCESS}`;
+}
+
+async function artworkUrl(cover, minSize = 1400) {
+  if (!cover) return "";
+  if (cover.includes("x-oss-process=")) return cover;
+  if (!cover.includes("media-one.wavpub.com")) return cover;
+  let dims = IMAGE_INFO_CACHE.get(cover);
+  if (dims === undefined) {
+    try {
+      const sep = cover.includes("?") ? "&" : "?";
+      const ir = await fetch(`${cover}${sep}x-oss-process=image/info`, {
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)" },
+      });
+      if (ir.ok) {
+        const info = await ir.json();
+        const w = Number(info?.ImageWidth?.value || 0);
+        const h = Number(info?.ImageHeight?.value || 0);
+        dims = w > 0 && h > 0 ? { w, h } : null;
+      } else {
+        dims = null;
+      }
+    } catch (_err) {
+      dims = null;
+    }
+    IMAGE_INFO_CACHE.set(cover, dims);
+  }
+  if (dims === null) return cover;
+  if (dims.w < minSize || dims.h < minSize) return "";
+  return ossResize(cover);
+}
+
+async function resolveAudioSize(ep) {
+  const existing = Number(ep.audio_size || 0);
+  if (existing > 0) return existing;
+  if (!ep.audio_url) return 0;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const hr = await fetch(ep.audio_url, {
+        method: "HEAD",
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)" },
+      });
+      const cl = hr.headers.get("Content-Length");
+      if (cl && /^\d+$/.test(cl) && Number(cl) > 0) {
+        ep.audio_size = Number(cl);
+        return ep.audio_size;
+      }
+    } catch (_err) {
+      // retry
+    }
+  }
+  return 0;
+}
+
 async function resolveTranscriptUrl(ep, rssCache) {
   const epUuid = String(ep.id || "").trim();
   if (!isUuid(epUuid)) return "";
@@ -515,7 +589,10 @@ async function enrichWithShownotes(episodes, limit = 8) {
   let fetched = 0;
   const rssCache = new Map();
   for (const ep of episodes) {
-    if (ep.shownotes_fetched && ep.details_version === DETAILS_VERSION) continue;
+    if (ep.shownotes_fetched && ep.details_version === DETAILS_VERSION) {
+      await resolveAudioSize(ep);
+      continue;
+    }
     if (!ep.url || !ep.url.startsWith("http")) continue;
     if (fetched >= limit) break;
     try {
@@ -532,6 +609,9 @@ async function enrichWithShownotes(episodes, limit = 8) {
         Object.assign(ep, details);
         const transcriptUrl = await resolveTranscriptUrl(ep, rssCache);
         if (transcriptUrl) ep.transcript_url = transcriptUrl;
+        const art = await artworkUrl(ep.cover || "", 1400);
+        if (art) ep.artwork_url = art;
+        await resolveAudioSize(ep);
         fetched += 1;
       }
     } catch (_err) {
@@ -706,12 +786,12 @@ function buildSubtitle(ep) {
   return text;
 }
 
-function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
+function renderRss(meta, episodes, feedUrl, chaptersBase = "", channelArtwork = "") {
   const title = "声湃 · 每日发现";
-  const link = "https://wav.pub/#discover";
+  const link = "https://wav.pub/";
   const desc = "聚合声湃（wav.pub）每日发现的值得听的中文播客单集。音频直连官方地址播放，详情与更多节目请访问声湃官网。";
   const lastBuild = new Date(Date.parse(meta.generated_at) || Date.now()).toUTCString();
-  const cover = (episodes.find((e) => e.cover) || {}).cover || "";
+  const cover = channelArtwork || (episodes.find((e) => e.cover) || {}).cover || "";
 
   const out = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -725,11 +805,15 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
     `    <title>${escXml(title)}</title>`,
     `    <link>${escXml(link)}</link>`,
     `    <description>${escXml(desc)}</description>`,
-    "    <language>zh-CN</language>",
+    `    <language>zh-cn</language>`,
     "    <copyright>原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。</copyright>",
     `    <lastBuildDate>${escXml(lastBuild)}</lastBuildDate>`,
     "    <generator>wavpub-discover-rss-worker</generator>",
     "    <itunes:author>声湃 WavPub (非官方聚合)</itunes:author>",
+    "    <itunes:owner>",
+    "      <itunes:name>声湃每日发现（非官方聚合）</itunes:name>",
+    "      <itunes:email>lucaslee1213@users.noreply.github.com</itunes:email>",
+    "    </itunes:owner>",
     "    <itunes:type>episodic</itunes:type>",
     `    <itunes:summary>${escXml(desc)}</itunes:summary>`,
     "    <itunes:explicit>false</itunes:explicit>",
@@ -764,7 +848,7 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
     if (subtitle) out.push(`      <itunes:subtitle>${escXml(subtitle)}</itunes:subtitle>`);
     if (summary) out.push(`      <itunes:summary>${escXml(summary)}</itunes:summary>`);
     if (ep.category) out.push(`      <category>${escXml(ep.category)}</category>`);
-    if (ep.cover) out.push(`      <itunes:image href="${escXml(ep.cover)}"/>`);
+    if (ep.artwork_url) out.push(`      <itunes:image href="${escXml(ep.artwork_url)}"/>`);
     if (dur) out.push(`      <itunes:duration>${escXml(dur)}</itunes:duration>`);
     if (ep.chapters && ep.chapters.length) {
       out.push('      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">');
@@ -785,7 +869,7 @@ function renderRss(meta, episodes, feedUrl, chaptersBase = "") {
       }
     }
     if (ep.audio_url) {
-      out.push(`      <enclosure url="${escXml(ep.audio_url)}" length="0" type="${escXml(ep.audio_type || "audio/mp4")}"/>`);
+      out.push(`      <enclosure url="${escXml(ep.audio_url)}" length="${Number(ep.audio_size || 0)}" type="${escXml(ep.audio_type || "audio/mp4")}"/>`);
     }
     if (ep.transcript_url) {
       out.push(`      <podcast:transcript url="${escXml(ep.transcript_url)}" type="text/vtt" language="zh-CN" rel="captions"/>`);

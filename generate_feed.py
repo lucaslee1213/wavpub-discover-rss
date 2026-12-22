@@ -29,8 +29,10 @@ SITE_URL = "https://wav.pub/"
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; WavPubDiscoverRSS/1.0; +https://wav.pub/)"
 MAX_HISTORY_ITEMS = 120
 BEIJING_TZ = dt.timezone(dt.timedelta(hours=8))
-DETAILS_VERSION = 2
+DETAILS_VERSION = 3
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+ARTWORK_PROCESS = "image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82"
+IMAGE_INFO_CACHE: dict[str, tuple[int, int] | None] = {}
 CACHED_DETAIL_KEYS = (
     "shownotes_html",
     "highlights",
@@ -43,6 +45,7 @@ CACHED_DETAIL_KEYS = (
     "ads",
     "notes_marks",
     "transcript_url",
+    "audio_size",
     "details_version",
     "shownotes_fetched",
 )
@@ -382,6 +385,91 @@ def resolve_transcript_url(ep: dict[str, Any], rss_cache: dict[str, str] | None 
     return ""
 
 
+def _oss_add_process(url: str, process: str) -> str:
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}x-oss-process={process}"
+
+
+def _cover_dimensions(cover: str) -> tuple[int, int] | None:
+    """Query Aliyun OSS image/info for cover width/height (cached, small JSON)."""
+    if not cover:
+        return None
+    if cover in IMAGE_INFO_CACHE:
+        return IMAGE_INFO_CACHE[cover]
+    dims: tuple[int, int] | None = None
+    if "media-one.wavpub.com" in cover and "x-oss-process=" not in cover:
+        info_url = _oss_add_process(cover, "image/info")
+        try:
+            req = urllib.request.Request(info_url, headers={"User-Agent": DEFAULT_USER_AGENT})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                info = json.loads(resp.read().decode("utf-8", errors="replace"))
+            w = int(info.get("ImageWidth", {}).get("value") or 0)
+            h = int(info.get("ImageHeight", {}).get("value") or 0)
+            if w > 0 and h > 0:
+                dims = (w, h)
+        except Exception:
+            dims = None
+    IMAGE_INFO_CACHE[cover] = dims
+    return dims
+
+
+def artwork_url(cover: str, min_size: int = 1400) -> str:
+    """Return Apple-compliant 1400x1400 <512KB JPEG artwork URL (or '' if smaller)."""
+    if not cover:
+        return ""
+    if "x-oss-process=" in cover:
+        return cover
+    if "media-one.wavpub.com" in cover:
+        dims = _cover_dimensions(cover)
+        if dims is None:
+            return cover
+        if dims[0] < min_size or dims[1] < min_size:
+            return ""
+        return _oss_add_process(cover, ARTWORK_PROCESS)
+    return cover
+
+
+def pick_channel_artwork(episodes: list[dict[str, Any]]) -> str:
+    """Pick a >=1400x1400 compliant cover for the channel (fallback to any resized cover)."""
+    for ep in episodes:
+        art = artwork_url(ep.get("cover") or "", 1400)
+        if art:
+            return art
+    for ep in episodes:
+        cover = ep.get("cover") or ""
+        if cover:
+            return _oss_add_process(cover, ARTWORK_PROCESS) if "media-one.wavpub.com" in cover else cover
+    return ""
+
+
+def _resolve_audio_size(ep: dict[str, Any]) -> int:
+    existing = ep.get("audio_size")
+    try:
+        if existing and int(existing) > 0:
+            return int(existing)
+    except (TypeError, ValueError):
+        pass
+    audio_url = str(ep.get("audio_url") or "").strip()
+    if not audio_url:
+        return 0
+    for _attempt in range(2):
+        try:
+            req = urllib.request.Request(
+                audio_url,
+                method="HEAD",
+                headers={"User-Agent": DEFAULT_USER_AGENT},
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                cl = resp.headers.get("Content-Length")
+                if cl and cl.isdigit() and int(cl) > 0:
+                    size = int(cl)
+                    ep["audio_size"] = size
+                    return size
+        except Exception:
+            continue
+    return 0
+
+
 def enrich_with_shownotes(
     episodes: list[dict[str, Any]],
     delay_sec: float = 0.3,
@@ -392,6 +480,7 @@ def enrich_with_shownotes(
     rss_cache: dict[str, str] = {}
     for ep in episodes:
         if ep.get("shownotes_fetched") and ep.get("details_version") == DETAILS_VERSION:
+            _resolve_audio_size(ep)
             continue
         url = ep.get("url") or ""
         if not url.startswith("http"):
@@ -408,6 +497,7 @@ def enrich_with_shownotes(
                 transcript = resolve_transcript_url(ep, rss_cache)
                 if transcript:
                     ep["transcript_url"] = transcript
+                _resolve_audio_size(ep)
                 fetched += 1
         except Exception as exc:
             print(f"[warn] Failed to fetch shownotes for {url}: {exc}", file=sys.stderr)
@@ -909,9 +999,9 @@ def render_rss(
 ) -> str:
     generated_dt = parse_iso_datetime(meta.get("generated_at"))
     last_build = email.utils.format_datetime(generated_dt)
-    channel_image = next((ep["cover"] for ep in episodes if ep.get("cover")), "")
+    channel_image = pick_channel_artwork(episodes)
     channel_title = "声湃 · 每日发现"
-    channel_link = "https://wav.pub/#discover"
+    channel_link = "https://wav.pub/"
     channel_desc = (
         "聚合声湃（wav.pub）每日发现的值得听的中文播客单集。"
         "音频直连官方地址播放，详情与更多节目请访问声湃官网。"
@@ -929,11 +1019,15 @@ def render_rss(
         f"    <title>{xml_utils.escape(channel_title)}</title>",
         f"    <link>{xml_utils.escape(channel_link)}</link>",
         f"    <description>{xml_utils.escape(channel_desc)}</description>",
-        "    <language>zh-CN</language>",
+        "    <language>zh-cn</language>",
         "    <copyright><![CDATA[原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。]]></copyright>",
         f"    <lastBuildDate>{xml_utils.escape(last_build)}</lastBuildDate>",
         "    <generator>wavpub-discover-rss</generator>",
         "    <itunes:author>声湃 WavPub (非官方聚合)</itunes:author>",
+        "    <itunes:owner>",
+        "      <itunes:name>声湃每日发现（非官方聚合）</itunes:name>",
+        "      <itunes:email>lucaslee1213@users.noreply.github.com</itunes:email>",
+        "    </itunes:owner>",
         "    <itunes:type>episodic</itunes:type>",
         f"    <itunes:summary>{xml_utils.escape(channel_desc)}</itunes:summary>",
         "    <itunes:explicit>false</itunes:explicit>",
@@ -981,8 +1075,10 @@ def render_rss(
         if ep.get("category"):
             lines.append(f"      <category>{xml_utils.escape(ep['category'])}</category>")
         if ep.get("cover"):
-            esc_cover = xml_utils.escape(ep["cover"], {'"': "&quot;"})
-            lines.append(f'      <itunes:image href="{esc_cover}"/>')
+            item_art = artwork_url(ep["cover"], 1400)
+            if item_art:
+                esc_cover = xml_utils.escape(item_art, {'"': "&quot;"})
+                lines.append(f'      <itunes:image href="{esc_cover}"/>')
         if dur_str:
             lines.append(f"      <itunes:duration>{xml_utils.escape(dur_str)}</itunes:duration>")
         chapters = ep.get("chapters") or []
@@ -1011,7 +1107,8 @@ def render_rss(
         if ep.get("audio_url"):
             esc_audio = xml_utils.escape(ep["audio_url"], {'"': "&quot;"})
             audio_type = xml_utils.escape(ep.get("audio_type") or "audio/mp4", {'"': "&quot;"})
-            lines.append(f'      <enclosure url="{esc_audio}" length="0" type="{audio_type}"/>')
+            audio_len = int(ep.get("audio_size") or 0)
+            lines.append(f'      <enclosure url="{esc_audio}" length="{audio_len}" type="{audio_type}"/>')
         lines.append("    </item>")
 
     lines.extend(["  </channel>", "</rss>", ""])

@@ -139,7 +139,6 @@
       }
     ],
     "show_rss": "https://proxy.wavpub.com/manana.xml",
-    "shownotes_fetched": true,
     "summary": "一场线下创客论坛的对谈，三位背景迥异的创业者同台：做 XR 自媒体兼线下体验馆的团队，把韩国男团的立体拍摄片段做成沉浸式偶像体验，靠品牌方买单跑通商业闭环；工业设计师在电路板上做艺术，靠极致差异化拿下科技公司的定制订单，也坦承一千个会员卡只能挑出五百个良品；由高中生组成、八十三人却只有个位数正职的团队，用飞书和 AI 把任务拆到小时级，让任何人（包括 agent）都能接替任何位置。三人分别谈了谷子经济的市场变化、AI 陪伴产品的记忆技术、团队结构与资金来源，最后落到同一个问题：当工具门槛被削平，人的审美与创造力还剩下什么。",
     "audience": {
       "line": "25–34 岁为主 · 偏男性 · 消费力中等",
@@ -247,8 +246,10 @@
         "label": "老麦聊少数派"
       }
     ],
-    "details_version": 2,
-    "transcript_url": "https://wav.pub/feed/e07fd86e-382d-4756-a18c-b9a7a8c670f7/transcripts/9ffe55e2-d230-4ccc-878f-552998d61a50.vtt"
+    "transcript_url": "https://wav.pub/feed/e07fd86e-382d-4756-a18c-b9a7a8c670f7/transcripts/9ffe55e2-d230-4ccc-878f-552998d61a50.vtt",
+    "details_version": 3,
+    "shownotes_fetched": true,
+    "audio_size": 47201229
   },
   {
     "id": "c9829a91-bf18-4fca-be0f-a028bac777af",
@@ -411,7 +412,6 @@
       }
     ],
     "show_rss": "http://www.ximalaya.com/album/39007256.xml",
-    "shownotes_fetched": true,
     "summary": "高健与连续创业者熊猫聊杭州西湖边的小生意：九平米亭子年租三百万的真实逻辑、湖滨市集一万四一个摊位的投流式成本、武林夜市的烟火气与消费力天花板、灵隐寺冰箱贴打败手串的消费降级、汉服旅拍看似火爆实则坪效低、淡旺季十倍差距，以及独立设计师如何从线上试水到线下寄售。最后介绍两人在武林路共创空间的合作邀请。",
     "audience": {
       "line": "25–34 岁为主 · 男女均衡 · 消费力中等",
@@ -543,8 +543,10 @@
         "label": "写在最后"
       }
     ],
-    "details_version": 2,
-    "transcript_url": "https://wav.pub/feed/78c53546-2d19-4693-b349-f4584ba5be26/transcripts/c9829a91-bf18-4fca-be0f-a028bac777af.vtt"
+    "transcript_url": "https://wav.pub/feed/78c53546-2d19-4693-b349-f4584ba5be26/transcripts/c9829a91-bf18-4fca-be0f-a028bac777af.vtt",
+    "details_version": 3,
+    "shownotes_fetched": true,
+    "audio_size": 25561608
   },
   {
     "id": "139ea991-8281-4071-aefe-49cd5d5c02ca",
@@ -700,7 +702,6 @@
       }
     ],
     "show_rss": "http://www.ximalaya.com/album/48835864.xml",
-    "shownotes_fetched": true,
     "summary": "持有比特币十几年的主播因一条“NSA 建议更换加密算法”的消息陷入恐慌，找来自己组装全节点、手把手教他运行的安全从业者阿剑对谈。阿剑推演了量子计算威胁下比特币的迁移难题：后量子签名体积膨胀数十倍，区块容量骤降；但更根本的挑战是几百万用户如何就升级达成社会协作。他回顾 2017 年扩容之争、Scaling Bitcoin 大会与 Taproot 升级，用加州淘金热的产权研究说明无主之地也能自发形成秩序，并分析中本聪在算法选择上的“不循规蹈矩”。最后两人讨论比特币可能失败的方式，阿剑认为慢性死亡比突然崩塌更值得担心。",
     "audience": {
       "line": "25–34 岁为主 · 偏男性 · 消费力较高",
@@ -822,8 +823,10 @@
         "label": "对比特币来说"
       }
     ],
-    "details_version": 2,
-    "transcript_url": "https://wav.pub/feed/cbd163a7-5542-47ee-abde-28aa43c8f252/transcripts/139ea991-8281-4071-aefe-49cd5d5c02ca.vtt"
+    "transcript_url": "https://wav.pub/feed/cbd163a7-5542-47ee-abde-28aa43c8f252/transcripts/139ea991-8281-4071-aefe-49cd5d5c02ca.vtt",
+    "details_version": 3,
+    "shownotes_fetched": true,
+    "audio_size": 44494303
   },
   {
     "id": "b10ee5ce-3c3c-4c69-bd9f-b17c3dd0e363",
@@ -958,7 +961,6 @@
       }
     ],
     "show_rss": "https://proxy.wavpub.com/amoxilin.xml",
-    "shownotes_fetched": true,
     "summary": "阿莫和西林的第一期播客，两位主播分别生活在米兰和北京，都做过脱单相关的工作。阿莫三十七岁主动分手，西林在二十八到三十岁间被“三十岁倒计时”反复折磨，最终在订婚前的某次分手后遇到现在的未婚夫。两人聊了东亚社会的人生时间表、消费观如何暴露价值观、分手冷静期的煎熬、向父母暴露脆弱带来的关系转变，以及“人生没有正确答案，只有当下清醒的选择”这一结论。",
     "audience": {
       "line": "25–34 岁为主 · 偏女性 · 消费力中等",
@@ -997,8 +999,10 @@
     ],
     "ads": [],
     "notes_marks": [],
-    "details_version": 2,
-    "transcript_url": "https://wav.pub/feed/22c03d34-d1d7-453b-858d-78e3ff45399c/transcripts/b10ee5ce-3c3c-4c69-bd9f-b17c3dd0e363.vtt"
+    "transcript_url": "https://wav.pub/feed/22c03d34-d1d7-453b-858d-78e3ff45399c/transcripts/b10ee5ce-3c3c-4c69-bd9f-b17c3dd0e363.vtt",
+    "details_version": 3,
+    "shownotes_fetched": true,
+    "audio_size": 46384045
   },
   {
     "id": "fea740eb-76f6-46a5-b7d4-cb13a8be6388",
@@ -1091,7 +1095,6 @@
       }
     ],
     "show_rss": "http://www.ximalaya.com/album/36766030.xml",
-    "shownotes_fetched": true,
     "summary": "这期节目对谈十位 Z 世代年轻人，围绕“在标准答案之外如何做选择”展开。受访者包括从乖乖女到独自去英国、香港、北京闯荡的自媒体人，把户外社团做成创业公司的组织者，NYU 商学院做了十段实习的学生，学美术出身、靠放歌解压的职场人，以及上海交大计算机专业、通过徒步打开世界的学生。他们分享了飞蚊症带来的衰老恐惧、休学打工攒钱旅行、退出创业公司后边哭边做事、七城办近两千人新生见面会、把紧张翻译成刺激、局部最优与全局最优等具体经历和判断方法。核心结论是：与其后悔选择，不如把当下的路走好；快乐比世俗成功更重要。",
     "audience": {
       "line": "25–34 岁为主 · 男女均衡 · 消费力较低",
@@ -1160,8 +1163,10 @@
     ],
     "ads": [],
     "notes_marks": [],
-    "details_version": 2,
-    "transcript_url": "https://wav.pub/feed/91abec11-838f-410b-9f7f-2d1db042b7f2/transcripts/fea740eb-76f6-46a5-b7d4-cb13a8be6388.vtt"
+    "transcript_url": "https://wav.pub/feed/91abec11-838f-410b-9f7f-2d1db042b7f2/transcripts/fea740eb-76f6-46a5-b7d4-cb13a8be6388.vtt",
+    "details_version": 3,
+    "shownotes_fetched": true,
+    "audio_size": 23441635
   },
   {
     "id": "554d3322-5cf0-4bc6-83db-af89efc2d3fe",
@@ -1311,7 +1316,6 @@
       }
     ],
     "show_rss": "https://feed.xyzfm.space/rrfqdk7wlb8n",
-    "shownotes_fetched": true,
     "summary": "胡叨叨这期节目围绕马伯庸小说《两京十五日》做人物志，把小说与电视剧中的人物逐一对照史书。节目先讲史书对朱瞻基南京往返的几十字记载如何被小说扩写成十五天悬疑框架，再依次梳理朱瞻基（能打仗、会画画、爱玩蛐蛐，但废后且让十位妃嫔殉葬）、于谦（少年时较真讲规矩，后来北京保卫战与冤死）、虚构人物吴定缘背后的靖难之役与铁铉守济南、苏荆溪背后的明代女医与宫廷殉葬制度，以及郑和、扬州盐商、纤夫孔十八、朱棣与建文帝下落之谜。节目强调历史人物复杂立体，并预告下一期讲黄册、宝钞、漕运等周边制度。",
     "audience": {
       "line": "25–34 岁为主 · 男女均衡 · 消费力中等",
@@ -1568,7 +1572,9 @@
         "label": "胡濙暗访十几年"
       }
     ],
-    "details_version": 2,
-    "transcript_url": "https://wav.pub/feed/3ac9c3d8-4284-4eaa-ac66-82c21945a26a/transcripts/554d3322-5cf0-4bc6-83db-af89efc2d3fe.vtt"
+    "transcript_url": "https://wav.pub/feed/3ac9c3d8-4284-4eaa-ac66-82c21945a26a/transcripts/554d3322-5cf0-4bc6-83db-af89efc2d3fe.vtt",
+    "details_version": 3,
+    "shownotes_fetched": true,
+    "audio_size": 108377277
   }
 ]
