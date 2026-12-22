@@ -183,12 +183,17 @@ def extract_episode_details(page_html: str) -> dict[str, Any]:
                 }
             )
 
-    chapters: list[dict[str, str]] = []
+    chapters: list[dict[str, Any]] = []
     for ch in node.get("chapters") or []:
         if isinstance(ch, dict) and ch.get("title"):
+            try:
+                at_sec = int(ch.get("at") or 0)
+            except (TypeError, ValueError):
+                at_sec = 0
             chapters.append(
                 {
                     "at": str(ch.get("at_text") or "").strip(),
+                    "at_sec": at_sec,
                     "title": str(ch.get("title") or "").strip(),
                     "summary": str(ch.get("summary") or "").strip(),
                 }
@@ -544,6 +549,34 @@ def build_item_html(ep: dict[str, Any]) -> str:
         if ch_items:
             parts.append("<hr/><h3>章节概要</h3><ul>" + "".join(ch_items) + "</ul>")
 
+    # Interactive chapter timeline: click a timestamp to jump to that moment.
+    # Podcast apps also expose the same chapters natively via psc:chapters.
+    seek_base = ep.get("url") or ""
+    ch_links = []
+    for ch in ep.get("chapters") or []:
+        if not isinstance(ch, dict) or not ch.get("title"):
+            continue
+        at_text = str(ch.get("at") or "").strip()
+        at_sec = ch.get("at_sec")
+        if at_sec is None and at_text:
+            seg = at_text.split(":")
+            try:
+                nums = [int(float(x)) for x in seg]
+                at_sec = nums[0] * 3600 + nums[1] * 60 + nums[2] if len(nums) == 3 else nums[0] * 60 + nums[1]
+            except (ValueError, IndexError):
+                at_sec = None
+        href = f"{seek_base}#t={int(at_sec)}" if seek_base and at_sec is not None else seek_base
+        time_html = (
+            f'<a href="{html_lib.escape(href, quote=True)}"><strong>{html_lib.escape(at_text)}</strong></a>'
+            if at_text else ""
+        )
+        title_html = html_lib.escape(ch["title"])
+        summary_html = f" — {html_lib.escape(ch['summary'])}" if ch.get("summary") else ""
+        sep = " " if time_html else ""
+        ch_links.append(f"<li>{time_html}{sep}{title_html}{summary_html}</li>")
+    if ch_links:
+        parts.append("<hr/><h3>章节时间线（点击跳转）</h3><ul>" + "".join(ch_links) + "</ul>")
+
     links = [f'<a href="{html_lib.escape(ep["url"], quote=True)}">在声湃查看详情与文字精读</a>']
     if ep.get("platform_url") and ep.get("platform_label"):
         links.append(
@@ -592,7 +625,8 @@ def render_rss(
         '<rss version="2.0"',
         '  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"',
         '  xmlns:atom="http://www.w3.org/2005/Atom"',
-        '  xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+        '  xmlns:content="http://purl.org/rss/1.0/modules/content/"',
+        '  xmlns:psc="http://podlove.org/simple-chapters">',
         "  <channel>",
         f"    <title>{xml_utils.escape(channel_title)}</title>",
         f"    <link>{xml_utils.escape(channel_link)}</link>",
@@ -648,6 +682,32 @@ def render_rss(
             lines.append(f'      <itunes:image href="{esc_cover}"/>')
         if dur_str:
             lines.append(f"      <itunes:duration>{xml_utils.escape(dur_str)}</itunes:duration>")
+        chapters = ep.get("chapters") or []
+        if chapters:
+            lines.append('      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">')
+            for ch in chapters:
+                if not isinstance(ch, dict) or not ch.get("title"):
+                    continue
+                start = ch.get("at_sec")
+                if start is None and ch.get("at"):
+                    seg = str(ch["at"]).split(":")
+                    try:
+                        nums = [int(float(x)) for x in seg]
+                        start = nums[0] * 3600 + nums[1] * 60 + nums[2] if len(nums) == 3 else nums[0] * 60 + nums[1]
+                    except (ValueError, IndexError):
+                        start = 0
+                if start is None:
+                    start = 0
+                try:
+                    start = int(start)
+                except (TypeError, ValueError):
+                    start = 0
+                h, rem = divmod(max(start, 0), 3600)
+                mi, s = divmod(rem, 60)
+                start_str = f"{h:02d}:{mi:02d}:{s:02d}.000"
+                title_esc = xml_utils.escape(ch["title"], {'"': "&quot;"})
+                lines.append(f'        <psc:chapter start="{start_str}" title="{title_esc}" />')
+            lines.append("      </psc:chapters>")
         if ep.get("audio_url"):
             esc_audio = xml_utils.escape(ep["audio_url"], {'"': "&quot;"})
             audio_type = xml_utils.escape(ep.get("audio_type") or "audio/mp4", {'"': "&quot;"})

@@ -324,6 +324,7 @@ function extractEpisodeDetails(pageHtml) {
           .filter((c) => c && c.title)
           .map((c) => ({
             at: String(c.at_text || "").trim(),
+            at_sec: Number.isFinite(c.at) ? Math.floor(Number(c.at)) : 0,
             title: String(c.title || "").trim(),
             summary: String(c.summary || "").trim(),
           }))
@@ -429,6 +430,19 @@ function buildItemHtml(ep) {
       });
     if (chItems.length) parts.push(`<hr/><h3>章节概要</h3><ul>${chItems.join("")}</ul>`);
   }
+  // Interactive chapter timeline: click a timestamp to jump to that moment.
+  if (ep.chapters && ep.chapters.length) {
+    const seekBase = ep.url || "";
+    const chLinks = ep.chapters
+      .filter((c) => c && c.title)
+      .map((c) => {
+        const href = Number.isFinite(c.at_sec) ? `${seekBase}#t=${Math.floor(c.at_sec)}` : seekBase;
+        const timeHtml = c.at ? `<a href="${escXml(href)}"><strong>${escXml(c.at)}</strong></a> ` : "";
+        const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
+        return `<li>${timeHtml}${escXml(c.title)}${sum}</li>`;
+      });
+    parts.push(`<hr/><h3>章节时间线（点击跳转）</h3><ul>${chLinks.join("")}</ul>`);
+  }
   const links = [`<a href="${escXml(ep.url)}">在声湃查看详情与文字精读</a>`];
   if (ep.platform_url && ep.platform_label) {
     links.push(`<a href="${escXml(ep.platform_url)}">前往${escXml(ep.platform_label)}收听</a>`);
@@ -452,7 +466,8 @@ function renderRss(meta, episodes, feedUrl) {
     '<rss version="2.0"',
     '  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"',
     '  xmlns:atom="http://www.w3.org/2005/Atom"',
-    '  xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+    '  xmlns:content="http://purl.org/rss/1.0/modules/content/",',
+    '  xmlns:psc="http://podlove.org/simple-chapters">',
     "  <channel>",
     `    <title>${escXml(title)}</title>`,
     `    <link>${escXml(link)}</link>`,
