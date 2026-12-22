@@ -247,9 +247,9 @@
       }
     ],
     "transcript_url": "https://wav.pub/feed/e07fd86e-382d-4756-a18c-b9a7a8c670f7/transcripts/9ffe55e2-d230-4ccc-878f-552998d61a50.vtt",
+    "audio_size": 47201229,
     "details_version": 3,
-    "shownotes_fetched": true,
-    "audio_size": 47201229
+    "shownotes_fetched": true
   },
   {
     "id": "c9829a91-bf18-4fca-be0f-a028bac777af",
@@ -544,9 +544,9 @@
       }
     ],
     "transcript_url": "https://wav.pub/feed/78c53546-2d19-4693-b349-f4584ba5be26/transcripts/c9829a91-bf18-4fca-be0f-a028bac777af.vtt",
+    "audio_size": 25561608,
     "details_version": 3,
-    "shownotes_fetched": true,
-    "audio_size": 25561608
+    "shownotes_fetched": true
   },
   {
     "id": "139ea991-8281-4071-aefe-49cd5d5c02ca",
@@ -824,9 +824,9 @@
       }
     ],
     "transcript_url": "https://wav.pub/feed/cbd163a7-5542-47ee-abde-28aa43c8f252/transcripts/139ea991-8281-4071-aefe-49cd5d5c02ca.vtt",
+    "audio_size": 44494303,
     "details_version": 3,
-    "shownotes_fetched": true,
-    "audio_size": 44494303
+    "shownotes_fetched": true
   },
   {
     "id": "b10ee5ce-3c3c-4c69-bd9f-b17c3dd0e363",
@@ -1000,9 +1000,9 @@
     "ads": [],
     "notes_marks": [],
     "transcript_url": "https://wav.pub/feed/22c03d34-d1d7-453b-858d-78e3ff45399c/transcripts/b10ee5ce-3c3c-4c69-bd9f-b17c3dd0e363.vtt",
+    "audio_size": 46384045,
     "details_version": 3,
-    "shownotes_fetched": true,
-    "audio_size": 46384045
+    "shownotes_fetched": true
   },
   {
     "id": "fea740eb-76f6-46a5-b7d4-cb13a8be6388",
@@ -1164,9 +1164,9 @@
     "ads": [],
     "notes_marks": [],
     "transcript_url": "https://wav.pub/feed/91abec11-838f-410b-9f7f-2d1db042b7f2/transcripts/fea740eb-76f6-46a5-b7d4-cb13a8be6388.vtt",
+    "audio_size": 23441635,
     "details_version": 3,
-    "shownotes_fetched": true,
-    "audio_size": 23441635
+    "shownotes_fetched": true
   },
   {
     "id": "554d3322-5cf0-4bc6-83db-af89efc2d3fe",
@@ -1573,8 +1573,8 @@
       }
     ],
     "transcript_url": "https://wav.pub/feed/3ac9c3d8-4284-4eaa-ac66-82c21945a26a/transcripts/554d3322-5cf0-4bc6-83db-af89efc2d3fe.vtt",
+    "audio_size": 108377277,
     "details_version": 3,
-    "shownotes_fetched": true,
-    "audio_size": 108377277
+    "shownotes_fetched": true
   }
 ]

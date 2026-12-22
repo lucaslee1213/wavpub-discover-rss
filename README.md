@@ -5,7 +5,7 @@
 ## 设计说明
 
 - **数据来源**：抓取公开 SSR 页面 `https://wav.pub/` 的 `__NUXT_DATA__` 结构化数据（`robots.txt` 允许访问），解析失败时降级到页面 JSON-LD；并逐期读取单集详情页，完整提取**原节目 Shownotes（文字 + 图片 + 原始链接）**与**声湃 AI 推荐/精读字段**（`summary`、`why`、`highlights`、`chapters`、`audience`、`school`、`mentions`、`ads`、`facts`、`dims`），以及逐字稿 VTT 地址，缓存到 `history.json` 避免重复请求。
-- **内容分区排版**：遵循播客通用规范，每期 `description` / `content:encoded` 分为独立的「原节目 Shownotes」（原样保留原文、图片与外部链接）和「声湃 AI 推荐与精读」（带免责声明，包含推荐理由、AI 概要、本期看点、章节时间线、受众画像与参考、提到的人物与品牌），两者用 `<hr/>` 与标题清晰分隔。
+- **内容分区排版**：遵循播客通用规范及 Apple Podcasts Show Notes 标签限制（优先使用 `<p>`、`<strong>`、`<em>`、`<br/>`、`<ul>`、`<li>`、`<a>`），按声湃详情页顺序组织栏目：「创作者写的节目说明」（原节目 Shownotes 原文、图片与外部链接）→「声湃 AI 推荐与精读」（含免责声明：本期看点、为什么值得听、本期概要、章节、本期提到的品牌与产品、商业合作、这一期适合谁、这一期偏哪一派、在哪里听）。Apple Podcasts 不渲染 `<img>`，因此同时列出原节目图片的点击链接。
 - **逐字稿（Apple Podcasts / Podcasting 2.0 标准）**：提取声湃官方 WebVTT 逐字稿地址，写入每期 `<podcast:transcript url="...vtt" type="text/vtt" language="zh-CN" rel="captions"/>`（格式与声湃官方 `proxy.wavpub.com` RSS 一致）；同时在章节 JSON 中添加 `endTime`，并补充 `<itunes:type>`、`<itunes:subtitle>`、`<copyright>` 等标准播客标签。
 - **Apple Podcasts 兼容性**：补充 `<itunes:owner>`（含邮箱）、`<link>https://wav.pub/</link>`、`zh-cn` 语言；封面图通过声湃图片处理参数生成 **1400×1400、<512KB 的 JPEG**（仅对原图 ≥1400 的封面写入 `<itunes:image>`）；通过 `HEAD` 获取真实音频字节数并缓存到 `audio_size`，写入标准 `<enclosure length="...">`。
 - **合规与播放**：**不下载、不缓存、不代理音频**，`<enclosure>` 直接指向声湃官方 `https://tk.wavpub.com/...` 地址，客户端直接回源收听（符合声湃[合作伙伴接入说明](https://wav.pub/about/partner)中对泛用型客户端回源播放的规范），同时保留原文链接、原播客节目链接与外部平台（小宇宙/喜马拉雅等）链接。

@@ -682,31 +682,41 @@ function buildItemHtml(ep) {
   if (ep.pub_date_orig) bits.push(`原发布于 ${escXml(ep.pub_date_orig)}`);
   if (ep.dur_text) bits.push(escXml(ep.dur_text));
   if (ep.category) bits.push(`分类：${escXml(ep.category)}`);
+  if (ep.dims && ep.dims.length) bits.push(`声湃维度：${escXml(ep.dims.join(" / "))}`);
   if (bits.length) parts.push(`<p>${bits.join(" · ")}</p>`);
 
-  // 1. Original show notes (text, images, links from the podcast itself)
-  parts.push(`<hr/><h2>原节目 Shownotes</h2>`);
+  // 1. Original show notes (same label as WavPub detail page)
+  parts.push(`<hr/><p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>`);
   if (ep.shownotes_html) {
     parts.push(ep.shownotes_html);
+    const imgUrls = [];
+    const imgRe = /<img\b[^>]*\bsrc=["']([^"']+)["']/gi;
+    let m;
+    while ((m = imgRe.exec(ep.shownotes_html)) !== null) {
+      const u = String(m[1] || "").trim();
+      if (u && !imgUrls.includes(u)) imgUrls.push(u);
+    }
+    if (imgUrls.length) {
+      const imgLinks = imgUrls.map((u, i) => `<a href="${escXml(u)}">图片 ${i + 1}</a>`);
+      parts.push(`<p><em>原节目图片（Apple 播客不支持内嵌图片，可点击查看）：</em>${imgLinks.join(" | ")}</p>`);
+    }
   } else {
     parts.push(`<p><em>原节目未提供文字 Shownotes。</em></p>`);
   }
 
-  // 2. WavPub AI recommendation and analysis (clearly separated)
-  parts.push(`<hr/><h2>声湃 AI 推荐与精读</h2>`);
-  parts.push(`<p><em>以下内容由声湃（wav.pub）AI 生成，供发现与速览参考，非原节目 Shownotes。</em></p>`);
-
-  if (ep.why) parts.push(`<h3>推荐理由</h3><p>${escXml(ep.why)}</p>`);
-  if (ep.summary) parts.push(`<h3>AI 内容概要</h3><p>${escXml(ep.summary)}</p>`);
+  // 2. WavPub AI recommendation & analysis, mirroring detail page order/names
+  parts.push(`<hr/><p><strong>声湃 AI 推荐与精读</strong><br/><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>`);
 
   if (ep.highlights && ep.highlights.length) {
     const hItems = ep.highlights
       .filter((h) => h && h.text)
       .map((h) => `<li><strong>${escXml(h.label || "亮点")}：</strong>${escXml(h.text)}</li>`);
-    if (hItems.length) parts.push(`<h3>本期看点</h3><ul>${hItems.join("")}</ul>`);
+    if (hItems.length) parts.push(`<p><strong>本期看点</strong></p><ul>${hItems.join("")}</ul>`);
   }
 
-  // Plain-text chapter timestamps so podcast clients auto-link and seek in-app
+  if (ep.why) parts.push(`<p><strong>为什么值得听</strong></p><p>${escXml(ep.why)}</p>`);
+  if (ep.summary) parts.push(`<p><strong>本期概要</strong></p><p>${escXml(ep.summary)}</p>`);
+
   if (ep.chapters && ep.chapters.length) {
     const chLines = ep.chapters
       .filter((c) => c && c.title)
@@ -715,42 +725,8 @@ function buildItemHtml(ep) {
         const sum = c.summary ? ` — ${escXml(c.summary)}` : "";
         return `<li>${at}${escXml(c.title)}${sum}</li>`;
       });
-    if (chLines.length) parts.push(`<h3>章节时间线</h3><ul>${chLines.join("")}</ul>`);
+    if (chLines.length) parts.push(`<p><strong>章节</strong></p><ul>${chLines.join("")}</ul>`);
   }
-
-  const profileItems = [];
-  const aud = ep.audience && typeof ep.audience === "object" ? ep.audience : {};
-  const audLine = String(aud.line || "").trim();
-  const audWho = String(aud.who || "").trim();
-  if (audLine || audWho) {
-    const audText = audLine && audWho ? `${audLine}；${audWho}` : audLine || audWho;
-    profileItems.push(`<li><strong>受众画像：</strong>${escXml(audText)}</li>`);
-  }
-  const sch = ep.school && typeof ep.school === "object" ? ep.school : {};
-  const schLabel = String(sch.label || "").trim();
-  for (const f of ep.facts || []) {
-    const ft = String(f || "").trim();
-    if (!ft) continue;
-    if (audLine && ft === audLine) continue;
-    if (schLabel && ft.startsWith("风格：")) continue;
-    profileItems.push(`<li>${escXml(ft)}</li>`);
-  }
-  if (ep.dims && ep.dims.length) {
-    profileItems.push(`<li><strong>入选维度：</strong>${escXml(ep.dims.join(" / "))}</li>`);
-  }
-  if (schLabel) {
-    const pct = sch.pct !== undefined && sch.pct !== null ? `（${sch.pct}%）` : "";
-    const note = sch.note ? `：${escXml(sch.note)}` : "";
-    profileItems.push(`<li><strong>节目风格：</strong>${escXml(schLabel)}${pct}${note}</li>`);
-  }
-  for (const ad of ep.ads || []) {
-    if (!ad || typeof ad !== "object") continue;
-    const adBits = [ad.range, ad.phrase, ad.brand].map((x) => String(x || "").trim()).filter(Boolean);
-    const adText = adBits.map((x) => escXml(x)).join(" · ");
-    const adSum = ad.summary ? ` — ${escXml(ad.summary)}` : "";
-    if (adText || adSum) profileItems.push(`<li><strong>商业合作：</strong>${adText}${adSum}</li>`);
-  }
-  if (profileItems.length) parts.push(`<h3>声湃画像与参考</h3><ul>${profileItems.join("")}</ul>`);
 
   if (ep.mentions && ep.mentions.length) {
     const mItems = ep.mentions
@@ -763,12 +739,43 @@ function buildItemHtml(ep) {
         const note = m.note ? ` — ${escXml(m.note)}` : "";
         return `<li>${at}${name}${word}${note}</li>`;
       });
-    if (mItems.length) parts.push(`<h3>AI 提到的人物与品牌</h3><ul>${mItems.join("")}</ul>`);
+    if (mItems.length) parts.push(`<p><strong>本期提到的品牌与产品</strong></p><ul>${mItems.join("")}</ul>`);
   }
 
-  const links = [`<a href="${escXml(ep.url)}">在声湃查看详情与文字精读</a>`];
+  if (ep.ads && ep.ads.length) {
+    const adItems = ep.ads
+      .filter((ad) => ad && typeof ad === "object")
+      .map((ad) => {
+        const adBits = [ad.range, ad.phrase, ad.brand].map((x) => String(x || "").trim()).filter(Boolean);
+        const adText = adBits.map((x) => escXml(x)).join(" · ");
+        const adSum = ad.summary ? ` — ${escXml(ad.summary)}` : "";
+        return adText || adSum ? `<li>${adText}${adSum}</li>` : "";
+      })
+      .filter(Boolean);
+    if (adItems.length) parts.push(`<p><strong>商业合作</strong></p><ul>${adItems.join("")}</ul>`);
+  }
+
+  const aud = ep.audience && typeof ep.audience === "object" ? ep.audience : {};
+  const audLine = String(aud.line || "").trim();
+  const audWho = String(aud.who || "").trim();
+  if (audLine || audWho) {
+    const audParts = [];
+    if (audLine) audParts.push(escXml(audLine));
+    if (audWho) audParts.push(`适合：${escXml(audWho)}`);
+    parts.push(`<p><strong>这一期适合谁</strong></p><p>${audParts.join("<br/>")}</p>`);
+  }
+
+  const sch = ep.school && typeof ep.school === "object" ? ep.school : {};
+  const schLabel = String(sch.label || "").trim();
+  if (schLabel) {
+    const pct = sch.pct !== undefined && sch.pct !== null ? `（${sch.pct}%）` : "";
+    const note = sch.note ? `：${escXml(sch.note)}` : "";
+    parts.push(`<p><strong>这一期偏哪一派</strong></p><p>${escXml(schLabel)}${pct}${note}</p>`);
+  }
+
+  const links = [`<a href="${escXml(ep.url)}">在声湃查看详情与完整图文</a>`];
   if (ep.platform_url && ep.platform_label) {
-    links.push(`<a href="${escXml(ep.platform_url)}">前往${escXml(ep.platform_label)}收听</a>`);
+    links.push(`<a href="${escXml(ep.platform_url)}">在${escXml(ep.platform_label)}播放</a>`);
   }
   if (ep.show_rss) {
     links.push(`<a href="${escXml(ep.show_rss)}">原节目 RSS</a>`);
@@ -776,7 +783,7 @@ function buildItemHtml(ep) {
   if (ep.transcript_url) {
     links.push(`<a href="${escXml(ep.transcript_url)}">WebVTT 逐字稿</a>`);
   }
-  parts.push(`<hr/><h2>相关链接</h2><p>${links.join(" | ")}</p>`);
+  parts.push(`<p><strong>在哪里听</strong></p><p>${links.join(" | ")}</p>`);
   return parts.join("\n");
 }
 

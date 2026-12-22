@@ -804,27 +804,41 @@ def build_item_html(ep: dict[str, Any]) -> str:
         header_bits.append(html_lib.escape(ep["dur_text"]))
     if ep.get("category"):
         header_bits.append(f'分类：{html_lib.escape(ep["category"])}')
+    if ep.get("dims"):
+        header_bits.append(f'声湃维度：{html_lib.escape(" / ".join(ep["dims"]))}')
     if header_bits:
         parts.append("<p>" + " · ".join(header_bits) + "</p>")
 
-    # 1. Original show notes from the podcast itself (text, images, links preserved)
-    parts.append("<hr/><h2>原节目 Shownotes</h2>")
+    # 1. Original show notes from the podcast itself (same label as WavPub detail page)
+    parts.append("<hr/>")
+    parts.append("<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>")
     if ep.get("shownotes_html"):
         parts.append(ep["shownotes_html"])
+        # Apple Podcasts strips <img>; expose clickable image links as fallback
+        img_urls: list[str] = []
+        for m in re.finditer(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', ep["shownotes_html"], flags=re.I):
+            u = m.group(1).strip()
+            if u and u not in img_urls:
+                img_urls.append(u)
+        if img_urls:
+            img_links = [
+                f'<a href="{html_lib.escape(u, quote=True)}">图片 {idx}</a>'
+                for idx, u in enumerate(img_urls, 1)
+            ]
+            parts.append(
+                "<p><em>原节目图片（Apple 播客不支持内嵌图片，可点击查看）：</em>"
+                + " | ".join(img_links)
+                + "</p>"
+            )
     else:
         parts.append("<p><em>原节目未提供文字 Shownotes。</em></p>")
 
-    # 2. WavPub AI recommendation and analysis (clearly separated from original notes)
-    parts.append("<hr/><h2>声湃 AI 推荐与精读</h2>")
-    parts.append("<p><em>以下内容由声湃（wav.pub）AI 生成，供发现与速览参考，非原节目 Shownotes。</em></p>")
-
-    if ep.get("why"):
-        parts.append("<h3>推荐理由</h3>")
-        parts.append(f"<p>{html_lib.escape(ep['why'])}</p>")
-
-    if ep.get("summary"):
-        parts.append("<h3>AI 内容概要</h3>")
-        parts.append(f"<p>{html_lib.escape(ep['summary'])}</p>")
+    # 2. WavPub AI recommendation & analysis, mirroring detail page section order/names
+    parts.append("<hr/>")
+    parts.append(
+        "<p><strong>声湃 AI 推荐与精读</strong><br/>"
+        "<em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>"
+    )
 
     highlights = ep.get("highlights") or []
     if highlights:
@@ -836,10 +850,17 @@ def build_item_html(ep: dict[str, Any]) -> str:
             text = html_lib.escape(h.get("text") or "")
             h_items.append(f"<li><strong>{label}：</strong>{text}</li>")
         if h_items:
-            parts.append("<h3>本期看点</h3><ul>" + "".join(h_items) + "</ul>")
+            parts.append("<p><strong>本期看点</strong></p><ul>" + "".join(h_items) + "</ul>")
 
-    # Plain-text chapter timeline (no external <a> links) so podcast clients
-    # auto-detect timestamps and seek inside the current episode player.
+    if ep.get("why"):
+        parts.append("<p><strong>为什么值得听</strong></p>")
+        parts.append(f"<p>{html_lib.escape(ep['why'])}</p>")
+
+    if ep.get("summary"):
+        parts.append("<p><strong>本期概要</strong></p>")
+        parts.append(f"<p>{html_lib.escape(ep['summary'])}</p>")
+
+    # Plain-text chapter timestamps so podcast clients auto-link and seek in-app
     ch_lines = []
     for ch in ep.get("chapters") or []:
         if not isinstance(ch, dict) or not ch.get("title"):
@@ -850,49 +871,7 @@ def build_item_html(ep: dict[str, Any]) -> str:
         prefix = f"{html_lib.escape(at_text)} " if at_text else ""
         ch_lines.append(f"<li>{prefix}{title_html}{summary_html}</li>")
     if ch_lines:
-        parts.append("<h3>章节时间线</h3><ul>" + "".join(ch_lines) + "</ul>")
-
-    # WavPub audience / style / facts / ads
-    profile_items: list[str] = []
-    audience = ep.get("audience") if isinstance(ep.get("audience"), dict) else {}
-    aud_line = str(audience.get("line") or "").strip()
-    aud_who = str(audience.get("who") or "").strip()
-    if aud_line or aud_who:
-        aud_text = aud_line
-        if aud_who:
-            aud_text = f"{aud_text}；{aud_who}" if aud_text else aud_who
-        profile_items.append(f"<li><strong>受众画像：</strong>{html_lib.escape(aud_text)}</li>")
-    school = ep.get("school") if isinstance(ep.get("school"), dict) else {}
-    school_label = str(school.get("label") or "").strip()
-    for fact in ep.get("facts") or []:
-        fact_text = str(fact).strip()
-        if not fact_text:
-            continue
-        if aud_line and fact_text == aud_line:
-            continue
-        if school_label and fact_text.startswith("风格："):
-            continue
-        profile_items.append(f"<li>{html_lib.escape(fact_text)}</li>")
-    if ep.get("dims"):
-        profile_items.append(
-            f"<li><strong>入选维度：</strong>{html_lib.escape(' / '.join(ep['dims']))}</li>"
-        )
-    if school_label:
-        pct = f"（{school.get('pct')}%）" if school.get("pct") is not None else ""
-        note = f"：{html_lib.escape(school['note'])}" if school.get("note") else ""
-        profile_items.append(
-            f"<li><strong>节目风格：</strong>{html_lib.escape(school_label)}{pct}{note}</li>"
-        )
-    for ad in ep.get("ads") or []:
-        if not isinstance(ad, dict):
-            continue
-        ad_bits = [str(b).strip() for b in (ad.get("range"), ad.get("phrase"), ad.get("brand")) if b]
-        ad_text = " · ".join(html_lib.escape(b) for b in ad_bits)
-        ad_sum = f" — {html_lib.escape(ad['summary'])}" if ad.get("summary") else ""
-        if ad_text or ad_sum:
-            profile_items.append(f"<li><strong>商业合作：</strong>{ad_text}{ad_sum}</li>")
-    if profile_items:
-        parts.append("<h3>声湃画像与参考</h3><ul>" + "".join(profile_items) + "</ul>")
+        parts.append("<p><strong>章节</strong></p><ul>" + "".join(ch_lines) + "</ul>")
 
     mentions = ep.get("mentions") or []
     if mentions:
@@ -906,22 +885,59 @@ def build_item_html(ep: dict[str, Any]) -> str:
             note = f" — {html_lib.escape(str(m['note']))}" if m.get("note") else ""
             m_items.append(f"<li>{at}{name}{word}{note}</li>")
         if m_items:
-            parts.append("<h3>AI 提到的人物与品牌</h3><ul>" + "".join(m_items) + "</ul>")
+            parts.append("<p><strong>本期提到的品牌与产品</strong></p><ul>" + "".join(m_items) + "</ul>")
 
-    links = [f'<a href="{html_lib.escape(ep["url"], quote=True)}">在声湃查看详情与文字精读</a>']
+    ad_items = []
+    for ad in ep.get("ads") or []:
+        if not isinstance(ad, dict):
+            continue
+        ad_bits = [str(b).strip() for b in (ad.get("range"), ad.get("phrase"), ad.get("brand")) if b]
+        ad_text = " · ".join(html_lib.escape(b) for b in ad_bits)
+        ad_sum = f" — {html_lib.escape(ad['summary'])}" if ad.get("summary") else ""
+        if ad_text or ad_sum:
+            ad_items.append(f"<li>{ad_text}{ad_sum}</li>")
+    if ad_items:
+        parts.append("<p><strong>商业合作</strong></p><ul>" + "".join(ad_items) + "</ul>")
+
+    audience = ep.get("audience") if isinstance(ep.get("audience"), dict) else {}
+    aud_line = str(audience.get("line") or "").strip()
+    aud_who = str(audience.get("who") or "").strip()
+    if aud_line or aud_who:
+        parts.append("<p><strong>这一期适合谁</strong></p>")
+        aud_parts = []
+        if aud_line:
+            aud_parts.append(html_lib.escape(aud_line))
+        if aud_who:
+            aud_parts.append(f"适合：{html_lib.escape(aud_who)}")
+        parts.append("<p>" + "<br/>".join(aud_parts) + "</p>")
+
+    school = ep.get("school") if isinstance(ep.get("school"), dict) else {}
+    school_label = str(school.get("label") or "").strip()
+    if school_label:
+        pct = f"（{school.get('pct')}%）" if school.get("pct") is not None else ""
+        note = f"：{html_lib.escape(str(school['note']))}" if school.get("note") else ""
+        parts.append("<p><strong>这一期偏哪一派</strong></p>")
+        parts.append(f"<p>{html_lib.escape(school_label)}{pct}{note}</p>")
+
+    where_links = []
+    if ep.get("url"):
+        where_links.append(
+            f'<a href="{html_lib.escape(ep["url"], quote=True)}">在声湃查看详情与完整图文</a>'
+        )
     if ep.get("platform_url") and ep.get("platform_label"):
-        links.append(
-            f'<a href="{html_lib.escape(ep["platform_url"], quote=True)}">前往{html_lib.escape(ep["platform_label"])}收听</a>'
+        where_links.append(
+            f'<a href="{html_lib.escape(ep["platform_url"], quote=True)}">在{html_lib.escape(ep["platform_label"])}播放</a>'
         )
     if ep.get("show_rss"):
-        links.append(
+        where_links.append(
             f'<a href="{html_lib.escape(ep["show_rss"], quote=True)}">原节目 RSS</a>'
         )
     if ep.get("transcript_url"):
-        links.append(
+        where_links.append(
             f'<a href="{html_lib.escape(ep["transcript_url"], quote=True)}">WebVTT 逐字稿</a>'
         )
-    parts.append("<hr/><h2>相关链接</h2><p>" + " | ".join(links) + "</p>")
+    if where_links:
+        parts.append("<p><strong>在哪里听</strong></p><p>" + " | ".join(where_links) + "</p>")
     return "\n".join(parts)
 
 
