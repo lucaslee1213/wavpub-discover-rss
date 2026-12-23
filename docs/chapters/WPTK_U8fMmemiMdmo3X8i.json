@@ -1,0 +1,61 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 2,
+      "title": "开场：混乱是唯一确定的事",
+      "endTime": 583,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "交代本书的核心问题与讲述方式，随后讲大卫·斯塔尔·乔丹的使命——给混乱的地球建立秩序。哥哥病逝、实验室大火、妻子女儿相继离世、地震震碎标本，他一次次用缝衣针把名字缝回鱼身上。"
+    },
+    {
+      "startTime": 589,
+      "title": "分类学家：阿加西的自然阶梯",
+      "endTime": 1252,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "大卫童年热爱星空与野花，被母亲视为不务正业，直到遇见阿加西。阿加西相信自然界藏着上帝设计的等级阶梯，分类学是解读神圣文本。达尔文出现后大卫与恩师决裂，却保留了梯子。阿加西的种族等级论与多组论为后来的优生学埋下伏笔。"
+    },
+    {
+      "startTime": 1264,
+      "title": "父亲的答案与那句咒语",
+      "endTime": 1475,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "作者因失恋陷入低迷，开始研究大卫。她回忆父亲说生命“什么都不是”，却仍要好好对待他人。大卫留给学生的咒语“由此观之，生命何等壮丽恢宏”与父亲桌上的达尔文名言如出一辙。"
+    },
+    {
+      "startTime": 1483,
+      "title": "优生学：从奥斯塔村到强制绝育立法",
+      "endTime": 2303,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "大卫把退化论与进化论搅在一起，在奥斯塔村看到慈善收留“不合格者”便认定其导致退化。他推广优生学，主张切除不合格者生殖器官，推动印第安纳州与加州立法，并担任美国繁育协会优生委员会主席。"
+    },
+    {
+      "startTime": 2305,
+      "title": "论自欺：揭穿灵媒的人为何自欺",
+      "endTime": 3044,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "大卫热衷揭穿灵媒骗局、反对药物滥用，警告自大与自欺。作者由此困惑：这样的人如何打造出韧性？朋友提到卡夫卡的“不可摧毁之物”，作者重读大卫回忆录，发现他靠“人的意志决定命运”这句谎言撑住自己。"
+    },
+    {
+      "startTime": 3050,
+      "title": "梯子：他为什么不肯松手",
+      "endTime": 3591,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "作者回到佩尼克斯岛，找到那架梯子的源头。梯子给了大卫秩序、价值感和穿越灾难的理由，放弃它意味着回到混乱、回到那个被吓坏的孩子。命运最后的玩笑是：他一生献给鱼类，而鱼类根本不存在。"
+    },
+    {
+      "startTime": 3598,
+      "title": "鱼不存在：放弃标签，得到万能钥匙",
+      "endTime": 4351,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "用“山鱼类”思想实验说明分类的便利与代价。作者与朋友、大姐、优生学受害者安娜讨论“鱼不存在”的意义，最终在潜水中看见那些无法命名的生灵，得到一把鱼形万能钥匙：放弃梯子与标签，走进更大的世界。"
+    },
+    {
+      "startTime": 4355,
+      "title": "回顾：意义、梯子与真理的边界",
+      "endTime": 4829,
+      "img": "https://media-one.wavpub.com/covers/b2241977-c2c1-44af-8bb1-ab66a7280461/hosted-1cf0c6cf8b66f463.jpg",
+      "summary": "总结三个话题：每个人对生命意义的答案可以拼在一起；梯子能救人也能害人，标签一旦贴上目光就停下；真理只是我们触及的那部分现实，应保持接受更正的状态。最后提醒评判过去的人要慢一点，并回头审视我们这个时代的“真理”。"
+    }
+  ]
+}
