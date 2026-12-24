@@ -1,0 +1,75 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "AI Agent 加云电脑，改变了创业与找工作的难度",
+      "endTime": 261,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "主播从一款云端 Agent 产品讲起，指出 AI 能替人操作复杂网站和软件，创业难度下降、找工作难度上升。职业中转期的人可以尝试一门小生意，跨境电商是值得考虑的方向。"
+    },
+    {
+      "startTime": 278,
+      "title": "嘉宾登场：从高中创业到女装跨境副业",
+      "endTime": 616,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾自我介绍，追溯自己从高中做网站建设、搜索引擎优化，到多次创业，再到用 Agent 做起女装跨境副业的经历。他提到妈妈织毛衣的启发，以及从身边人的痛点出发的生意逻辑。"
+    },
+    {
+      "startTime": 623,
+      "title": "为什么跨境电商被 AI 增益，而独立开发被吞噬",
+      "endTime": 1081,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "主播对比跨境电商与独立开发在 AI 浪潮下的处境。嘉宾谈 web coding 与 Agent harness：一百个人做独立站会有一百个样子，差别在于驾驭 Agent 的能力。主播分享自己用 Claude Code 跑复杂需求的教训。"
+    },
+    {
+      "startTime": 1097,
+      "title": "主图决定点击率：把对标品牌喂给模型",
+      "endTime": 1468,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾讲自己花几个月对比生图模型，最终选定一个模型做主图。方法是对标品牌喂给模型生成品牌风格图，并用多角度拍摄解决图与实物不匹配的问题。"
+    },
+    {
+      "startTime": 1485,
+      "title": "贸易思维与品牌思维：两种跨境卖家",
+      "endTime": 1728,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾区分贸易思维与品牌思维，指出国内中小卖家多停留在前者。品牌有长期杠杆和溢价空间，而纯贸易在供应链断裂时风险很大。"
+    },
+    {
+      "startTime": 1741,
+      "title": "选品与供应链：兴趣、空白与趋势的交集",
+      "endTime": 2008,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾讲选品要结合个人兴趣、市场价格带空白和当下趋势，并建议把考察工厂嵌进一次旅行，通过见面建立与供应商的长期信任。"
+    },
+    {
+      "startTime": 2008,
+      "title": "组合选品：电风扇配帽子，人宠合一",
+      "endTime": 2239,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾用两个案例说明组合选品的价值：电风扇加帽子做成清凉系列，宠物服装延伸出人宠合一概念。他还讲做欧美女装时如何根据体型和场景定位用户画像。"
+    },
+    {
+      "startTime": 2260,
+      "title": "不出国也能找灵感：信息源与反直觉建议",
+      "endTime": 2483,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾认为没出过国的人有时更适合做选品，并列出自己的信息源：推送优秀独立站的公众号、Instagram 行业网红、引领潮流的品牌。"
+    },
+    {
+      "startTime": 2483,
+      "title": "Brand OS：嗅探犬、鹦鹉、兔子、蜜蜂、大象",
+      "endTime": 2871,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "嘉宾介绍自己设计的五模块 Agent 工作流：嗅探犬做需求扫描与趋势探测，鹦鹉做品牌视觉内容，兔子做快速分发，蜜蜂做投流扩散，大象做复盘迭代。"
+    },
+    {
+      "startTime": 2871,
+      "title": "课程与答疑群介绍，节目收尾",
+      "endTime": 3005,
+      "img": "https://media-one.wavpub.com/covers/cf171c92-f9b6-4612-bc27-76244347f41e/ep-6a2cd2eebb207823.jpg",
+      "summary": "主播介绍两人合作的跨境电商副业实战课，课程附带 Brand OS 整套 skill 和策略答疑群，并说明答疑群可解决选品、营销、财务规划等问题。节目在致谢中结束。"
+    }
+  ]
+}
