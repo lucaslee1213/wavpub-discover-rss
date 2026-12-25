@@ -1,0 +1,117 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 9,
+      "title": "开场：两项新规与两位嘉宾",
+      "endTime": 237,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "主持人介绍本期讨论的两个政策变化：10 月底 COINS 法案实施细则公布，11 月 19 日 BIS 发布算力新规。嘉宾刘夏义（汉坤律师事务所合伙人）和熊伟明（雄雄伟明，前华创资本创始合伙人）分别自我介绍，熊伟明回顾了 2004 年覆盖中国互联网公司的经历。"
+    },
+    {
+      "startTime": 250,
+      "title": "两条监管线：财政部管资本，商务部管技术",
+      "endTime": 560,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "刘夏义梳理美国对华科技限制的两条线：财政部通过 COINS 法案管资本，商务部 BIS 管技术出口。COINS 实施细则删除了算力规模门槛，改用模糊的“超级智能”定义，范围大幅扩大。刘夏义指出，范围不确定会导致美元基金干脆不投。"
+    },
+    {
+      "startTime": 564,
+      "title": "政策演进与政治博弈",
+      "endTime": 832,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "熊伟明回顾 OISP 从 2023 年行政令到实施细则的演进过程，指出美国政策在红蓝两党之间摇摆。他提到德州 AIDC 被民主党端掉，认为这对美国 AI 发展是一记重锤。刘夏义补充中国外交部已对 COINS 和算力新规提出抗议。"
+    },
+    {
+      "startTime": 914,
+      "title": "企业咨询热点：融资、算力与流片",
+      "endTime": 1125,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "刘夏义介绍客户最常问的问题：公司算不算受限范围、现有美国投资人怎么办、能否继续用海外算力、芯片设计公司能否找台积电代工。她指出流片限制的影响可能比算力限制更大，台积电已暂停给中国大陆客户代工 16 纳米及以下芯片。"
+    },
+    {
+      "startTime": 1125,
+      "title": "COINS 范围扩大：新增领域与模糊定义",
+      "endTime": 1359,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "主持人梳理 COINS 新增的三个领域：高性能计算、高超音速系统、生物技术。熊伟明分析美国担心中国抢占全球市场份额，以及对中国技术发展的长期焦虑。刘夏义指出新规把 AI Agent、具身智能、自动驾驶都纳入监管，企业论证“不在范围内”的空间大幅缩小。"
+    },
+    {
+      "startTime": 1359,
+      "title": "身份认定与执法案例",
+      "endTime": 1711,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "讨论美国基金中美国公民/绿卡持有者的角色：关键看是否在投委会、是否有实际控制权。刘夏义介绍首个 COINS 执法案例：一家美国基金因未申报投资中国大模型公司被罚 20 万美元。她指出美国执法部门很难直接追到中国公司，主要施压美国投资方。"
+    },
+    {
+      "startTime": 1711,
+      "title": "美元基金退潮与绿地投资限制",
+      "endTime": 2197,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "熊伟明描述美元基金从 2018 年后逐步退出的趋势，以及硅谷投资人想投中国但不敢出手的矛盾心态。讨论绿地投资被纳入监管的逻辑：防止通过在美国设合资公司变相获取技术。熊伟明建议创业者要么在中国干干净净做，要么在美国干干净净做。"
+    },
+    {
+      "startTime": 2197,
+      "title": "监管底层逻辑：堵住所有漏洞",
+      "endTime": 2664,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "刘夏义解释 COINS 扩大范围的底层逻辑：美国意识到仅限制资金不够，还要限制技术、资源、人才流动。从芯片出口管制到远程算力限制，再到 COINS，是一套逐步堵漏的策略。讨论二级市场目前不受 COINS 限制，但未来可能收紧。"
+    },
+    {
+      "startTime": 2664,
+      "title": "执法后果：罚款、撤资与刑事责任",
+      "endTime": 3034,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "刘夏义介绍 COINS 执法的可能后果：行政罚款、撤销交易、刑事责任（针对故意规避）。她指出美国执法部门可能引入国土安全局等部门联合执法。熊伟明以图森为例说明美国政策如何把公司搞黄。讨论中国基金投资美国科技公司也面临限制。"
+    },
+    {
+      "startTime": 3035,
+      "title": "BIS 算力新规：远程算力与流片限制",
+      "endTime": 3556,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "主持人介绍 BIS 新规的两块内容：远程算力管制（全球数据中心使用美国芯片为中国客户提供算力需申请许可）和晶圆代工限制（16/14 纳米以下制程需逐个申请许可）。刘夏义解释三个月缓冲期实为“钓鱼执法”，数据中心申请许可等于自首。算力门槛 1200 万 TPP 主要影响自研大模型的公司。"
+    },
+    {
+      "startTime": 3556,
+      "title": "国产算力现状与流片限制的影响",
+      "endTime": 3900,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "讨论国产 GPU 的效率和供应链不足问题。熊伟明认为中国 AI 是应用型市场，不必过度担忧前沿模型落后。刘夏义指出流片限制从源头卡住中国芯片设计公司，台积电已停止代工。主持人提到黄仁勋辞职后一周出台新规，信号意味明显。"
+    },
+    {
+      "startTime": 3900,
+      "title": "美国政治内斗与政策走向",
+      "endTime": 4331,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "讨论黄仁勋事件中多部门参与的现象，分析共和党内部鹰派与鸽派的分歧。刘夏义指出 BIS 新规罕见地写明受财政部指导，反映部门间博弈。熊伟明回顾 2016 年以来美国对华科技限制的演进，认为围追堵截已持续十年。"
+    },
+    {
+      "startTime": 4331,
+      "title": "未来节点：立法加速与经济数据",
+      "endTime": 4536,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "讨论 2026 年 1 月民主党掌控两院后可能加速的立法（如 RASA 法案），以及经济数据对政策的影响。熊伟明认为美国政策会在国家安全与经济利益之间找平衡，但长期限制趋势不变。刘夏义强调企业不能有侥幸心理。"
+    },
+    {
+      "startTime": 4536,
+      "title": "企业应对：拆红筹与拥抱国资",
+      "endTime": 5020,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "刘夏义介绍 AI 公司拆除红筹架构的趋势，拆红筹周期通常 6-12 个月。她建议合规要往前提，创业第一天就要考虑注册地。熊伟明分析中国风险投资正在变成国家组织资源的功能，头部国资成为主流，市场化基金角色收缩。"
+    },
+    {
+      "startTime": 5020,
+      "title": "出海策略与全球市场机会",
+      "endTime": 5603,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "熊伟明介绍其新公司 Argo Venture 帮助中国科技公司全球化布局。建议创业者第一天就选好在中国还是美国做，不要做跨洋技术移动。刘夏义补充中国技术出口管制的合规风险。讨论中国资本市场的结构性变化：国资主导、市场化基金收缩。"
+    },
+    {
+      "startTime": 5603,
+      "title": "总结：长期博弈与乐观理由",
+      "endTime": 6178,
+      "img": "https://media-one.wavpub.com/covers/1e9cef82-c719-4c7d-9ef5-9236e300b7c2/e29e7c6ce02a5105.jpg",
+      "summary": "刘夏义建议企业把合规往前提，组建合规团队。熊伟明以丰田进入美国市场为例，说明中国公司需要耐心和全球视野。两位嘉宾认为美国限制是长期国策，但中国有巨大本土市场和出海机会。主持人总结：不要有侥幸心理，但全球市场海阔天空。"
+    }
+  ]
+}

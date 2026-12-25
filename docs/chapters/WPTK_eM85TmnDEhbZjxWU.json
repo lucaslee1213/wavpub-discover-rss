@@ -1,0 +1,54 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 5,
+      "title": "开场与节目问候",
+      "endTime": 19,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "主播报出日期2026年12月24日，介绍节目由中国基金报推出，并预告先播快讯再聊AI交易。"
+    },
+    {
+      "startTime": 20,
+      "title": "三条快讯：星舰回收、AI征税、美联储加息概率",
+      "endTime": 70,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "SpaceX星舰完成第十六次试飞并首次完整回收轨道级火箭；英国对AI征税呼声升温；CME数据显示美联储明年1月加息25个基点概率85%，3月累计加息50个基点概率60.8%。"
+    },
+    {
+      "startTime": 71,
+      "title": "高盛判断：AI资本开支已是宏观变量",
+      "endTime": 110,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "高盛跨资产策略团队认为AI资本开支不再只是科技板块内部的投资账，而是能单独影响股票、债券、信用、外汇和大宗商品的宏观变量，并把全球AI敞口拆为资本开支19%、云厂商11%、AI收入类4%三块。"
+    },
+    {
+      "startTime": 111,
+      "title": "卖铲子的拿走了钱：回报与风险的不成比例",
+      "endTime": 163,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "AI资本开支板块拿走MSCI全球指数约50%回报、约40%股票风险和约60%盈利增长，收入端回报有限。台湾、韩国集中度分别达85%和65%，美国为17%加17%，MSCI中国仅38%。"
+    },
+    {
+      "startTime": 163,
+      "title": "传导路径与拥挤交易：动量因子排第一",
+      "endTime": 217,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "AI资本开支与剔除AI后的增长一度把美国增长预期拉开一个百分点缺口，10月起随乐观情绪退潮而闭合。传导路径为增长预期、金融条件、通胀定价，铜与外汇亦受波及；敏感度榜单首位是动量因子而非半导体。"
+    },
+    {
+      "startTime": 217,
+      "title": "央行变量与股债相关性反转",
+      "endTime": 265,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "剥离AI和增长后残差集中在货币政策敏感市场，货币政策因子降至2022年以来最低；股债相关性从约-0.4升至约+0.3，债券重新具备对冲价值但风险随之出现。高盛对2027年维持温和偏风险立场。"
+    },
+    {
+      "startTime": 265,
+      "title": "配置建议与收束：躲不开的AI交易",
+      "endTime": 303,
+      "img": "https://media-one.wavpub.com/covers/08b38b78-17e6-43f6-b1b9-0842f257724a/e7ed1ed542beb061.jpg",
+      "summary": "高盛建议超配股票和债券、低配信用，增配电信、公用事业等防御板块及印度股票、标普500等权重指数等低AI关联工具。结论是当一个板块占全球股市市值五分之一却贡献六成盈利增长，板块级回调已不成立。"
+    }
+  ]
+}
