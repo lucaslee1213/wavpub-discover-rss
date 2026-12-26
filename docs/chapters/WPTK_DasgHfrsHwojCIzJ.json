@@ -1,0 +1,96 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 2,
+      "title": "开场：从浪浪山到会客厅",
+      "endTime": 88,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "节目以《浪浪山小妖怪》片段开场，随后主播卢临峰介绍《盧导会客厅》的定位与本期嘉宾。"
+    },
+    {
+      "startTime": 88,
+      "title": "2025暑期档：110亿背后的反常",
+      "endTime": 272,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "主播梳理今年暑期档票房约110亿、口碑却创纪录的反常现象，分析档期节奏前冷中热后凉的原因，以及春节档《哪吒》打乱排片布局的影响。"
+    },
+    {
+      "startTime": 272,
+      "title": "四部影片的观影顺序与初印象",
+      "endTime": 395,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "超越同学分享作为普通观众的观影体验，从《戏台》到《浪浪山小妖怪》《捕风追影》《酱园弄》，给出各自的初印象与期待。"
+    },
+    {
+      "startTime": 395,
+      "title": "浪浪山小妖怪：四个小妖怪与一群普通人",
+      "endTime": 710,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "讨论小猪妖的「编制」执念、四个角色的底色与局限，以及影片回应的社会无力感。主播指出观众能在小妖怪身上看到自己。"
+    },
+    {
+      "startTime": 710,
+      "title": "浪浪山的制作细节与结尾争议",
+      "endTime": 1035,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "分析影片的美术传承、戏曲动作与现代格斗的融合、画师「凤鸣轩」的讽刺细节，以及结尾小妖怪放大招对抗神明的剧作争议。"
+    },
+    {
+      "startTime": 1035,
+      "title": "浪浪山的观众反馈与儿童观影",
+      "endTime": 1485,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "讨论影片宣发上的问题、不同年龄观众的理解差异，以及四岁孩子看片的真实反应——小孩看热闹，大人看隐喻。"
+    },
+    {
+      "startTime": 1487,
+      "title": "戏台：乱世里没有赢家",
+      "endTime": 2002,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "从陈佩斯的艺术坚守切入，讨论《戏台》的乱世无力感、六姨太角色的女性争议，以及影片对饭圈文化的讽刺。"
+    },
+    {
+      "startTime": 2002,
+      "title": "戏台的喜剧手法与规矩主题",
+      "endTime": 2416,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "分析影片通过空间、身份错位制造喜剧效果的高级手法，以及「规矩」这一核心主题的建构与解构。"
+    },
+    {
+      "startTime": 2417,
+      "title": "戏台的虞姬、真假霸王与结尾",
+      "endTime": 3017,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "讨论凤老板饰演的虞姬与张国荣版本的对比、改戏一场的戏剧张力，以及真假霸王叠身的结尾设计。"
+    },
+    {
+      "startTime": 3019,
+      "title": "捕风追影：成龙的回血之作",
+      "endTime": 3509,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "分析影片的港式双雄片回归、梁家辉超出预期的动作表现、张子枫的表演，以及第一幕建制与第三幕内讧的剧作设计。"
+    },
+    {
+      "startTime": 3511,
+      "title": "捕风追影的续集空间与港片脉络",
+      "endTime": 4009,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "讨论成龙近十年的尝试与回归、银河映像的影响，以及影片留下的续集线索和港式动作片的新生机。"
+    },
+    {
+      "startTime": 4011,
+      "title": "酱园弄：一部被剪辑毁掉的电影",
+      "endTime": 4508,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "批评影片女性主义表达的失败，分析剪辑取舍、人物过多、上下集拆分的问题，以及薛至武角色塑造的顾此失彼。"
+    },
+    {
+      "startTime": 4508,
+      "title": "酱园弄的档期策略与节目收尾",
+      "endTime": 4916,
+      "img": "https://media-one.wavpub.com/covers/0a0d32c5-f60e-4446-aee8-96789a067c87/ep-083c89477f15f0d9.jpg",
+      "summary": "讨论上下集的宣发策略与档期窗口，主播建议放完整版而非拆分，最后提到还有五六部暑期档影片值得再聊。"
+    }
+  ]
+}

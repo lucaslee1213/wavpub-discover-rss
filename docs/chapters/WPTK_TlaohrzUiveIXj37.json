@@ -1,0 +1,82 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 3,
+      "title": "嘉宾登场：从数学到统计遗传的跨学科路径",
+      "endTime": 252,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "主播介绍弗吉尼亚大学统计遗传学助理教授王子乔，嘉宾讲述从南京大学数学系、纽约州立大学数学与统计双学位，到MD Anderson生物统计博士、药厂临床试验统计师、约翰霍普金斯博士后，最终独立任教弗吉尼亚大学的经历。"
+    },
+    {
+      "startTime": 253,
+      "title": "AI数学突破背后：二十年的人力投入",
+      "endTime": 700,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "主播以费马大定理和黎曼猜想为引，问AI数学突破是智力临界点还是长期人机协作。嘉宾用Mechanical Turk标注ImageNet、谷歌图书馆数字化、亚马逊无人超市后台工人等案例，说明AI发展始终依赖大量人工输入。"
+    },
+    {
+      "startTime": 701,
+      "title": "AI解题思路与AGI增长曲线",
+      "endTime": 964,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "嘉宾认为AI解奥数题与人类思路接近，但靠的是穷举搜索而非经验推导。两人讨论AGI前景，嘉宾指出AI在生命科学等复杂领域帮助有限，因为难以找到共通规律，更擅长预测与总结而非探索全新方向。"
+    },
+    {
+      "startTime": 965,
+      "title": "统计遗传学的四个核心方向",
+      "endTime": 1265,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "嘉宾系统梳理统计遗传学：GWAS发现关联变异，精细定位通过纳入连锁不平衡相关性锁定因果变异，多基因风险评分预测疾病风险，以及整合组学数据解析生物学机制。还提到跨族群PGS预测力与复杂性状架构估计。"
+    },
+    {
+      "startTime": 1266,
+      "title": "实验室方向：家庭研究中的PGS与全基因模型",
+      "endTime": 1416,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "嘉宾介绍实验室聚焦多基因风险评分与基因环境交互，尝试在家庭研究中把父母各自的遗传效应分开估计，并把多子女、多病例家庭结构纳入框架。同时提到整合组学数据理解全基因模型。"
+    },
+    {
+      "startTime": 1417,
+      "title": "自闭症PGS：临床之外的价值",
+      "endTime": 1532,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "主播区分临床导向与科研导向的PGS。嘉宾坦言自闭症PGS目前不能直接用于临床，其价值在于估计效应大小、增强因果推断与中介分析，帮助识别潜在因果基因或代谢物，最终指向可干预靶点。"
+    },
+    {
+      "startTime": 1533,
+      "title": "全基因模型：一个尚未验证的假说",
+      "endTime": 1721,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "主播质疑全基因模型更像生物学假说而非数学假说。嘉宾承认目前无法验证，介绍斯坦福Jonathan Pritchard提出的模型及芝加哥大学刘轩瑶团队在《Science》上的验证工作，并认为最终可能是多种模型的混合。"
+    },
+    {
+      "startTime": 1723,
+      "title": "蛋白质组与癌症发病的前瞻队列研究",
+      "endTime": 1876,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "嘉宾介绍另一方向：在健康人群的前瞻队列中随访三十年，研究蛋白质组水平与未来癌症发病的关系，队列名为ERIC，由美国四个站点联合收集。此外还在家庭研究中关注2型糖尿病。"
+    },
+    {
+      "startTime": 1876,
+      "title": "生物医学数据会不会被AI大厂拿走",
+      "endTime": 1962,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "主播问AI大厂是否会染指生物医学数据。嘉宾认为取决于研究者是否愿意共享，队列研究和UK Biobank等数据管理严格，申请经费时即要求保护数据，不允许随意放到AI平台分析。"
+    },
+    {
+      "startTime": 1963,
+      "title": "美国学术生态：经费、就业与刊物质量之争",
+      "endTime": 2206,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "嘉宾作为年轻PI指出经费难拿、年轻人找工作困难是主要挑战，但今年略好于去年。主播提出博士供给与刊物容量失衡、腰部刊物质量下降，嘉宾表示在美国和本领域没有同感，认为主要冲击来自AI。"
+    },
+    {
+      "startTime": 2207,
+      "title": "AI审稿的荒诞与实验室招聘",
+      "endTime": 2415,
+      "img": "https://media-one.wavpub.com/covers/1e6ce9fb-e5e2-4481-bcb8-7a02009746df/4d6c6d5d09d9c3cd.png",
+      "summary": "嘉宾举例：论文验证了97%到98%的蛋白质，AI审稿意见却揪住三个不一致的效应，说明AI让审稿意见难以预测。主播认为这反映人的标准降低。结尾嘉宾发布博士与博士后招聘信息，双方互致节日祝福。"
+    }
+  ]
+}
