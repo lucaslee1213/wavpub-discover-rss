@@ -11,7 +11,7 @@
     <description>聚合声湃（wav.pub）每日发现的值得听的中文播客单集。音频直连官方地址播放，详情与更多节目请访问声湃官网。</description>
     <language>zh-cn</language>
     <copyright>原节目内容版权归各播客创作者所有；声湃（wav.pub）推荐与 AI 精读内容版权归声湃所有。</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 15:23:24 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 01:55:44 +0800</lastBuildDate>
     <generator>wavpub-discover-rss</generator>
     <itunes:author>声湃 WavPub (非官方聚合)</itunes:author>
     <itunes:owner>
@@ -23,12 +23,447 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
     <atom:link href="https://lucaslee1213.github.io/wavpub-discover-rss/feed.xml" rel="self" type="application/rss+xml"/>
-    <itunes:image href="https://media-one.wavpub.com/covers/7b5ff248-f4a4-4ea5-94aa-ef32fa4d6a9d/53cc328210f599ac.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82"/>
+    <itunes:image href="https://media-one.wavpub.com/covers/2fc83ea0-98ec-454b-b696-943c59d89430/hosted-309ddf1b0e0f94f9.jpg"/>
     <image>
-      <url>https://media-one.wavpub.com/covers/7b5ff248-f4a4-4ea5-94aa-ef32fa4d6a9d/53cc328210f599ac.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82</url>
+      <url>https://media-one.wavpub.com/covers/2fc83ea0-98ec-454b-b696-943c59d89430/hosted-309ddf1b0e0f94f9.jpg</url>
       <title>声湃 · 每日发现</title>
       <link>https://wav.pub/</link>
     </image>
+    <item>
+      <title>马斯克给全美孩子送SpaceX股票背后的八个秘密 — 时事风云录</title>
+      <link>https://wav.pub/e/WPTK_4mLjMWhbZjm58qfK</link>
+      <guid isPermaLink="true">https://wav.pub/e/WPTK_4mLjMWhbZjm58qfK</guid>
+      <pubDate>Sun, 27 Dec 2026 01:55:44 +0800</pubDate>
+      <description><![CDATA[<p><strong>今日首推</strong> · <a href="https://wav.pub/p/lufei-ssfyl">时事风云录</a> · 原发布于 2026-12-26 · 11 分钟 · 分类：金融市场 · 声湃维度：主题清晰度 / 价值兑现度</p>
+<p>──────────</p>
+<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>
+<p>圣诞节前三天，九百多万个美国孩子账户里多出两股股票，价值三百多美元，听着像天降慈善。可新股摊的是全体股东的钱，个人那股还专门绕开了锁定期。这份礼物包装纸底下，到底写着谁的算盘？</p>
+<p>──────────</p>
+<p><strong>声湃 AI 推荐与精读</strong></p>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>公司捐出的那一股是新发 A 类股，摊薄全体股东约 0.5%，约一百多亿美元权益被重新分配。</li><li><strong>别处听不到的：</strong>马斯克个人那一股拿到高盛承销的锁定期豁免，既避开抛售冲击，也绕开资本利得税手续。</li><li><strong>最打动人的：</strong>英国 1986 年“人人持股”后，成年人持股比例涨到 20% 以上，个人持股占市值比重却从 54% 掉到 11.6%。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>马斯克给全美 920 万个孩子各送两股 SpaceX 股票，合计 308 美元，节目把这层圣诞包装纸一层层撕开：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股拿到锁定期豁免，绕开抛售冲击和资本利得税；双层股权下他投票权只稀释约 0.1 个百分点，仍握 84.3%。最后用英国 1986 年“人人持股”后个人持股占比反降的数据收尾。</p>
+<p><strong>本期概要</strong></p>
+<p>节目拆解马斯克向全美 920 万个“特朗普账户”各送两股 SpaceX 股票（合计 308 美元）背后的八层操作：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股获高盛承销的锁定期豁免，绕开抛售冲击与资本利得税；双层股权下他投票权仅稀释约 0.1 个百分点，仍握 84.3%；几千万儿童账户长期持股把公司绑成“大到不能倒”；财政部授权合法性存疑；账户五年或 17 岁前不能卖；托管方还要收集家庭身份信息。结尾以英国 1986 年“人人持股”后个人持股占比反降为例，提醒看礼物先问钱是谁的、决策权在谁手里、账算到谁头上。</p>
+<p><strong>章节</strong></p><ul><li>00:01 圣诞礼物开场：两股锁到成年的股票 — 节目以 920 万孩子各收两股 SpaceX 股票、合计 308 美元开场，随即点破股票要锁到 18 岁、公司那一股是新发新股、马斯克个人那一股获锁定期豁免，并预告要拆解“八个秘密”。</li><li>01:31 特朗普账户：礼物装进的政策壳 — 介绍美国为 18 岁以下孩子设的税收优惠投资账户，自动开户但需家长认领，平时只能买指数基金，财政部留了捐股口子。全美七千多万账户中仅九百多万被认领，并引用前联邦贸易委员会官员指出该法律砍掉医疗补助与食品券。</li><li>03:13 公司那一股：摊薄全体股东一百多亿美元 — SpaceX 捐出的是新发行 A 类普通股，未融资却稀释约 0.5% 股本，约一百多亿美元股东权益被重新分配；马斯克个人配股约 100 亿美元，仅占身家百分之一，换来的是声誉与品牌广告效应。</li><li>04:32 锁定期豁免：绕开抛售冲击与资本利得税 — 马斯克个人持股原锁到 2027 年底，高盛作为承销商同意给捐股专用豁免。这一步既避免大股东抛售冲击股价，也绕开现金捐赠的税务手续，股票实物直接转入联邦税法背书的账户。</li><li>05:22 双层股权：送所有权，留控制权 — SpaceX 的 A 类股每股一票、B 类股每股十票，马斯克握 84.4% 投票权。捐出的 7000 万股全是 A 类股，投票权仅稀释约 0.1 个百分点，捐完仍握 84.3%，孩子账户撬不动董事会与发射节奏。</li><li>06:30 最核心一步：让公司大到不能倒 — 若计划逐年兑现，几千万儿童账户长期持有 SpaceX 股票，公司存亡与以总统命名的国家储蓄计划绑定。政府想查想卡都得掂量联邦合同，几千万个账户等于给公司焊了一层防弹钢板。</li><li>07:22 合法性存疑：财政部有没有权收股票 — 财政部 9 月底的临时规定允许捐个股，但税务专家认为财政部无权接受股票捐赠；反垄断研究者更直言这笔捐赠违法，给孩子送任何单一股票都是坏政策，应卖掉股票改开现金支票。</li><li>07:57 动不了的账户与交出去的身份信息 — 股票存入后须拿满五年或到孩子 17 岁年底，中间不能卖，公司出事也不在例外里；账户只能买指数基金，个股只能等捐赠。托管方还要收集家长社会安全号、自拍照与证件信息。</li><li>09:09 谁买单谁收钱，以及英国的前车之鉴 — 总结出钱的是股东、担风险的是孩子、收好处的是送礼人。并以英国撒切尔政府 1986 年“人人持股”为例：成年人持股比例从 7% 涨到 20% 以上，个人持股占市值比重却从 54% 掉到 11.6%。</li><li>10:06 收束：看礼物先问三句话 — 节目以“钱是谁的、决策权在谁手里、账算到谁头上”三问收束，指出答案藏在没人细看的股权公告里，随后致谢听众并引导点赞分享。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>00:01 <strong>SpaceX</strong>（中性） — 本期核心讨论对象，涉及其股票发行与股权结构</li><li>01:46 <strong>美国财政部</strong>（中性） — 自动开户并发布允许捐股的临时规定</li><li>04:14 <strong>特斯拉</strong>（中性） — 作为品牌效应的例子被顺带提及</li><li>04:31 <strong>高盛</strong>（中性） — 作为承销商同意锁定期豁免</li><li>09:34 <strong>英国撒切尔政府</strong>（中性） — 1986 年“人人持股”政策被用作历史对照</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 偏男性 · 消费力中等<br/>适合：关注科技公司与资本运作的人</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏沪派（20%）：单人口播、事前查证公告与数据，按“八个秘密”编号推进，主播扮演编辑式拆解者，讨论范围被有意识收住。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_4mLjMWhbZjm58qfK">在声湃查看详情与完整图文</a> | <a href="https://www.ximalaya.com/album/75053260">在喜马拉雅播放</a> | <a href="https://proxy.wavpub.com/lufei-ssfyl.xml">原节目 RSS</a> | <a href="https://wav.pub/feed/2fc83ea0-98ec-454b-b696-943c59d89430/transcripts/282355cf-baf7-484d-92d3-65104a995a5e.vtt">WebVTT 逐字稿</a></p>]]></description>
+      <content:encoded><![CDATA[<p><img src="https://media-one.wavpub.com/covers/2fc83ea0-98ec-454b-b696-943c59d89430/hosted-309ddf1b0e0f94f9.jpg" alt="时事风云录" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>
+<p><strong>今日首推</strong> · <a href="https://wav.pub/p/lufei-ssfyl">时事风云录</a> · 原发布于 2026-12-26 · 11 分钟 · 分类：金融市场 · 声湃维度：主题清晰度 / 价值兑现度</p>
+<hr/>
+<h3>创作者写的节目说明（原节目 Shownotes）</h3>
+<p>圣诞节前三天，九百多万个美国孩子账户里多出两股股票，价值三百多美元，听着像天降慈善。可新股摊的是全体股东的钱，个人那股还专门绕开了锁定期。这份礼物包装纸底下，到底写着谁的算盘？</p>
+<hr/>
+<h3>声湃 AI 推荐与精读</h3>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>公司捐出的那一股是新发 A 类股，摊薄全体股东约 0.5%，约一百多亿美元权益被重新分配。</li><li><strong>别处听不到的：</strong>马斯克个人那一股拿到高盛承销的锁定期豁免，既避开抛售冲击，也绕开资本利得税手续。</li><li><strong>最打动人的：</strong>英国 1986 年“人人持股”后，成年人持股比例涨到 20% 以上，个人持股占市值比重却从 54% 掉到 11.6%。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>马斯克给全美 920 万个孩子各送两股 SpaceX 股票，合计 308 美元，节目把这层圣诞包装纸一层层撕开：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股拿到锁定期豁免，绕开抛售冲击和资本利得税；双层股权下他投票权只稀释约 0.1 个百分点，仍握 84.3%。最后用英国 1986 年“人人持股”后个人持股占比反降的数据收尾。</p>
+<p><strong>本期概要</strong></p>
+<p>节目拆解马斯克向全美 920 万个“特朗普账户”各送两股 SpaceX 股票（合计 308 美元）背后的八层操作：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股获高盛承销的锁定期豁免，绕开抛售冲击与资本利得税；双层股权下他投票权仅稀释约 0.1 个百分点，仍握 84.3%；几千万儿童账户长期持股把公司绑成“大到不能倒”；财政部授权合法性存疑；账户五年或 17 岁前不能卖；托管方还要收集家庭身份信息。结尾以英国 1986 年“人人持股”后个人持股占比反降为例，提醒看礼物先问钱是谁的、决策权在谁手里、账算到谁头上。</p>
+<p><strong>章节</strong></p><ul><li>00:01 圣诞礼物开场：两股锁到成年的股票 — 节目以 920 万孩子各收两股 SpaceX 股票、合计 308 美元开场，随即点破股票要锁到 18 岁、公司那一股是新发新股、马斯克个人那一股获锁定期豁免，并预告要拆解“八个秘密”。</li><li>01:31 特朗普账户：礼物装进的政策壳 — 介绍美国为 18 岁以下孩子设的税收优惠投资账户，自动开户但需家长认领，平时只能买指数基金，财政部留了捐股口子。全美七千多万账户中仅九百多万被认领，并引用前联邦贸易委员会官员指出该法律砍掉医疗补助与食品券。</li><li>03:13 公司那一股：摊薄全体股东一百多亿美元 — SpaceX 捐出的是新发行 A 类普通股，未融资却稀释约 0.5% 股本，约一百多亿美元股东权益被重新分配；马斯克个人配股约 100 亿美元，仅占身家百分之一，换来的是声誉与品牌广告效应。</li><li>04:32 锁定期豁免：绕开抛售冲击与资本利得税 — 马斯克个人持股原锁到 2027 年底，高盛作为承销商同意给捐股专用豁免。这一步既避免大股东抛售冲击股价，也绕开现金捐赠的税务手续，股票实物直接转入联邦税法背书的账户。</li><li>05:22 双层股权：送所有权，留控制权 — SpaceX 的 A 类股每股一票、B 类股每股十票，马斯克握 84.4% 投票权。捐出的 7000 万股全是 A 类股，投票权仅稀释约 0.1 个百分点，捐完仍握 84.3%，孩子账户撬不动董事会与发射节奏。</li><li>06:30 最核心一步：让公司大到不能倒 — 若计划逐年兑现，几千万儿童账户长期持有 SpaceX 股票，公司存亡与以总统命名的国家储蓄计划绑定。政府想查想卡都得掂量联邦合同，几千万个账户等于给公司焊了一层防弹钢板。</li><li>07:22 合法性存疑：财政部有没有权收股票 — 财政部 9 月底的临时规定允许捐个股，但税务专家认为财政部无权接受股票捐赠；反垄断研究者更直言这笔捐赠违法，给孩子送任何单一股票都是坏政策，应卖掉股票改开现金支票。</li><li>07:57 动不了的账户与交出去的身份信息 — 股票存入后须拿满五年或到孩子 17 岁年底，中间不能卖，公司出事也不在例外里；账户只能买指数基金，个股只能等捐赠。托管方还要收集家长社会安全号、自拍照与证件信息。</li><li>09:09 谁买单谁收钱，以及英国的前车之鉴 — 总结出钱的是股东、担风险的是孩子、收好处的是送礼人。并以英国撒切尔政府 1986 年“人人持股”为例：成年人持股比例从 7% 涨到 20% 以上，个人持股占市值比重却从 54% 掉到 11.6%。</li><li>10:06 收束：看礼物先问三句话 — 节目以“钱是谁的、决策权在谁手里、账算到谁头上”三问收束，指出答案藏在没人细看的股权公告里，随后致谢听众并引导点赞分享。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>00:01 <strong>SpaceX</strong>（中性） — 本期核心讨论对象，涉及其股票发行与股权结构</li><li>01:46 <strong>美国财政部</strong>（中性） — 自动开户并发布允许捐股的临时规定</li><li>04:14 <strong>特斯拉</strong>（中性） — 作为品牌效应的例子被顺带提及</li><li>04:31 <strong>高盛</strong>（中性） — 作为承销商同意锁定期豁免</li><li>09:34 <strong>英国撒切尔政府</strong>（中性） — 1986 年“人人持股”政策被用作历史对照</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 偏男性 · 消费力中等<br/>适合：关注科技公司与资本运作的人</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏沪派（20%）：单人口播、事前查证公告与数据，按“八个秘密”编号推进，主播扮演编辑式拆解者，讨论范围被有意识收住。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_4mLjMWhbZjm58qfK">在声湃查看详情与完整图文</a> | <a href="https://www.ximalaya.com/album/75053260">在喜马拉雅播放</a> | <a href="https://proxy.wavpub.com/lufei-ssfyl.xml">原节目 RSS</a> | <a href="https://wav.pub/feed/2fc83ea0-98ec-454b-b696-943c59d89430/transcripts/282355cf-baf7-484d-92d3-65104a995a5e.vtt">WebVTT 逐字稿</a></p>]]></content:encoded>
+      <itunes:author>时事风云录</itunes:author>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:subtitle>马斯克给全美 920 万个孩子各送两股 SpaceX 股票，合计 308 美元，节目把这层圣诞包装纸一层层撕开：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股拿到锁定期豁免，绕开抛售冲击和资本利得…</itunes:subtitle>
+      <itunes:summary>【时事风云录】 马斯克给全美 920 万个孩子各送两股 SpaceX 股票，合计 308 美元，节目把这层圣诞包装纸一层层撕开：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股拿到锁定期豁免，绕开抛售冲击和资本利得税；双层股权下他投票权只稀释约 0.1 个百分点，仍握 84.3%。最后用英国 1986 年“人人持股”后个人持股占比反降的数据收尾。 节目拆解马斯克向全美 920 万个“特朗普账户”各送两股 SpaceX 股票（合计 308 美元）背后的八层操作：公司那一股是新发 A 类股，摊薄全体股东约 0.5%、一百多亿美元权益；马斯克个人那一股获高盛承销的锁定期豁免，绕开抛售冲击与资本利得税；双层股权下他投票权仅稀释约 0.1 个百分点，仍握 84.3%；几千万儿童账户长期持股把公司绑成“大到不能倒”；财政部授权合法性存疑；账户五年或 17 岁前不能卖；托管方还要收集家庭身份信息。结尾以英国 1986 年“人人持股”后个人持股占比反降为例，提醒看礼物先问钱是谁的、决策权在谁手里、账算到谁头上。</itunes:summary>
+      <category>金融市场</category>
+      <itunes:image href="https://media-one.wavpub.com/covers/2fc83ea0-98ec-454b-b696-943c59d89430/hosted-309ddf1b0e0f94f9.jpg"/>
+      <itunes:duration>10:56</itunes:duration>
+      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
+        <psc:chapter start="00:00:01.000" title="圣诞礼物开场：两股锁到成年的股票" />
+        <psc:chapter start="00:01:31.000" title="特朗普账户：礼物装进的政策壳" />
+        <psc:chapter start="00:03:13.000" title="公司那一股：摊薄全体股东一百多亿美元" />
+        <psc:chapter start="00:04:32.000" title="锁定期豁免：绕开抛售冲击与资本利得税" />
+        <psc:chapter start="00:05:22.000" title="双层股权：送所有权，留控制权" />
+        <psc:chapter start="00:06:30.000" title="最核心一步：让公司大到不能倒" />
+        <psc:chapter start="00:07:22.000" title="合法性存疑：财政部有没有权收股票" />
+        <psc:chapter start="00:07:57.000" title="动不了的账户与交出去的身份信息" />
+        <psc:chapter start="00:09:09.000" title="谁买单谁收钱，以及英国的前车之鉴" />
+        <psc:chapter start="00:10:06.000" title="收束：看礼物先问三句话" />
+      </psc:chapters>
+      <podcast:chapters url="https://lucaslee1213.github.io/wavpub-discover-rss/chapters/WPTK_4mLjMWhbZjm58qfK.json" type="application/json+chapters"/>
+      <enclosure url="https://tk.wavpub.com/WPTK_4mLjMWhbZjm58qfK.m4a" length="8221900" type="audio/mp4"/>
+      <podcast:transcript url="https://wav.pub/feed/2fc83ea0-98ec-454b-b696-943c59d89430/transcripts/282355cf-baf7-484d-92d3-65104a995a5e.vtt" type="text/vtt" language="zh-CN" rel="captions"/>
+    </item>
+    <item>
+      <title>九段琦谈-2026我们的年度唱片和消费 — 九段琦谈</title>
+      <link>https://wav.pub/e/WPTK_JibbNIQKm1j2KxJu</link>
+      <guid isPermaLink="true">https://wav.pub/e/WPTK_JibbNIQKm1j2KxJu</guid>
+      <pubDate>Sun, 27 Dec 2026 01:54:44 +0800</pubDate>
+      <description><![CDATA[<p><a href="https://wav.pub/p/efe6124a-383e-4b8f-b11b-1590b3943407">九段琦谈</a> · 原发布于 2026-12-26 · 2 小时 17 分 · 分类：音乐评论 · 声湃维度：价值兑现度 / 内容充实度</p>
+<p>──────────</p>
+<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>
+<p>又到年底了，算算也有三四个月没更新了，其实也没啥别的原因，就是前阵子没什么特别想聊的也就一直没更。正好趁着年底，今年干脆把往年会录的年度唱片和年度设备放一起聊了吧。规则也挺随意的，唱片不限新旧也不限专辑还是单曲，有想推的就说没有就跳过，设备的话音频类的和非音频类的也都随便聊聊。中间聊着聊着还临时加了个今年印象最深的现场，最后甚至又一路扯到了AI上……顺便这期节目我还拿来做了个实验，试试让AI帮我剪播客，大家听完也可以感受一下效果怎么样。</p><p>本期的嘉宾是黄老师、桃子、雪原和刘律，算上我一共五个人。录之前我就觉得合到一期应该会挺长的，最终整期节目确实还是超过了两个小时，整体还是挺欢乐的。</p><p>所以废话就不多说了，老规矩还是把我们五个人本期推荐的唱片封面放在下面，大家可以根据封面去找对应的专辑或者单曲。如果你在2026年听到了什么印象深刻的唱片，或者今年买了什么觉得特别值或者翻车的东西，也欢迎在评论区留言互动分享给我们！提前祝大家新年快乐。</p><p>刘律的年度唱片推荐：</p><p><a href="https://image.xyzcdn.net/FsVA-Rl1lf8oZZ_h5mHuOJ6zUdnj.jpg">[查看原节目图片 1]</a></p><p><a href="https://image.xyzcdn.net/FolGhFHF8Y6H69eImNElG5oVY7zv.jpg">[查看原节目图片 2]</a></p><p><a href="https://image.xyzcdn.net/Fmjsc6BG3vvtOAqQColhOTo1URGK.jpg">[查看原节目图片 3]</a></p><p>于梦琦的年度唱片推荐：</p><p><a href="https://image.xyzcdn.net/FrZOw3yXNarbvBOcUbBXuHcbvpuX.jpg">[查看原节目图片 4]</a></p><p><a href="https://image.xyzcdn.net/Fo_FxqEXjBW4iepSH_rvWWRmTmem.jpg">[查看原节目图片 5]</a></p><p><a href="https://image.xyzcdn.net/FqAMGKZ-Th17xxN8xRk1WyuoabwA.jpg">[查看原节目图片 6]</a></p><p>雪原的年度唱片推荐：</p><p><a href="https://image.xyzcdn.net/FgRAwv__beJSLcA8Vyrb3qnECzyg.jpg">[查看原节目图片 7]</a></p><p><a href="https://image.xyzcdn.net/Fle_8ZUmXQMYfb19K4UACOzJL8lB.jpg">[查看原节目图片 8]</a></p><p><a href="https://image.xyzcdn.net/Fv40wLZ7XSiaDQzWDt543p61E2Xi.jpg">[查看原节目图片 9]</a></p><p>桃子的年度唱片推荐：</p><p><a href="https://image.xyzcdn.net/Fjpw1azTKDb0rmVBfdwlYkYDw8xh.png">[查看原节目图片 10]</a></p><p><a href="https://image.xyzcdn.net/FhSU-QXlg7MPZN-3IbskWAqwCHVX.png">[查看原节目图片 11]</a></p><p>黄鹏的年度唱片推荐：</p><p><a href="https://image.xyzcdn.net/Ft4zOwOE3-2I3IJGzLgaeIlD86pb.jpg">[查看原节目图片 12]</a></p><p><a href="https://image.xyzcdn.net/FrA-7sEmEDTF74vc44HNBDGmwVCb.jpg">[查看原节目图片 13]</a></p><p><a href="https://image.xyzcdn.net/FjtKyLOZlNDad0jZVgDPI2EmqiQb.jpg">[查看原节目图片 14]</a></p><p><a href="https://image.xyzcdn.net/Fg406Rh9RgveATKCRRRub2_clsZw.jpg">[查看原节目图片 15]</a></p><p><a href="https://image.xyzcdn.net/Fvk2Egz26I3J8cjuPLFGX11-gkkE.jpg">[查看原节目图片 16]</a></p><br/><a href="https://oia.xiaoyuzhoufm.com/player/6b2e354f9f0fd4d038ffe6f7?openTranscript=true&amp;utm_source=rss&amp;as=cHQ9MTIyNjE5MjQ3JmN0PXJzcyZtdD04&amp;autoOpen=false">在小宇宙查看该单集文稿</a>
+<p>──────────</p>
+<p><strong>声湃 AI 推荐与精读</strong></p>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>模型54分钟看完11小时素材剪出第一条，三天剪六条，还能自动替换有电流声的音轨。</li><li><strong>别处听不到的：</strong>主播把国布折叠车除车架外全换件，结论是折腾完反而更觉得小布好。</li><li><strong>最打动人的：</strong>听王梓桐弹肖邦葬礼进行曲后那段高音，主播在观众席突然听懂了旋律的含义。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>五位主播和嘉宾把今年的唱片与设备摊开聊：Blue Note 首张中国爵士专辑为什么值得买黑胶和 CD 两套，徐志同《逍遥派》第一首采样其实是父亲教他打鼓，安达1972年萨尔茨堡现场被形容为“地狱之门关闭”。设备部分从乐图 S3 到为音响装修的顶层复式，最后半小时讲模型54分钟剪完11小时素材、几分钟清掉六七千张重复照片。</p>
+<p><strong>本期概要</strong></p>
+<p>九段琦谈五位主播与嘉宾做年度唱片与年度设备盘点。唱片部分覆盖 Blue Note 首张中国爵士专辑《正当其时》、徐志同《逍遥派》、肯普夫与安达的舒曼、徐佳莹《声音的隐喻》、法老《年轻人的一生》等；演出部分聊到王梓桐肖邦现场的通感瞬间与齐默尔曼深圳场。设备部分从乐图 S3、拓品声卡键盘、为音响装修的房子，到折叠车、Apple Watch 睡眠监测，最后半小时集中聊 agent 剪片与处理照片的实际体验。</p>
+<p><strong>章节</strong></p><ul><li>00:01 开场：年底推荐的老规矩 — 主播说明节目停更数月，年底照例做年度推荐，介绍黄老师、桃子、雪原、刘律四位嘉宾，并定下先聊年度专辑、再聊年度设备的顺序。</li><li>01:03 Blue Note 首张中国爵士专辑与《逍遥派》 — 刘律推荐《正当其时》，称其为中国爵士里程碑，六首歌都耐听、中国元素克制；主播补充专辑分北京上海两拨录制。随后主播推荐徐志同《逍遥派》，聊到采样是父亲教打鼓、无钢琴的双萨克斯编制。</li><li>07:22 肯普夫的舒曼与 Rain 的现场单曲 — 雪原推荐肯普夫弹舒曼《大卫同盟舞曲》，称真诚度拉满；桃子推荐 Rain 在韩国综艺 JAYKEEOUT 的现场及单曲，认为全开麦唱跳在当下 K-pop 里反而显得新鲜。</li><li>16:13 古钢琴版贝多芬协奏曲 — 黄老师推荐古钢琴演奏的贝多芬钢琴协奏曲，认为适合古钢琴音色，录音漂亮，并提到明年是贝多芬年。</li><li>19:47 徐佳莹《声音的隐喻》：稳与编排习惯 — 刘律详述徐佳莹新专辑的编排规律、黑胶失真伴奏与创作上的谨慎扩展；主播表示能听完但未反复听，两人都认可她没有因流量把专辑做“飞”。</li><li>28:46 冰岛钢琴小品、安达现场与贝多芬全集 — 主播推荐冰岛作曲家钢琴小品集，称推荐给谁都没翻车；雪原推荐安达1972年萨尔茨堡现场，称其舒曼《狂欢节》不可超越；黄老师推荐正在出版的贝多芬钢琴奏鸣曲全集。</li><li>37:32 白剑宇的舒伯特与法老的退圈专辑 — 刘律推荐白剑宇的舒伯特，称第二乐章直接感动，遗憾未出实体；主播推荐法老《年轻人的一生》，喜欢其老派伴奏与长曲结构，但宏大叙事部分听多了会烦。</li><li>45:00 贝多芬协奏曲全集、周善祥键盘编年史与法国小提琴 — 雪原推荐龙葵奇在 ECM 录的贝多芬协奏曲全集，称录音演奏俱佳；黄老师推荐周善祥的键盘编年史现场专辑，以及法国小提琴家阿布拉米的《amore》。</li><li>51:36 年度现场：通感、齐默尔曼与许乐费 — 主播讲王梓桐肖邦现场的通感瞬间；雪原讲齐默尔曼深圳场休止符的精确与“地狱之门关闭”；刘律全年只看了蛙池与 RMP 一场；桃子讲许乐费签名与翻弹被看到。</li><li>01:05:02 年度音频设备：乐图 S3 与声卡键盘 — 刘律推荐乐图 S3 加木碗耳机，称无线形态解决了小尾巴坠手问题；主播推荐拓品声卡键盘，解决桌面空间与两台电脑切换，并带 USB Hub。</li><li>01:14:32 松下 FP2、为音响装修的房子与红薯静电耳机 — 雪原推荐松下 FP2 相机，因 S9 做工不行而放弃等待；黄老师讲为音响装修的顶层复式，开声像剧场；并推荐广州展听到的红薯静电耳机套装。</li><li>01:24:11 龙哥 D12 耳放与海贝 RS2 播放器 — 黄老师推荐龙哥 D12，称其声音松弛、高频细节好，并转述龙哥关于功率与音色取舍的反思；主播推荐海贝 RS2 二代，承认是手把件层面的喜欢，吐槽固件读不出封面。</li><li>01:30:41 月球漫步耳塞、鼠标与磁轴键盘 — 桃子聊月球漫步耳塞吃煲机吃搭配，认为现在用户没耐心折腾；随后讲鼠标中键支架断裂、雷蛇驱动卸载问题，以及磁轴键盘用不出区别。</li><li>01:40:00 代餐、折叠车与 Apple Watch 睡眠监测 — 刘律推荐 Fit8 代餐；主播讲深度折腾国布折叠车后反而觉得小布好，并给出“要么三折叠要么别买折叠车”的建议；随后讲智能戒指退货与 Apple Watch 睡眠评分。</li><li>01:51:49 最近想买的东西：镜头、相机与碳纤维头盔 — 刘律想买 M 卡口镜头；黄老师观望降价中的相机；桃子想买碳纤维摩托车头盔，聊到亚洲头型、舒意 PFS 定制服务与日本购买限制。</li><li>01:58:14 Mac mini 与 agent 剪片：从恐惧到摊手 — 主播想买 Mac mini 让 agent 七乘二十四小时在线，详述模型54分钟剪出第一条、三天剪六条、自动替换音轨的经历；黄老师讲 agent 几分钟清理六七千张重复照片。</li><li>02:07:00 技能不重要，想法和提问才重要 — 主播总结接触 agent 后技能变得不重要、想法与提问变得无比重要，提醒不要拿今天的工具干昨天的事，推荐零基础从 WorkBuddy 开始，最后祝听众新年快乐。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>01:03 <strong>Blue Note</strong>（正面） — 首张中国爵士专辑《正当其时》的发行厂牌</li><li>01:03 <strong>《正当其时》</strong>（正面） — 刘律年度第一推荐，买了黑胶和 CD</li><li>07:06 <strong>《逍遥派》</strong>（正面） — 徐志同个人专辑，主播推荐</li><li>19:46 <strong>《声音的隐喻》</strong>（正面） — 徐佳莹新专辑，刘律推荐</li><li>40:43 <strong>《年轻人的一生》</strong>（中性） — 法老专辑，主播推荐但称宏大叙事听多了会烦</li><li>01:06:25 <strong>乐图 S3</strong>（正面） — 刘律年度音频设备，无线形态接手机</li><li>01:08:41 <strong>拓品</strong>（正面） — 声卡键盘，主播年度设备</li><li>01:14:32 <strong>松下 FP2</strong>（正面） — 雪原年度相机，小全画幅</li><li>01:20:22 <strong>红薯静电耳机</strong>（正面） — 黄老师广州展听到，三千多价位听古典流行通吃</li><li>01:24:10 <strong>龙哥 D12</strong>（正面） — 黄老师推荐耳放，声音松弛高频细节好</li><li>01:27:40 <strong>海贝 RS2 二代</strong>（中性） — 主播推荐播放器，吐槽固件读不出封面</li><li>01:36:24 <strong>雷蛇</strong>（负面） — 鼠标品牌，雪原称其驱动无法卸载占满 CPU</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>35–44 岁为主 · 偏男性 · 消费力较高<br/>适合：音频器材爱好者</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>典型京派（85%）：内容由主播与嘉宾的个人消费经历、圈内见闻驱动，结构松散，跑题被容忍甚至享受，是熟人局式生产。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_JibbNIQKm1j2KxJu">在声湃查看详情与完整图文</a> | <a href="https://www.xiaoyuzhoufm.com/episode/6b2e354f9f0fd4d038ffe6f7?utm_source=rss">在小宇宙播放</a> | <a href="https://feed.xyzfm.space/xr3lnmvd8f7t">原节目 RSS</a> | <a href="https://wav.pub/feed/efe6124a-383e-4b8f-b11b-1590b3943407/transcripts/d27aed57-62b3-407d-bd7c-80313d425da0.vtt">WebVTT 逐字稿</a></p>]]></description>
+      <content:encoded><![CDATA[<p><img src="https://media-one.wavpub.com/covers/efe6124a-383e-4b8f-b11b-1590b3943407/55b57e2c4393b6e3.jpg" alt="九段琦谈" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>
+<p><a href="https://wav.pub/p/efe6124a-383e-4b8f-b11b-1590b3943407">九段琦谈</a> · 原发布于 2026-12-26 · 2 小时 17 分 · 分类：音乐评论 · 声湃维度：价值兑现度 / 内容充实度</p>
+<hr/>
+<h3>创作者写的节目说明（原节目 Shownotes）</h3>
+<p>又到年底了，算算也有三四个月没更新了，其实也没啥别的原因，就是前阵子没什么特别想聊的也就一直没更。正好趁着年底，今年干脆把往年会录的年度唱片和年度设备放一起聊了吧。规则也挺随意的，唱片不限新旧也不限专辑还是单曲，有想推的就说没有就跳过，设备的话音频类的和非音频类的也都随便聊聊。中间聊着聊着还临时加了个今年印象最深的现场，最后甚至又一路扯到了AI上……顺便这期节目我还拿来做了个实验，试试让AI帮我剪播客，大家听完也可以感受一下效果怎么样。</p><p>本期的嘉宾是黄老师、桃子、雪原和刘律，算上我一共五个人。录之前我就觉得合到一期应该会挺长的，最终整期节目确实还是超过了两个小时，整体还是挺欢乐的。</p><p>所以废话就不多说了，老规矩还是把我们五个人本期推荐的唱片封面放在下面，大家可以根据封面去找对应的专辑或者单曲。如果你在2026年听到了什么印象深刻的唱片，或者今年买了什么觉得特别值或者翻车的东西，也欢迎在评论区留言互动分享给我们！提前祝大家新年快乐。</p><p>刘律的年度唱片推荐：</p><img src="https://image.xyzcdn.net/FsVA-Rl1lf8oZZ_h5mHuOJ6zUdnj.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FolGhFHF8Y6H69eImNElG5oVY7zv.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fmjsc6BG3vvtOAqQColhOTo1URGK.jpg" style="max-width:100%;height:auto;" loading="lazy" /><p>于梦琦的年度唱片推荐：</p><img src="https://image.xyzcdn.net/FrZOw3yXNarbvBOcUbBXuHcbvpuX.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fo_FxqEXjBW4iepSH_rvWWRmTmem.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FqAMGKZ-Th17xxN8xRk1WyuoabwA.jpg" style="max-width:100%;height:auto;" loading="lazy" /><p>雪原的年度唱片推荐：</p><img src="https://image.xyzcdn.net/FgRAwv__beJSLcA8Vyrb3qnECzyg.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fle_8ZUmXQMYfb19K4UACOzJL8lB.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fv40wLZ7XSiaDQzWDt543p61E2Xi.jpg" style="max-width:100%;height:auto;" loading="lazy" /><p>桃子的年度唱片推荐：</p><img src="https://image.xyzcdn.net/Fjpw1azTKDb0rmVBfdwlYkYDw8xh.png" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FhSU-QXlg7MPZN-3IbskWAqwCHVX.png" style="max-width:100%;height:auto;" loading="lazy" /><p>黄鹏的年度唱片推荐：</p><img src="https://image.xyzcdn.net/Ft4zOwOE3-2I3IJGzLgaeIlD86pb.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FrA-7sEmEDTF74vc44HNBDGmwVCb.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FjtKyLOZlNDad0jZVgDPI2EmqiQb.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fg406Rh9RgveATKCRRRub2_clsZw.jpg" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fvk2Egz26I3J8cjuPLFGX11-gkkE.jpg" style="max-width:100%;height:auto;" loading="lazy" /><br/><a href="https://oia.xiaoyuzhoufm.com/player/6b2e354f9f0fd4d038ffe6f7?openTranscript=true&amp;utm_source=rss&amp;as=cHQ9MTIyNjE5MjQ3JmN0PXJzcyZtdD04&amp;autoOpen=false">在小宇宙查看该单集文稿</a>
+<p><em>原节目图片（若客户端未显示内嵌图片，可点击查看）：</em><a href="https://image.xyzcdn.net/FsVA-Rl1lf8oZZ_h5mHuOJ6zUdnj.jpg">图片 1</a> | <a href="https://image.xyzcdn.net/FolGhFHF8Y6H69eImNElG5oVY7zv.jpg">图片 2</a> | <a href="https://image.xyzcdn.net/Fmjsc6BG3vvtOAqQColhOTo1URGK.jpg">图片 3</a> | <a href="https://image.xyzcdn.net/FrZOw3yXNarbvBOcUbBXuHcbvpuX.jpg">图片 4</a> | <a href="https://image.xyzcdn.net/Fo_FxqEXjBW4iepSH_rvWWRmTmem.jpg">图片 5</a> | <a href="https://image.xyzcdn.net/FqAMGKZ-Th17xxN8xRk1WyuoabwA.jpg">图片 6</a> | <a href="https://image.xyzcdn.net/FgRAwv__beJSLcA8Vyrb3qnECzyg.jpg">图片 7</a> | <a href="https://image.xyzcdn.net/Fle_8ZUmXQMYfb19K4UACOzJL8lB.jpg">图片 8</a> | <a href="https://image.xyzcdn.net/Fv40wLZ7XSiaDQzWDt543p61E2Xi.jpg">图片 9</a> | <a href="https://image.xyzcdn.net/Fjpw1azTKDb0rmVBfdwlYkYDw8xh.png">图片 10</a> | <a href="https://image.xyzcdn.net/FhSU-QXlg7MPZN-3IbskWAqwCHVX.png">图片 11</a> | <a href="https://image.xyzcdn.net/Ft4zOwOE3-2I3IJGzLgaeIlD86pb.jpg">图片 12</a> | <a href="https://image.xyzcdn.net/FrA-7sEmEDTF74vc44HNBDGmwVCb.jpg">图片 13</a> | <a href="https://image.xyzcdn.net/FjtKyLOZlNDad0jZVgDPI2EmqiQb.jpg">图片 14</a> | <a href="https://image.xyzcdn.net/Fg406Rh9RgveATKCRRRub2_clsZw.jpg">图片 15</a> | <a href="https://image.xyzcdn.net/Fvk2Egz26I3J8cjuPLFGX11-gkkE.jpg">图片 16</a></p>
+<hr/>
+<h3>声湃 AI 推荐与精读</h3>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>模型54分钟看完11小时素材剪出第一条，三天剪六条，还能自动替换有电流声的音轨。</li><li><strong>别处听不到的：</strong>主播把国布折叠车除车架外全换件，结论是折腾完反而更觉得小布好。</li><li><strong>最打动人的：</strong>听王梓桐弹肖邦葬礼进行曲后那段高音，主播在观众席突然听懂了旋律的含义。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>五位主播和嘉宾把今年的唱片与设备摊开聊：Blue Note 首张中国爵士专辑为什么值得买黑胶和 CD 两套，徐志同《逍遥派》第一首采样其实是父亲教他打鼓，安达1972年萨尔茨堡现场被形容为“地狱之门关闭”。设备部分从乐图 S3 到为音响装修的顶层复式，最后半小时讲模型54分钟剪完11小时素材、几分钟清掉六七千张重复照片。</p>
+<p><strong>本期概要</strong></p>
+<p>九段琦谈五位主播与嘉宾做年度唱片与年度设备盘点。唱片部分覆盖 Blue Note 首张中国爵士专辑《正当其时》、徐志同《逍遥派》、肯普夫与安达的舒曼、徐佳莹《声音的隐喻》、法老《年轻人的一生》等；演出部分聊到王梓桐肖邦现场的通感瞬间与齐默尔曼深圳场。设备部分从乐图 S3、拓品声卡键盘、为音响装修的房子，到折叠车、Apple Watch 睡眠监测，最后半小时集中聊 agent 剪片与处理照片的实际体验。</p>
+<p><strong>章节</strong></p><ul><li>00:01 开场：年底推荐的老规矩 — 主播说明节目停更数月，年底照例做年度推荐，介绍黄老师、桃子、雪原、刘律四位嘉宾，并定下先聊年度专辑、再聊年度设备的顺序。</li><li>01:03 Blue Note 首张中国爵士专辑与《逍遥派》 — 刘律推荐《正当其时》，称其为中国爵士里程碑，六首歌都耐听、中国元素克制；主播补充专辑分北京上海两拨录制。随后主播推荐徐志同《逍遥派》，聊到采样是父亲教打鼓、无钢琴的双萨克斯编制。</li><li>07:22 肯普夫的舒曼与 Rain 的现场单曲 — 雪原推荐肯普夫弹舒曼《大卫同盟舞曲》，称真诚度拉满；桃子推荐 Rain 在韩国综艺 JAYKEEOUT 的现场及单曲，认为全开麦唱跳在当下 K-pop 里反而显得新鲜。</li><li>16:13 古钢琴版贝多芬协奏曲 — 黄老师推荐古钢琴演奏的贝多芬钢琴协奏曲，认为适合古钢琴音色，录音漂亮，并提到明年是贝多芬年。</li><li>19:47 徐佳莹《声音的隐喻》：稳与编排习惯 — 刘律详述徐佳莹新专辑的编排规律、黑胶失真伴奏与创作上的谨慎扩展；主播表示能听完但未反复听，两人都认可她没有因流量把专辑做“飞”。</li><li>28:46 冰岛钢琴小品、安达现场与贝多芬全集 — 主播推荐冰岛作曲家钢琴小品集，称推荐给谁都没翻车；雪原推荐安达1972年萨尔茨堡现场，称其舒曼《狂欢节》不可超越；黄老师推荐正在出版的贝多芬钢琴奏鸣曲全集。</li><li>37:32 白剑宇的舒伯特与法老的退圈专辑 — 刘律推荐白剑宇的舒伯特，称第二乐章直接感动，遗憾未出实体；主播推荐法老《年轻人的一生》，喜欢其老派伴奏与长曲结构，但宏大叙事部分听多了会烦。</li><li>45:00 贝多芬协奏曲全集、周善祥键盘编年史与法国小提琴 — 雪原推荐龙葵奇在 ECM 录的贝多芬协奏曲全集，称录音演奏俱佳；黄老师推荐周善祥的键盘编年史现场专辑，以及法国小提琴家阿布拉米的《amore》。</li><li>51:36 年度现场：通感、齐默尔曼与许乐费 — 主播讲王梓桐肖邦现场的通感瞬间；雪原讲齐默尔曼深圳场休止符的精确与“地狱之门关闭”；刘律全年只看了蛙池与 RMP 一场；桃子讲许乐费签名与翻弹被看到。</li><li>01:05:02 年度音频设备：乐图 S3 与声卡键盘 — 刘律推荐乐图 S3 加木碗耳机，称无线形态解决了小尾巴坠手问题；主播推荐拓品声卡键盘，解决桌面空间与两台电脑切换，并带 USB Hub。</li><li>01:14:32 松下 FP2、为音响装修的房子与红薯静电耳机 — 雪原推荐松下 FP2 相机，因 S9 做工不行而放弃等待；黄老师讲为音响装修的顶层复式，开声像剧场；并推荐广州展听到的红薯静电耳机套装。</li><li>01:24:11 龙哥 D12 耳放与海贝 RS2 播放器 — 黄老师推荐龙哥 D12，称其声音松弛、高频细节好，并转述龙哥关于功率与音色取舍的反思；主播推荐海贝 RS2 二代，承认是手把件层面的喜欢，吐槽固件读不出封面。</li><li>01:30:41 月球漫步耳塞、鼠标与磁轴键盘 — 桃子聊月球漫步耳塞吃煲机吃搭配，认为现在用户没耐心折腾；随后讲鼠标中键支架断裂、雷蛇驱动卸载问题，以及磁轴键盘用不出区别。</li><li>01:40:00 代餐、折叠车与 Apple Watch 睡眠监测 — 刘律推荐 Fit8 代餐；主播讲深度折腾国布折叠车后反而觉得小布好，并给出“要么三折叠要么别买折叠车”的建议；随后讲智能戒指退货与 Apple Watch 睡眠评分。</li><li>01:51:49 最近想买的东西：镜头、相机与碳纤维头盔 — 刘律想买 M 卡口镜头；黄老师观望降价中的相机；桃子想买碳纤维摩托车头盔，聊到亚洲头型、舒意 PFS 定制服务与日本购买限制。</li><li>01:58:14 Mac mini 与 agent 剪片：从恐惧到摊手 — 主播想买 Mac mini 让 agent 七乘二十四小时在线，详述模型54分钟剪出第一条、三天剪六条、自动替换音轨的经历；黄老师讲 agent 几分钟清理六七千张重复照片。</li><li>02:07:00 技能不重要，想法和提问才重要 — 主播总结接触 agent 后技能变得不重要、想法与提问变得无比重要，提醒不要拿今天的工具干昨天的事，推荐零基础从 WorkBuddy 开始，最后祝听众新年快乐。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>01:03 <strong>Blue Note</strong>（正面） — 首张中国爵士专辑《正当其时》的发行厂牌</li><li>01:03 <strong>《正当其时》</strong>（正面） — 刘律年度第一推荐，买了黑胶和 CD</li><li>07:06 <strong>《逍遥派》</strong>（正面） — 徐志同个人专辑，主播推荐</li><li>19:46 <strong>《声音的隐喻》</strong>（正面） — 徐佳莹新专辑，刘律推荐</li><li>40:43 <strong>《年轻人的一生》</strong>（中性） — 法老专辑，主播推荐但称宏大叙事听多了会烦</li><li>01:06:25 <strong>乐图 S3</strong>（正面） — 刘律年度音频设备，无线形态接手机</li><li>01:08:41 <strong>拓品</strong>（正面） — 声卡键盘，主播年度设备</li><li>01:14:32 <strong>松下 FP2</strong>（正面） — 雪原年度相机，小全画幅</li><li>01:20:22 <strong>红薯静电耳机</strong>（正面） — 黄老师广州展听到，三千多价位听古典流行通吃</li><li>01:24:10 <strong>龙哥 D12</strong>（正面） — 黄老师推荐耳放，声音松弛高频细节好</li><li>01:27:40 <strong>海贝 RS2 二代</strong>（中性） — 主播推荐播放器，吐槽固件读不出封面</li><li>01:36:24 <strong>雷蛇</strong>（负面） — 鼠标品牌，雪原称其驱动无法卸载占满 CPU</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>35–44 岁为主 · 偏男性 · 消费力较高<br/>适合：音频器材爱好者</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>典型京派（85%）：内容由主播与嘉宾的个人消费经历、圈内见闻驱动，结构松散，跑题被容忍甚至享受，是熟人局式生产。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_JibbNIQKm1j2KxJu">在声湃查看详情与完整图文</a> | <a href="https://www.xiaoyuzhoufm.com/episode/6b2e354f9f0fd4d038ffe6f7?utm_source=rss">在小宇宙播放</a> | <a href="https://feed.xyzfm.space/xr3lnmvd8f7t">原节目 RSS</a> | <a href="https://wav.pub/feed/efe6124a-383e-4b8f-b11b-1590b3943407/transcripts/d27aed57-62b3-407d-bd7c-80313d425da0.vtt">WebVTT 逐字稿</a></p>]]></content:encoded>
+      <itunes:author>九段琦谈</itunes:author>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:subtitle>五位主播和嘉宾把今年的唱片与设备摊开聊：Blue Note 首张中国爵士专辑为什么值得买黑胶和 CD 两套，徐志同《逍遥派》第一首采样其实是父亲教他打鼓，安达1972年萨尔茨堡现场被形容为“地狱之门关闭”。设备部分从乐图 S3 到为音响装…</itunes:subtitle>
+      <itunes:summary>【九段琦谈】 五位主播和嘉宾把今年的唱片与设备摊开聊：Blue Note 首张中国爵士专辑为什么值得买黑胶和 CD 两套，徐志同《逍遥派》第一首采样其实是父亲教他打鼓，安达1972年萨尔茨堡现场被形容为“地狱之门关闭”。设备部分从乐图 S3 到为音响装修的顶层复式，最后半小时讲模型54分钟剪完11小时素材、几分钟清掉六七千张重复照片。 九段琦谈五位主播与嘉宾做年度唱片与年度设备盘点。唱片部分覆盖 Blue Note 首张中国爵士专辑《正当其时》、徐志同《逍遥派》、肯普夫与安达的舒曼、徐佳莹《声音的隐喻》、法老《年轻人的一生》等；演出部分聊到王梓桐肖邦现场的通感瞬间与齐默尔曼深圳场。设备部分从乐图 S3、拓品声卡键盘、为音响装修的房子，到折叠车、Apple Watch 睡眠监测，最后半小时集中聊 agent 剪片与处理照片的实际体验。</itunes:summary>
+      <category>音乐评论</category>
+      <itunes:image href="https://media-one.wavpub.com/covers/efe6124a-383e-4b8f-b11b-1590b3943407/55b57e2c4393b6e3.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82"/>
+      <itunes:duration>02:17:25</itunes:duration>
+      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
+        <psc:chapter start="00:00:01.000" title="开场：年底推荐的老规矩" />
+        <psc:chapter start="00:01:03.000" title="Blue Note 首张中国爵士专辑与《逍遥派》" />
+        <psc:chapter start="00:07:22.000" title="肯普夫的舒曼与 Rain 的现场单曲" />
+        <psc:chapter start="00:16:13.000" title="古钢琴版贝多芬协奏曲" />
+        <psc:chapter start="00:19:47.000" title="徐佳莹《声音的隐喻》：稳与编排习惯" />
+        <psc:chapter start="00:28:46.000" title="冰岛钢琴小品、安达现场与贝多芬全集" />
+        <psc:chapter start="00:37:32.000" title="白剑宇的舒伯特与法老的退圈专辑" />
+        <psc:chapter start="00:45:00.000" title="贝多芬协奏曲全集、周善祥键盘编年史与法国小提琴" />
+        <psc:chapter start="00:51:36.000" title="年度现场：通感、齐默尔曼与许乐费" />
+        <psc:chapter start="01:05:02.000" title="年度音频设备：乐图 S3 与声卡键盘" />
+        <psc:chapter start="01:14:32.000" title="松下 FP2、为音响装修的房子与红薯静电耳机" />
+        <psc:chapter start="01:24:11.000" title="龙哥 D12 耳放与海贝 RS2 播放器" />
+        <psc:chapter start="01:30:41.000" title="月球漫步耳塞、鼠标与磁轴键盘" />
+        <psc:chapter start="01:40:00.000" title="代餐、折叠车与 Apple Watch 睡眠监测" />
+        <psc:chapter start="01:51:49.000" title="最近想买的东西：镜头、相机与碳纤维头盔" />
+        <psc:chapter start="01:58:14.000" title="Mac mini 与 agent 剪片：从恐惧到摊手" />
+        <psc:chapter start="02:07:00.000" title="技能不重要，想法和提问才重要" />
+      </psc:chapters>
+      <podcast:chapters url="https://lucaslee1213.github.io/wavpub-discover-rss/chapters/WPTK_JibbNIQKm1j2KxJu.json" type="application/json+chapters"/>
+      <enclosure url="https://tk.wavpub.com/WPTK_JibbNIQKm1j2KxJu.m4a" length="133350080" type="audio/mp4"/>
+      <podcast:transcript url="https://wav.pub/feed/efe6124a-383e-4b8f-b11b-1590b3943407/transcripts/d27aed57-62b3-407d-bd7c-80313d425da0.vtt" type="text/vtt" language="zh-CN" rel="captions"/>
+    </item>
+    <item>
+      <title>Ep.191  经济越下行，小钱越好赚 — 姐姐说</title>
+      <link>https://wav.pub/e/WPTK_UDPWJrXTgBFfQ0G1</link>
+      <guid isPermaLink="true">https://wav.pub/e/WPTK_UDPWJrXTgBFfQ0G1</guid>
+      <pubDate>Sun, 27 Dec 2026 01:53:44 +0800</pubDate>
+      <description><![CDATA[<p><a href="https://wav.pub/p/galpal">姐姐说</a> · 原发布于 2026-12-25 · 52 分钟 · 分类：创业与公司 · 声湃维度：价值兑现度 / 主题清晰度</p>
+<p>──────────</p>
+<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>
+<p>我的老天奶，明明说是在大理躺平的六月，怎么又赚到钱了！！！</p><p>经济下行、地产暴跌、民宿低迷，单看背景哪个都不像好赚钱的样子，但她却偏偏能从中瞅准商机，迅速拿下一个让人满意的小结果。而且在她眼里，越是经济下行期，越容易找到小机会。</p><p>本期节目我们就以六月这次赚小钱为例，跟大家聊聊到底如何识别出小机会？如何低风险的赚小钱？</p><p>如果这个话题受大家欢迎，我们也会考虑将其做成系列节目，邀请来更多在经济下行期逆势拿到小结果的姐姐们，让她们分享分享自己的“小结果掘金术”。</p><p>本期节目也是2026年姐姐说的最后一期啦~</p><p>也欢迎你在评论区分享，你有没有发现什么挣小钱的门路？（录完节目的美丽已经备受启发且准备行动了</p><p>咱们就在这波小钱也是💰的小富能量里</p><p>快乐进入2027吧！</p><p><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/510d1e03adfedcc8.jpg">[查看原节目图片 1]</a><br/><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/92b2cf1e5d584d2f.jpg">[查看原节目图片 2]</a><br/><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/808a1865fe221b9f.jpg">[查看原节目图片 3]</a><br/><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/495c0e17d801e574.jpg">[查看原节目图片 4]</a><br/><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/939cf75cb3e50b74.jpg">[查看原节目图片 5]</a><br/><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/c2e278857870bdf3.jpg">[查看原节目图片 6]</a><br/></p><p><strong>本期节目中，您将听到关于以下内容的讨论：</strong></p><ul><li>在大理的六月，怎么又挣钱了？</li><li>听到六月赚到了钱，美丽内心：MD</li><li>不贩卖焦虑咱们只给启发</li><li>在大理如何用房子赚15万</li><li>六月的市场评估大法</li><li>不止看到赚钱也得看到退出机制</li><li>同样的市场为什么六月可以其他人会赔？</li><li>越是经济下行期越不跟大家在大市场里卷</li><li>怎么判断是否是个赚钱的市场？</li><li>一些小切口滋生的小生意都是机会！</li><li>六月的搞钱秘籍分享</li></ul><p> —— 送上两个我们的安利 ——</p><p>NO.1 </p><p>去年「姐姐说」好物推荐里，团购几百单好评如潮、不断复购，期间无数次催我们再开团的【大理手工话梅团购】终于又！开！了！今年的紫苏梅是刚刚做好的特别新鲜诱人！</p><p>📣 云南精品水果正在团购ing！各种市面上买不到的新品种水果！又好吃又不贵！！</p><p>🌟炒鸡好吃的<strong>古树蜂糖梨、树熟人参果、比进口更好的云南孟连牛油果</strong>正在热销ing</p><p>🌟好评如潮，让人上瘾的云南手工话梅复团了！今年新鲜现做的新一批紫苏梅正式上架！</p><p>🌟无花果即将上架开团</p><p>以上团购都在专门团购群进行。想默默进群下单的可【添加微信：mozoey】备注“水果群”。</p><p>NO.2   </p><p>欢迎订阅收听我们的新播客<a href="https://www.xiaoyuzhoufm.com/podcast/6aab533f3fbb95aa6914d538">「问问鸡蛋」</a>，一档从日常生活小事出发，解答我们好奇心的节目，总之是不研究也不影响生活，但研究起来还真有点意思。听完会收获一段小快乐哟~</p><p>本期鸣谢</p><p>主播：美丽、六月</p><p>制作：大声创想工作室</p><p>音乐：完美的一天 - 孙燕姿</p><p>Good Life - G-Eazy &amp; Kehlani</p><p>「加入听友群」请搜索wx：galpal2021</p>
+<p>──────────</p>
+<p><strong>声湃 AI 推荐与精读</strong></p>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>六月把大理案例提炼成四条可迁移方法：投资前设计两条变现路径、避开大众赛道找细分刚需、在现有行业找别人不愿做的短板、先小体量试错。</li><li><strong>别处听不到的：</strong>六月第一次装修老院子就转手赚了十到十五万，她细讲了灯光设计、悬浮床、该省省该花花的取舍，以及转让时软装还没布置完就有人接手。</li><li><strong>最打动人的：</strong>邻居投资二十多万的院子月租八千到九千，住了一个月的客人直接四十五万接手，让六月觉得“他这么能赚钱，我应该也不比他差”。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>六月在大理租下一个四十多年房龄的破院子，自己装修后转手，三个月赚到十到十五万。她把过程拆得很细：动手前算清经营和转让两条退路，选院子只看风景、交通、景区三条稀缺资源，灯光按营业级设计，厨房水槽却选最便宜的不锈钢。节目还讲了邻居从园林设计师转型做老院子改造监理、每个工地收五万，以及一位摄影师带富人家小孩去山沟拍人文照片镀金的故事。</p>
+<p><strong>本期概要</strong></p>
+<p>六月在大理租下一个破旧老院子，自己装修后转手，三个月赚到十到十五万。她复盘了完整逻辑：动手前算清两条变现路径（经营或转让）、选有稀缺性的产品、为特定客群做差异化设计、靠社交媒体而非大平台获客。节目还讲了几个邻居的案例——转型做老院子改造监理的园林设计师、给富人家小孩拍人文照片镀金的摄影师、做精品户外小团的留学中介，以及小恩妈妈做探校社群。最后提炼出可迁移的方法：投资前设计两条变现路径、避开大众赛道找细分刚需、在现有行业里找别人不愿做的短板、先小体量试错。</p>
+<p><strong>章节</strong></p><ul><li>00:01 开场：在大理躺平的人，赚出了别人的年薪 — 美丽引出本期由头：六月在大理又挣了钱，数额相当于很多人的年薪。六月说明这期不贩卖焦虑、不推荐风口，只想分享如何在擅长的领域和所处环境里找到小机会。</li><li>02:31 一个破院子，三个月赚十到十五万 — 六月介绍半年前租下大理老院子自己装修，三个月前就预估利润十到十五万，如今如期兑现。她说明这不是一间间卖的民宿，而是面向家庭客群的独栋包院，并算清经营三年回本、转让赚十到十五万两条路径。</li><li>07:02 为什么自己改造毛坯：只有自己搞才能赚到钱 — 六月解释不接现成院子的原因：改好的院子市场价透明，利润空间小。她提前看了大量改造案例、做了风格与定价调研，想好退出机制，所以项目顺利落地。</li><li>09:51 选产品：三条稀缺资源标准 — 六月提炼选院子的标准：有风景、交通生活便利、靠近景区。大理不存在完美小院，满足两条已属优秀。她选中的院子靠近喜洲、带两个私家车位、能点外卖。</li><li>13:16 做产品：必须貌美出片，灯光按营业级设计 — 六月靠社交媒体经营，照片是唯一门面，因此要求空间合理舒适且视觉出片。她细讲灯光设计、悬浮床、该省省该花花，并指出不赚钱的院子往往什么都想要、客群不清。</li><li>19:23 风险极小的投资：短租、长租、转让三条退路 — 六月说明短租一年十五到二十万、长租一年十万、转让拿十到十五万，三条路径互为退路。她判断这个家庭旅居细分市场八成的人能赚钱，经济下行期更应找市场缝隙而非在大市场里卷。</li><li>22:06 机会从哪来：求大于供加巨大信息差 — 六月讲自己最初在小红书看到求租独立小院的帖子，发现大理整院供给极少、大量院子不上平台只靠社交媒体，形成求大于供与信息差，因此一定是赚钱的市场。</li><li>24:44 邻居案例：园林设计师转型老院子改造监理 — 六月讲一位邻居投资二十多万的院子月租八千到九千，一个月后被四十五万接手。他凭审美、成本控制和落地经验转型做改造监理，同时接四五个工地，每个收五万监理费。</li><li>28:36 科班设计师的短板，就是他的市场空白 — 美丽讲一线城市室内设计师被甲方拉群压价压方案的处境。六月分析科班设计师追求完美效果、不懂落地和控成本，邻居正好填补这个空白，客户愿意为省心省钱付费。</li><li>31:31 更多缝隙：探校社群与给富人家小孩镀金的摄影师 — 美丽提到小恩妈妈把创新学校资源做成社群带家长探校。六月讲一位摄影师专门带申海外名校的孩子去山沟和第三世界拍人文照片、办摄影展，团费小几万到十几二十万，成本极低。</li><li>36:03 留学中介转型户外领队，北大毕业生做人文旅行团 — 六月讲一位原做留学中介的邻居转型做云南精品小团，最多三四个人一车，靠协议价订酒店。美丽补充小红书上北大毕业生做人文路线旅行团的例子，强调差异化。</li><li>38:30 方法论一：投资前至少设计两条变现路径 — 六月回应“不在大理是否适用”的疑问，提炼可迁移逻辑。第一条是投资前设计两条变现路径：开店要想到转让能否回本，技能变现可把案例做成课程社群素材包。</li><li>41:34 方法论二：避开大众赛道，找细分刚需 — 六月强调不要死磕大众赛道，要找细分人群愿意付费的痛点，而非价格敏感人群。美丽补充滴滴上线陪诊平台招人，认为老龄化会催生新岗位。</li><li>43:26 方法论三与四：找行业短板，先小体量试错 — 六月说不用转行，先找现有行业里大家嫌麻烦不愿做的环节，别人最不愿做的那一环反而可以收费。最后忠告：经济下行期风险高，先小样本验证再放大。</li><li>45:55 收束：从零到一与从一到N，以及大理的城市变化 — 美丽总结两类路径：在熟悉环境里做全新尝试，或在已有技能资源上做创新。她观察到杭州从输入型变输出型、大理持续输入人口。两人约定把大理变成搞钱之都，并邀请听众在评论区分享。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>03:33 <strong>小红书</strong>（中性） — 多次作为信息源与获客渠道被提及</li><li>03:33 <strong>抖音</strong>（中性） — 提到抖音上唱衰大理民宿</li><li>03:50 <strong>携程</strong>（中性） — 提到淡季古城民宿在携程只卖五六十元一晚</li><li>17:21 <strong>拼多多</strong>（中性） — 提到拼多多上射灯二三十块钱一个</li><li>24:09 <strong>去哪儿</strong>（中性） — 作为订房平台被提及</li><li>24:27 <strong>美团</strong>（中性） — 作为民宿平台之一被提及</li><li>26:51 <strong>AI</strong>（中性） — 提到邻居用AI做简单效果图</li><li>36:31 <strong>沃尔沃</strong>（中性） — 提到户外领队开沃尔沃小车带团</li><li>37:34 <strong>北京大学</strong>（中性） — 提到北大毕业生做人文路线旅行团</li><li>42:18 <strong>滴滴</strong>（正面） — 提到滴滴开发陪诊平台正在招陪诊人员</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 偏女性 · 消费力中等<br/>适合：对副业和搞钱感兴趣的都市女性</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>略偏沪派（35%）：以六月事前调研、算账、设计变现路径的案例为主线，主播追问并提炼方法论，属有准备的选题；但两人熟人对话、穿插大量身边见闻，…</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_UDPWJrXTgBFfQ0G1">在声湃查看详情与完整图文</a> | <a href="https://proxy.wavpub.com/galpal.xml">原节目 RSS</a> | <a href="https://wav.pub/feed/4fc549f7-f491-4b02-8212-beabad4cab6b/transcripts/2c97e9b8-9a71-488d-9a93-90f28d1bbabe.vtt">WebVTT 逐字稿</a></p>]]></description>
+      <content:encoded><![CDATA[<p><img src="https://media-one.wavpub.com/covers/4fc549f7-f491-4b02-8212-beabad4cab6b/ep-2095ad68514f898f.jpg" alt="姐姐说" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>
+<p><a href="https://wav.pub/p/galpal">姐姐说</a> · 原发布于 2026-12-25 · 52 分钟 · 分类：创业与公司 · 声湃维度：价值兑现度 / 主题清晰度</p>
+<hr/>
+<h3>创作者写的节目说明（原节目 Shownotes）</h3>
+<p>我的老天奶，明明说是在大理躺平的六月，怎么又赚到钱了！！！</p><p>经济下行、地产暴跌、民宿低迷，单看背景哪个都不像好赚钱的样子，但她却偏偏能从中瞅准商机，迅速拿下一个让人满意的小结果。而且在她眼里，越是经济下行期，越容易找到小机会。</p><p>本期节目我们就以六月这次赚小钱为例，跟大家聊聊到底如何识别出小机会？如何低风险的赚小钱？</p><p>如果这个话题受大家欢迎，我们也会考虑将其做成系列节目，邀请来更多在经济下行期逆势拿到小结果的姐姐们，让她们分享分享自己的“小结果掘金术”。</p><p>本期节目也是2026年姐姐说的最后一期啦~</p><p>也欢迎你在评论区分享，你有没有发现什么挣小钱的门路？（录完节目的美丽已经备受启发且准备行动了</p><p>咱们就在这波小钱也是💰的小富能量里</p><p>快乐进入2027吧！</p><p><img src="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/510d1e03adfedcc8.jpg" alt="" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/92b2cf1e5d584d2f.jpg" alt="" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/808a1865fe221b9f.jpg" alt="" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/495c0e17d801e574.jpg" alt="" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/939cf75cb3e50b74.jpg" alt="" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/c2e278857870bdf3.jpg" alt="" style="max-width:100%;height:auto;" loading="lazy" /><br/></p><p><strong>本期节目中，您将听到关于以下内容的讨论：</strong></p><ul><li>在大理的六月，怎么又挣钱了？</li><li>听到六月赚到了钱，美丽内心：MD</li><li>不贩卖焦虑咱们只给启发</li><li>在大理如何用房子赚15万</li><li>六月的市场评估大法</li><li>不止看到赚钱也得看到退出机制</li><li>同样的市场为什么六月可以其他人会赔？</li><li>越是经济下行期越不跟大家在大市场里卷</li><li>怎么判断是否是个赚钱的市场？</li><li>一些小切口滋生的小生意都是机会！</li><li>六月的搞钱秘籍分享</li></ul><p> —— 送上两个我们的安利 ——</p><p>NO.1 </p><p>去年「姐姐说」好物推荐里，团购几百单好评如潮、不断复购，期间无数次催我们再开团的【大理手工话梅团购】终于又！开！了！今年的紫苏梅是刚刚做好的特别新鲜诱人！</p><p>📣 云南精品水果正在团购ing！各种市面上买不到的新品种水果！又好吃又不贵！！</p><p>🌟炒鸡好吃的<strong>古树蜂糖梨、树熟人参果、比进口更好的云南孟连牛油果</strong>正在热销ing</p><p>🌟好评如潮，让人上瘾的云南手工话梅复团了！今年新鲜现做的新一批紫苏梅正式上架！</p><p>🌟无花果即将上架开团</p><p>以上团购都在专门团购群进行。想默默进群下单的可【添加微信：mozoey】备注“水果群”。</p><p>NO.2   </p><p>欢迎订阅收听我们的新播客<a href="https://www.xiaoyuzhoufm.com/podcast/6aab533f3fbb95aa6914d538">「问问鸡蛋」</a>，一档从日常生活小事出发，解答我们好奇心的节目，总之是不研究也不影响生活，但研究起来还真有点意思。听完会收获一段小快乐哟~</p><p>本期鸣谢</p><p>主播：美丽、六月</p><p>制作：大声创想工作室</p><p>音乐：完美的一天 - 孙燕姿</p><p>Good Life - G-Eazy &amp; Kehlani</p><p>「加入听友群」请搜索wx：galpal2021</p>
+<p><em>原节目图片（若客户端未显示内嵌图片，可点击查看）：</em><a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/510d1e03adfedcc8.jpg">图片 1</a> | <a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/92b2cf1e5d584d2f.jpg">图片 2</a> | <a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/808a1865fe221b9f.jpg">图片 3</a> | <a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/495c0e17d801e574.jpg">图片 4</a> | <a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/939cf75cb3e50b74.jpg">图片 5</a> | <a href="https://media-one.wavpub.com/shownotes/4fc549f7-f491-4b02-8212-beabad4cab6b/c2e278857870bdf3.jpg">图片 6</a></p>
+<hr/>
+<h3>声湃 AI 推荐与精读</h3>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>六月把大理案例提炼成四条可迁移方法：投资前设计两条变现路径、避开大众赛道找细分刚需、在现有行业找别人不愿做的短板、先小体量试错。</li><li><strong>别处听不到的：</strong>六月第一次装修老院子就转手赚了十到十五万，她细讲了灯光设计、悬浮床、该省省该花花的取舍，以及转让时软装还没布置完就有人接手。</li><li><strong>最打动人的：</strong>邻居投资二十多万的院子月租八千到九千，住了一个月的客人直接四十五万接手，让六月觉得“他这么能赚钱，我应该也不比他差”。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>六月在大理租下一个四十多年房龄的破院子，自己装修后转手，三个月赚到十到十五万。她把过程拆得很细：动手前算清经营和转让两条退路，选院子只看风景、交通、景区三条稀缺资源，灯光按营业级设计，厨房水槽却选最便宜的不锈钢。节目还讲了邻居从园林设计师转型做老院子改造监理、每个工地收五万，以及一位摄影师带富人家小孩去山沟拍人文照片镀金的故事。</p>
+<p><strong>本期概要</strong></p>
+<p>六月在大理租下一个破旧老院子，自己装修后转手，三个月赚到十到十五万。她复盘了完整逻辑：动手前算清两条变现路径（经营或转让）、选有稀缺性的产品、为特定客群做差异化设计、靠社交媒体而非大平台获客。节目还讲了几个邻居的案例——转型做老院子改造监理的园林设计师、给富人家小孩拍人文照片镀金的摄影师、做精品户外小团的留学中介，以及小恩妈妈做探校社群。最后提炼出可迁移的方法：投资前设计两条变现路径、避开大众赛道找细分刚需、在现有行业里找别人不愿做的短板、先小体量试错。</p>
+<p><strong>章节</strong></p><ul><li>00:01 开场：在大理躺平的人，赚出了别人的年薪 — 美丽引出本期由头：六月在大理又挣了钱，数额相当于很多人的年薪。六月说明这期不贩卖焦虑、不推荐风口，只想分享如何在擅长的领域和所处环境里找到小机会。</li><li>02:31 一个破院子，三个月赚十到十五万 — 六月介绍半年前租下大理老院子自己装修，三个月前就预估利润十到十五万，如今如期兑现。她说明这不是一间间卖的民宿，而是面向家庭客群的独栋包院，并算清经营三年回本、转让赚十到十五万两条路径。</li><li>07:02 为什么自己改造毛坯：只有自己搞才能赚到钱 — 六月解释不接现成院子的原因：改好的院子市场价透明，利润空间小。她提前看了大量改造案例、做了风格与定价调研，想好退出机制，所以项目顺利落地。</li><li>09:51 选产品：三条稀缺资源标准 — 六月提炼选院子的标准：有风景、交通生活便利、靠近景区。大理不存在完美小院，满足两条已属优秀。她选中的院子靠近喜洲、带两个私家车位、能点外卖。</li><li>13:16 做产品：必须貌美出片，灯光按营业级设计 — 六月靠社交媒体经营，照片是唯一门面，因此要求空间合理舒适且视觉出片。她细讲灯光设计、悬浮床、该省省该花花，并指出不赚钱的院子往往什么都想要、客群不清。</li><li>19:23 风险极小的投资：短租、长租、转让三条退路 — 六月说明短租一年十五到二十万、长租一年十万、转让拿十到十五万，三条路径互为退路。她判断这个家庭旅居细分市场八成的人能赚钱，经济下行期更应找市场缝隙而非在大市场里卷。</li><li>22:06 机会从哪来：求大于供加巨大信息差 — 六月讲自己最初在小红书看到求租独立小院的帖子，发现大理整院供给极少、大量院子不上平台只靠社交媒体，形成求大于供与信息差，因此一定是赚钱的市场。</li><li>24:44 邻居案例：园林设计师转型老院子改造监理 — 六月讲一位邻居投资二十多万的院子月租八千到九千，一个月后被四十五万接手。他凭审美、成本控制和落地经验转型做改造监理，同时接四五个工地，每个收五万监理费。</li><li>28:36 科班设计师的短板，就是他的市场空白 — 美丽讲一线城市室内设计师被甲方拉群压价压方案的处境。六月分析科班设计师追求完美效果、不懂落地和控成本，邻居正好填补这个空白，客户愿意为省心省钱付费。</li><li>31:31 更多缝隙：探校社群与给富人家小孩镀金的摄影师 — 美丽提到小恩妈妈把创新学校资源做成社群带家长探校。六月讲一位摄影师专门带申海外名校的孩子去山沟和第三世界拍人文照片、办摄影展，团费小几万到十几二十万，成本极低。</li><li>36:03 留学中介转型户外领队，北大毕业生做人文旅行团 — 六月讲一位原做留学中介的邻居转型做云南精品小团，最多三四个人一车，靠协议价订酒店。美丽补充小红书上北大毕业生做人文路线旅行团的例子，强调差异化。</li><li>38:30 方法论一：投资前至少设计两条变现路径 — 六月回应“不在大理是否适用”的疑问，提炼可迁移逻辑。第一条是投资前设计两条变现路径：开店要想到转让能否回本，技能变现可把案例做成课程社群素材包。</li><li>41:34 方法论二：避开大众赛道，找细分刚需 — 六月强调不要死磕大众赛道，要找细分人群愿意付费的痛点，而非价格敏感人群。美丽补充滴滴上线陪诊平台招人，认为老龄化会催生新岗位。</li><li>43:26 方法论三与四：找行业短板，先小体量试错 — 六月说不用转行，先找现有行业里大家嫌麻烦不愿做的环节，别人最不愿做的那一环反而可以收费。最后忠告：经济下行期风险高，先小样本验证再放大。</li><li>45:55 收束：从零到一与从一到N，以及大理的城市变化 — 美丽总结两类路径：在熟悉环境里做全新尝试，或在已有技能资源上做创新。她观察到杭州从输入型变输出型、大理持续输入人口。两人约定把大理变成搞钱之都，并邀请听众在评论区分享。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>03:33 <strong>小红书</strong>（中性） — 多次作为信息源与获客渠道被提及</li><li>03:33 <strong>抖音</strong>（中性） — 提到抖音上唱衰大理民宿</li><li>03:50 <strong>携程</strong>（中性） — 提到淡季古城民宿在携程只卖五六十元一晚</li><li>17:21 <strong>拼多多</strong>（中性） — 提到拼多多上射灯二三十块钱一个</li><li>24:09 <strong>去哪儿</strong>（中性） — 作为订房平台被提及</li><li>24:27 <strong>美团</strong>（中性） — 作为民宿平台之一被提及</li><li>26:51 <strong>AI</strong>（中性） — 提到邻居用AI做简单效果图</li><li>36:31 <strong>沃尔沃</strong>（中性） — 提到户外领队开沃尔沃小车带团</li><li>37:34 <strong>北京大学</strong>（中性） — 提到北大毕业生做人文路线旅行团</li><li>42:18 <strong>滴滴</strong>（正面） — 提到滴滴开发陪诊平台正在招陪诊人员</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 偏女性 · 消费力中等<br/>适合：对副业和搞钱感兴趣的都市女性</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>略偏沪派（35%）：以六月事前调研、算账、设计变现路径的案例为主线，主播追问并提炼方法论，属有准备的选题；但两人熟人对话、穿插大量身边见闻，…</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_UDPWJrXTgBFfQ0G1">在声湃查看详情与完整图文</a> | <a href="https://proxy.wavpub.com/galpal.xml">原节目 RSS</a> | <a href="https://wav.pub/feed/4fc549f7-f491-4b02-8212-beabad4cab6b/transcripts/2c97e9b8-9a71-488d-9a93-90f28d1bbabe.vtt">WebVTT 逐字稿</a></p>]]></content:encoded>
+      <itunes:author>姐姐说</itunes:author>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:subtitle>六月在大理租下一个四十多年房龄的破院子，自己装修后转手，三个月赚到十到十五万。她把过程拆得很细：动手前算清经营和转让两条退路，选院子只看风景、交通、景区三条稀缺资源，灯光按营业级设计，厨房水槽却选最便宜的不锈钢。节目还讲了邻居从园林设计师…</itunes:subtitle>
+      <itunes:summary>【姐姐说】 六月在大理租下一个四十多年房龄的破院子，自己装修后转手，三个月赚到十到十五万。她把过程拆得很细：动手前算清经营和转让两条退路，选院子只看风景、交通、景区三条稀缺资源，灯光按营业级设计，厨房水槽却选最便宜的不锈钢。节目还讲了邻居从园林设计师转型做老院子改造监理、每个工地收五万，以及一位摄影师带富人家小孩去山沟拍人文照片镀金的故事。 六月在大理租下一个破旧老院子，自己装修后转手，三个月赚到十到十五万。她复盘了完整逻辑：动手前算清两条变现路径（经营或转让）、选有稀缺性的产品、为特定客群做差异化设计、靠社交媒体而非大平台获客。节目还讲了几个邻居的案例——转型做老院子改造监理的园林设计师、给富人家小孩拍人文照片镀金的摄影师、做精品户外小团的留学中介，以及小恩妈妈做探校社群。最后提炼出可迁移的方法：投资前设计两条变现路径、避开大众赛道找细分刚需、在现有行业里找别人不愿做的短板、先小体量试错。</itunes:summary>
+      <category>创业与公司</category>
+      <itunes:image href="https://media-one.wavpub.com/covers/4fc549f7-f491-4b02-8212-beabad4cab6b/ep-2095ad68514f898f.jpg"/>
+      <itunes:duration>51:38</itunes:duration>
+      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
+        <psc:chapter start="00:00:01.000" title="开场：在大理躺平的人，赚出了别人的年薪" />
+        <psc:chapter start="00:02:31.000" title="一个破院子，三个月赚十到十五万" />
+        <psc:chapter start="00:07:02.000" title="为什么自己改造毛坯：只有自己搞才能赚到钱" />
+        <psc:chapter start="00:09:51.000" title="选产品：三条稀缺资源标准" />
+        <psc:chapter start="00:13:16.000" title="做产品：必须貌美出片，灯光按营业级设计" />
+        <psc:chapter start="00:19:23.000" title="风险极小的投资：短租、长租、转让三条退路" />
+        <psc:chapter start="00:22:06.000" title="机会从哪来：求大于供加巨大信息差" />
+        <psc:chapter start="00:24:44.000" title="邻居案例：园林设计师转型老院子改造监理" />
+        <psc:chapter start="00:28:36.000" title="科班设计师的短板，就是他的市场空白" />
+        <psc:chapter start="00:31:31.000" title="更多缝隙：探校社群与给富人家小孩镀金的摄影师" />
+        <psc:chapter start="00:36:03.000" title="留学中介转型户外领队，北大毕业生做人文旅行团" />
+        <psc:chapter start="00:38:30.000" title="方法论一：投资前至少设计两条变现路径" />
+        <psc:chapter start="00:41:34.000" title="方法论二：避开大众赛道，找细分刚需" />
+        <psc:chapter start="00:43:26.000" title="方法论三与四：找行业短板，先小体量试错" />
+        <psc:chapter start="00:45:55.000" title="收束：从零到一与从一到N，以及大理的城市变化" />
+      </psc:chapters>
+      <podcast:chapters url="https://lucaslee1213.github.io/wavpub-discover-rss/chapters/WPTK_UDPWJrXTgBFfQ0G1.json" type="application/json+chapters"/>
+      <enclosure url="https://tk.wavpub.com/WPTK_UDPWJrXTgBFfQ0G1.m4a" length="50737159" type="audio/mp4"/>
+      <podcast:transcript url="https://wav.pub/feed/4fc549f7-f491-4b02-8212-beabad4cab6b/transcripts/2c97e9b8-9a71-488d-9a93-90f28d1bbabe.vtt" type="text/vtt" language="zh-CN" rel="captions"/>
+    </item>
+    <item>
+      <title>Vol.137 百物语21丨家门口的黑色雨靴、破土、农家乐往事 — 异地登录</title>
+      <link>https://wav.pub/e/WPTK_EDbXZzbF0Cf2ZbFk</link>
+      <guid isPermaLink="true">https://wav.pub/e/WPTK_EDbXZzbF0Cf2ZbFk</guid>
+      <pubDate>Sun, 27 Dec 2026 01:52:44 +0800</pubDate>
+      <description><![CDATA[<p><a href="https://wav.pub/p/2730900e-c40f-4920-8433-31b4275eb367">异地登录</a> · 原发布于 2026-12-20 · 1 小时 20 分 · 分类：悬疑与奇闻 · 声湃维度：主题清晰度 / 独特性</p>
+<p>──────────</p>
+<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>
+<p><a href="https://image.xyzcdn.net/FpYlKHNvz5YZc21B1ONa6eycd1xk.PNG">[查看原节目图片 1]</a></p><p><a href="https://image.xyzcdn.net/FhB4HENY--uLski8lu_W8LLjPwUU.jpeg">[查看原节目图片 2]</a></p><p><strong>【</strong>🎙️<strong>本期简介】</strong></p><p>大家好呀！本期节目是百物语系列的第21期，原本本周计划更新一期案件的，但发现内容体量比我们预想的大，时间有点来不及，就只能先顺延啦。</p><p>感谢本期投稿的五位听友：<em>常青、小张、lala、玉米粒、别看我只是一只羊</em>。也欢迎各位想投稿的朋友搜索网址：<a href="http://yddltg.com/">yddltg.com</a> 来分享你的经历。</p><p>希望大家喜欢本期节目，收听愉快。</p><p><strong>提示：</strong></p><p>【对这类有一些灵异元素/无法解释的故事，感到害怕的朋友】建议按照<strong>标题或简介</strong>，选择其他内容的节目收听哦，或者在白天收听~</p><p>【喜欢听友投稿系列的朋友】欢迎在节目列表中搜索百物语，或者直接去<strong>内容专辑</strong>中收听其他精彩故事。</p><p><strong>【</strong>⏰<strong>本期时码】</strong></p><p>01:31听友常青：农家乐往事</p><p>19:23 听友小张：家门口的靴子、倔强太空漫步机</p><p><a href="https://image.xyzcdn.net/FkRiIps0bt-OICZC_OnG5tDSV9b9.PNG">[查看原节目图片 3]</a></p><p>▎ 小张家门口的示意图，箭头方向是回家的动线，虚线为防火门打开的方向</p><p><a href="https://image.xyzcdn.net/FkiA_cKiGAVBq_XT2BgWYtFs6CbR.PNG">[查看原节目图片 4]</a></p><p>▎ 小张小区健身器材区的示意图</p><p><a href="https://image.xyzcdn.net/Fs_iqUIJBKhvQbBJiMzQGokVphdc.png">[查看原节目图片 5]</a></p><p><a href="https://image.xyzcdn.net/Fms2MiVjDLTunCKEQTo_wkAm6qMy.png">[查看原节目图片 6]</a></p><p><a href="https://image.xyzcdn.net/FnpAyiEZ5xea__yEihfDiwIdyNvu.png">[查看原节目图片 7]</a></p><p>▎ 分别为三款健身器材样式图</p><p>35:37 听友lala：宿舍电话</p><p>47:26 听友玉米粒：八十大寿引发的“麻烦”</p><p>01:01:11 听友别看我只是一只羊：破土</p><p><strong>【</strong>🎙️<strong>联系我们】</strong></p><p>投稿: <a href="https://yddltg.com/">yddltg.com</a></p><p>加听友群/补充投稿：添加微信 yididenglu404<strong>（请备注听友群/投稿）</strong></p><p>商务合作：添加微信 yddlsw<strong>（请备注品牌/来意）</strong></p><p>小红书：<a href="https://xhslink.com/m/Abm3mhfzd9n">异地登录播客</a> <a href="https://xhslink.com/m/6j8n2hf1U4G">我属金鱼</a> <a href="https://xhslink.com/m/5yWy9f2MtyU"> 普通小羊</a></p><p>其他社交平台：微博@异地登录404 </p><p><strong>【</strong>🎵<strong>背景音乐】</strong></p><p>片头：@姜之湄 </p><p>Naoshi Mizuta - Cruelty of Eve&#39;s Fate</p><p>Samuel Safa - Sylvia&#39;s Dolls</p><p>Simon Poole - Main Theme</p><br/><a href="https://oia.xiaoyuzhoufm.com/player/6b27b476f59d3cbe2270ff58?openTranscript=true&amp;utm_source=rss&amp;as=cHQ9MTIyNjE5MjQ3JmN0PXJzcyZtdD04&amp;autoOpen=false">在小宇宙查看该单集文稿</a>
+<p>──────────</p>
+<p><strong>声湃 AI 推荐与精读</strong></p>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>小张盯着太空漫步机看了一首四分四十八秒的歌，两天后带爱人去指认，那两台器材已换成别的款式。</li><li><strong>别处听不到的：</strong>兰州当地请东乡族小孩进楼查看脏东西，小孩一进地下室就说「我的仙人，怎么这么多人」。</li><li><strong>最打动人的：</strong>玉米粒被家人误认为装病，吞下整瓶胃药；看事奶奶对着空气说「你先别哭」，他的眼泪不受控制地流下来。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>五则听友投稿，每一则都有让人后背发凉的细节：兰州农家乐后院挖出五口棺材，道士叔叔出差时在后视镜里看到后排坐着白衣人，小张盯着小区里自行晃动的太空漫步机看了一首歌的时间，两天后那两台器材却换了款式。还有沈阳舞蹈附中那部只能打出、不能打进的座机，和八十大寿后附在少年身上的两个鬼魂。</p>
+<p><strong>本期概要</strong></p>
+<p>本期《异地登录》「百物语」合集收录五则听友投稿：兰州农家乐后院挖出五口棺材、道士叔叔出差遇白衣人搭顺风车、小张家门口的黑色雨靴与小区里自行晃动的太空漫步机、沈阳舞蹈附中那部不该响的座机、八十大寿后附在少年身上的两个鬼魂，以及一栋推倒重建的老宅与摔裂的财神像。两位主播逐则讲述并讨论，穿插对民间规则、风水忌讳与「怪谈如何变成传统」的观察，结尾聊到长大后对符纸从害怕到安心的心态转变。</p>
+<p><strong>章节</strong></p><ul><li>00:32 临时改期：案件稿推倒重来，改做投稿合集 — 两位主播说明原定的案件因线索汇总后体量过大而推倒重来，临时赶制一期百物语投稿合集。随后直接进入第一则故事。</li><li>01:32 兰州农家乐：渗水的地下室与后院五口棺材 — 听友常青讲述妈妈朋友张阿姨夫妇买下山间自建房做农家乐，装修时地下室渗水，家中接连出车祸、生病，舅舅在水泥搅拌车事故中身亡。请东乡族小孩查看后，挖开树根发现五口棺材，道士解释为风水局困住灵魂。</li><li>13:40 道士叔叔出差：后排的白衣人与酒店里的鬼压床 — 同一位听友讲述道士叔叔与同事出差途中爆胎，他在车内后视镜看到后排坐着白衣长发人。当晚酒店里他被鬼压床，同事则梦见白衣人说「谢谢」后掐住脖子。主播用孤魂野鬼找弱体上身的说法解释。</li><li>17:26 主播讨论：孤魂野鬼为什么要说谢谢 — 主播金鱼提出无人祭奠的孤魂野鬼会魂飞魄散，因此溜到人间找体质弱的人上身；说「谢谢」是借身体的礼貌，掐脖子才是真实意图。两人认为同事没受伤是因为旁边有懂行的道士。</li><li>19:24 小张的第一件事：防火门背后的黑色雨靴 — 听友小张体质弱常被托梦。家门口出现一双脏旧黑色中筒靴，几天后梦中中年女人质问他为何拿走鞋子，并说鞋在防火门背后。他醒来查看，靴子果然在门后。主播联想到门开着时等于有人站在门后盯着他家。</li><li>25:26 小张的第二件事：晃了五分钟的太空漫步机 — 小张在小区健身区两次看到太空漫步机自行大幅晃动，盯着看了一首歌四分四十八秒仍未停。当晚凌晨被白衣女人钻身体并说「你不是都看见我了吗」。两天后带爱人指认，发现那两台器材已被换成别的款式。</li><li>35:38 沈阳舞蹈附中：一部不该响的座机 — 听友拉拉八岁进六年制舞蹈附中，宿舍每晚听到唢呐哀乐却看不到人。某周日宿舍座机突然响起，接电话的女孩听到女人说「你来换我的女儿，你来给我偿命」。学校称是学姐恶作剧，但拉拉指出分机根本打不进来。</li><li>45:25 主播讨论：舞蹈附中的苦与学校怪谈模板 — 两位主播感慨八九岁孩子承受的学业与心理压力，讨论学校怪谈的固定模板，并提到拉拉后来没有继续跳舞，但同学间结下战友情。</li><li>47:23 八十大寿之后：玉米粒身上的两个鬼魂 — 听友玉米粒从小不信鬼神。妈妈车祸后整夜大哭，奶奶补香火叫魂才好转。高三时奶奶八十大寿，他回家后腹痛难忍，被家人误认为装病，吞下整瓶胃药。看事奶奶说爷爷和她的婆婆跟上了他，婆婆对应腹痛，因当年喝农药自杀。</li><li>59:17 主播讨论：横死、自杀与寿终正寝的「样子」 — 主播提到一种说法：寿终正寝保留最满意的样子，横死保留出事前的样子，自杀则带着死时的痛苦。由此解释婆婆为何一直腹痛。主播还提到拍恐怖片时用道具蜡烛制造火光冲天效果。</li><li>01:01:13 推倒重建的老宅：癫痫的姐姐与被附身的奶奶 — 听友「别看我只是一只羊」讲述2012年家里推倒老宅重建后，姐姐突发癫痫。寄住姑姑家时，奶奶被自称李某某的陌生男人声音附身，连喝十几大杯水。大师指出二月二前破土犯忌讳，教了补救方法。爸爸摔裂财神像后接连两次挡风玻璃被砸，请新财神后平息。</li><li>01:12:34 跑题：摔裂的财神像怎么送走，和灶王爷掉菜 — 主播讨论旧财神像该如何送走，随后岔到小红书刷到的帖子：炒菜时菜掉出来是灶王爷想吃一口，评论区争论掉出来的菜该塞嘴里还是扔回锅里。</li><li>01:15:11 从害怕到安心：怪谈如何变成民间传统 — 两位主播聊到小时候看到门背后的符纸会害怕，长大后反而觉得安心。他们观察到听多了投稿会在脑中建立一套规则，这些规则口口相传、自圆其说，逐渐形成神话体系与民间传统。</li><li>01:17:33 收尾与花絮：投稿方式及投胎话题闲聊 — 主播感谢投稿听友，给出投稿网站地址，预告下期再见。之后是未剪掉的花絮闲聊，涉及魂飞魄散、投胎做猫做猪等话题。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>08:38 <strong>东乡族</strong>（中性） — 兰州当地少数民族，故事中称其小孩能看见脏东西</li><li>32:22 <strong>豆包</strong>（中性） — 小张查询太空漫步机静止时间时使用的AI助手</li><li>01:13:32 <strong>鲁班经</strong>（中性） — 主播提到土木工程老师讲忌讳时引用的书</li><li>01:13:44 <strong>小红书</strong>（中性） — 主播提到刷到的灶王爷掉菜帖子</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 男女均衡 · 消费力中等<br/>适合：喜欢灵异怪谈的人</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏京派（80%）：内容由主播朗读听友投稿并即兴讨论驱动，结构松散，跑题被容忍，靠主播的接话与互损维持节奏。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_EDbXZzbF0Cf2ZbFk">在声湃查看详情与完整图文</a> | <a href="https://www.xiaoyuzhoufm.com/episode/6b27b476f59d3cbe2270ff58?utm_source=rss">在小宇宙播放</a> | <a href="https://feed.xyzfm.space/by7yl8bnebbr">原节目 RSS</a> | <a href="https://wav.pub/feed/2730900e-c40f-4920-8433-31b4275eb367/transcripts/22cc3a8a-4cf5-4329-8f62-89fb51a58906.vtt">WebVTT 逐字稿</a></p>]]></description>
+      <content:encoded><![CDATA[<p><img src="https://media-one.wavpub.com/covers/2730900e-c40f-4920-8433-31b4275eb367/95c6015b65c90838.jpg" alt="异地登录" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>
+<p><a href="https://wav.pub/p/2730900e-c40f-4920-8433-31b4275eb367">异地登录</a> · 原发布于 2026-12-20 · 1 小时 20 分 · 分类：悬疑与奇闻 · 声湃维度：主题清晰度 / 独特性</p>
+<hr/>
+<h3>创作者写的节目说明（原节目 Shownotes）</h3>
+<img src="https://image.xyzcdn.net/FpYlKHNvz5YZc21B1ONa6eycd1xk.PNG" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FhB4HENY--uLski8lu_W8LLjPwUU.jpeg" style="max-width:100%;height:auto;" loading="lazy" /><p><strong>【</strong>🎙️<strong>本期简介】</strong></p><p>大家好呀！本期节目是百物语系列的第21期，原本本周计划更新一期案件的，但发现内容体量比我们预想的大，时间有点来不及，就只能先顺延啦。</p><p>感谢本期投稿的五位听友：<em>常青、小张、lala、玉米粒、别看我只是一只羊</em>。也欢迎各位想投稿的朋友搜索网址：<a href="http://yddltg.com/">yddltg.com</a> 来分享你的经历。</p><p>希望大家喜欢本期节目，收听愉快。</p><p><strong>提示：</strong></p><p>【对这类有一些灵异元素/无法解释的故事，感到害怕的朋友】建议按照<strong>标题或简介</strong>，选择其他内容的节目收听哦，或者在白天收听~</p><p>【喜欢听友投稿系列的朋友】欢迎在节目列表中搜索百物语，或者直接去<strong>内容专辑</strong>中收听其他精彩故事。</p><p><strong>【</strong>⏰<strong>本期时码】</strong></p><p>01:31听友常青：农家乐往事</p><p>19:23 听友小张：家门口的靴子、倔强太空漫步机</p><img src="https://image.xyzcdn.net/FkRiIps0bt-OICZC_OnG5tDSV9b9.PNG" style="max-width:100%;height:auto;" loading="lazy" /><blockquote><p>小张家门口的示意图，箭头方向是回家的动线，虚线为防火门打开的方向</p></blockquote><img src="https://image.xyzcdn.net/FkiA_cKiGAVBq_XT2BgWYtFs6CbR.PNG" style="max-width:100%;height:auto;" loading="lazy" /><blockquote><p>小张小区健身器材区的示意图</p></blockquote><img src="https://image.xyzcdn.net/Fs_iqUIJBKhvQbBJiMzQGokVphdc.png" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/Fms2MiVjDLTunCKEQTo_wkAm6qMy.png" style="max-width:100%;height:auto;" loading="lazy" /><img src="https://image.xyzcdn.net/FnpAyiEZ5xea__yEihfDiwIdyNvu.png" style="max-width:100%;height:auto;" loading="lazy" /><blockquote><p>分别为三款健身器材样式图</p></blockquote><p>35:37 听友lala：宿舍电话</p><p>47:26 听友玉米粒：八十大寿引发的“麻烦”</p><p>01:01:11 听友别看我只是一只羊：破土</p><p><strong>【</strong>🎙️<strong>联系我们】</strong></p><p>投稿: <a href="https://yddltg.com/">yddltg.com</a></p><p>加听友群/补充投稿：添加微信 yididenglu404<strong>（请备注听友群/投稿）</strong></p><p>商务合作：添加微信 yddlsw<strong>（请备注品牌/来意）</strong></p><p>小红书：<a href="https://xhslink.com/m/Abm3mhfzd9n">异地登录播客</a> <a href="https://xhslink.com/m/6j8n2hf1U4G">我属金鱼</a> <a href="https://xhslink.com/m/5yWy9f2MtyU"> 普通小羊</a></p><p>其他社交平台：微博@异地登录404 </p><p><strong>【</strong>🎵<strong>背景音乐】</strong></p><p>片头：@姜之湄 </p><p>Naoshi Mizuta - Cruelty of Eve&#39;s Fate</p><p>Samuel Safa - Sylvia&#39;s Dolls</p><p>Simon Poole - Main Theme</p><br/><a href="https://oia.xiaoyuzhoufm.com/player/6b27b476f59d3cbe2270ff58?openTranscript=true&amp;utm_source=rss&amp;as=cHQ9MTIyNjE5MjQ3JmN0PXJzcyZtdD04&amp;autoOpen=false">在小宇宙查看该单集文稿</a>
+<p><em>原节目图片（若客户端未显示内嵌图片，可点击查看）：</em><a href="https://image.xyzcdn.net/FpYlKHNvz5YZc21B1ONa6eycd1xk.PNG">图片 1</a> | <a href="https://image.xyzcdn.net/FhB4HENY--uLski8lu_W8LLjPwUU.jpeg">图片 2</a> | <a href="https://image.xyzcdn.net/FkRiIps0bt-OICZC_OnG5tDSV9b9.PNG">图片 3</a> | <a href="https://image.xyzcdn.net/FkiA_cKiGAVBq_XT2BgWYtFs6CbR.PNG">图片 4</a> | <a href="https://image.xyzcdn.net/Fs_iqUIJBKhvQbBJiMzQGokVphdc.png">图片 5</a> | <a href="https://image.xyzcdn.net/Fms2MiVjDLTunCKEQTo_wkAm6qMy.png">图片 6</a> | <a href="https://image.xyzcdn.net/FnpAyiEZ5xea__yEihfDiwIdyNvu.png">图片 7</a></p>
+<hr/>
+<h3>声湃 AI 推荐与精读</h3>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>小张盯着太空漫步机看了一首四分四十八秒的歌，两天后带爱人去指认，那两台器材已换成别的款式。</li><li><strong>别处听不到的：</strong>兰州当地请东乡族小孩进楼查看脏东西，小孩一进地下室就说「我的仙人，怎么这么多人」。</li><li><strong>最打动人的：</strong>玉米粒被家人误认为装病，吞下整瓶胃药；看事奶奶对着空气说「你先别哭」，他的眼泪不受控制地流下来。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>五则听友投稿，每一则都有让人后背发凉的细节：兰州农家乐后院挖出五口棺材，道士叔叔出差时在后视镜里看到后排坐着白衣人，小张盯着小区里自行晃动的太空漫步机看了一首歌的时间，两天后那两台器材却换了款式。还有沈阳舞蹈附中那部只能打出、不能打进的座机，和八十大寿后附在少年身上的两个鬼魂。</p>
+<p><strong>本期概要</strong></p>
+<p>本期《异地登录》「百物语」合集收录五则听友投稿：兰州农家乐后院挖出五口棺材、道士叔叔出差遇白衣人搭顺风车、小张家门口的黑色雨靴与小区里自行晃动的太空漫步机、沈阳舞蹈附中那部不该响的座机、八十大寿后附在少年身上的两个鬼魂，以及一栋推倒重建的老宅与摔裂的财神像。两位主播逐则讲述并讨论，穿插对民间规则、风水忌讳与「怪谈如何变成传统」的观察，结尾聊到长大后对符纸从害怕到安心的心态转变。</p>
+<p><strong>章节</strong></p><ul><li>00:32 临时改期：案件稿推倒重来，改做投稿合集 — 两位主播说明原定的案件因线索汇总后体量过大而推倒重来，临时赶制一期百物语投稿合集。随后直接进入第一则故事。</li><li>01:32 兰州农家乐：渗水的地下室与后院五口棺材 — 听友常青讲述妈妈朋友张阿姨夫妇买下山间自建房做农家乐，装修时地下室渗水，家中接连出车祸、生病，舅舅在水泥搅拌车事故中身亡。请东乡族小孩查看后，挖开树根发现五口棺材，道士解释为风水局困住灵魂。</li><li>13:40 道士叔叔出差：后排的白衣人与酒店里的鬼压床 — 同一位听友讲述道士叔叔与同事出差途中爆胎，他在车内后视镜看到后排坐着白衣长发人。当晚酒店里他被鬼压床，同事则梦见白衣人说「谢谢」后掐住脖子。主播用孤魂野鬼找弱体上身的说法解释。</li><li>17:26 主播讨论：孤魂野鬼为什么要说谢谢 — 主播金鱼提出无人祭奠的孤魂野鬼会魂飞魄散，因此溜到人间找体质弱的人上身；说「谢谢」是借身体的礼貌，掐脖子才是真实意图。两人认为同事没受伤是因为旁边有懂行的道士。</li><li>19:24 小张的第一件事：防火门背后的黑色雨靴 — 听友小张体质弱常被托梦。家门口出现一双脏旧黑色中筒靴，几天后梦中中年女人质问他为何拿走鞋子，并说鞋在防火门背后。他醒来查看，靴子果然在门后。主播联想到门开着时等于有人站在门后盯着他家。</li><li>25:26 小张的第二件事：晃了五分钟的太空漫步机 — 小张在小区健身区两次看到太空漫步机自行大幅晃动，盯着看了一首歌四分四十八秒仍未停。当晚凌晨被白衣女人钻身体并说「你不是都看见我了吗」。两天后带爱人指认，发现那两台器材已被换成别的款式。</li><li>35:38 沈阳舞蹈附中：一部不该响的座机 — 听友拉拉八岁进六年制舞蹈附中，宿舍每晚听到唢呐哀乐却看不到人。某周日宿舍座机突然响起，接电话的女孩听到女人说「你来换我的女儿，你来给我偿命」。学校称是学姐恶作剧，但拉拉指出分机根本打不进来。</li><li>45:25 主播讨论：舞蹈附中的苦与学校怪谈模板 — 两位主播感慨八九岁孩子承受的学业与心理压力，讨论学校怪谈的固定模板，并提到拉拉后来没有继续跳舞，但同学间结下战友情。</li><li>47:23 八十大寿之后：玉米粒身上的两个鬼魂 — 听友玉米粒从小不信鬼神。妈妈车祸后整夜大哭，奶奶补香火叫魂才好转。高三时奶奶八十大寿，他回家后腹痛难忍，被家人误认为装病，吞下整瓶胃药。看事奶奶说爷爷和她的婆婆跟上了他，婆婆对应腹痛，因当年喝农药自杀。</li><li>59:17 主播讨论：横死、自杀与寿终正寝的「样子」 — 主播提到一种说法：寿终正寝保留最满意的样子，横死保留出事前的样子，自杀则带着死时的痛苦。由此解释婆婆为何一直腹痛。主播还提到拍恐怖片时用道具蜡烛制造火光冲天效果。</li><li>01:01:13 推倒重建的老宅：癫痫的姐姐与被附身的奶奶 — 听友「别看我只是一只羊」讲述2012年家里推倒老宅重建后，姐姐突发癫痫。寄住姑姑家时，奶奶被自称李某某的陌生男人声音附身，连喝十几大杯水。大师指出二月二前破土犯忌讳，教了补救方法。爸爸摔裂财神像后接连两次挡风玻璃被砸，请新财神后平息。</li><li>01:12:34 跑题：摔裂的财神像怎么送走，和灶王爷掉菜 — 主播讨论旧财神像该如何送走，随后岔到小红书刷到的帖子：炒菜时菜掉出来是灶王爷想吃一口，评论区争论掉出来的菜该塞嘴里还是扔回锅里。</li><li>01:15:11 从害怕到安心：怪谈如何变成民间传统 — 两位主播聊到小时候看到门背后的符纸会害怕，长大后反而觉得安心。他们观察到听多了投稿会在脑中建立一套规则，这些规则口口相传、自圆其说，逐渐形成神话体系与民间传统。</li><li>01:17:33 收尾与花絮：投稿方式及投胎话题闲聊 — 主播感谢投稿听友，给出投稿网站地址，预告下期再见。之后是未剪掉的花絮闲聊，涉及魂飞魄散、投胎做猫做猪等话题。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>08:38 <strong>东乡族</strong>（中性） — 兰州当地少数民族，故事中称其小孩能看见脏东西</li><li>32:22 <strong>豆包</strong>（中性） — 小张查询太空漫步机静止时间时使用的AI助手</li><li>01:13:32 <strong>鲁班经</strong>（中性） — 主播提到土木工程老师讲忌讳时引用的书</li><li>01:13:44 <strong>小红书</strong>（中性） — 主播提到刷到的灶王爷掉菜帖子</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 男女均衡 · 消费力中等<br/>适合：喜欢灵异怪谈的人</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏京派（80%）：内容由主播朗读听友投稿并即兴讨论驱动，结构松散，跑题被容忍，靠主播的接话与互损维持节奏。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_EDbXZzbF0Cf2ZbFk">在声湃查看详情与完整图文</a> | <a href="https://www.xiaoyuzhoufm.com/episode/6b27b476f59d3cbe2270ff58?utm_source=rss">在小宇宙播放</a> | <a href="https://feed.xyzfm.space/by7yl8bnebbr">原节目 RSS</a> | <a href="https://wav.pub/feed/2730900e-c40f-4920-8433-31b4275eb367/transcripts/22cc3a8a-4cf5-4329-8f62-89fb51a58906.vtt">WebVTT 逐字稿</a></p>]]></content:encoded>
+      <itunes:author>异地登录</itunes:author>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:subtitle>五则听友投稿，每一则都有让人后背发凉的细节：兰州农家乐后院挖出五口棺材，道士叔叔出差时在后视镜里看到后排坐着白衣人，小张盯着小区里自行晃动的太空漫步机看了一首歌的时间，两天后那两台器材却换了款式。还有沈阳舞蹈附中那部只能打出、不能打进的座…</itunes:subtitle>
+      <itunes:summary>【异地登录】 五则听友投稿，每一则都有让人后背发凉的细节：兰州农家乐后院挖出五口棺材，道士叔叔出差时在后视镜里看到后排坐着白衣人，小张盯着小区里自行晃动的太空漫步机看了一首歌的时间，两天后那两台器材却换了款式。还有沈阳舞蹈附中那部只能打出、不能打进的座机，和八十大寿后附在少年身上的两个鬼魂。 本期《异地登录》「百物语」合集收录五则听友投稿：兰州农家乐后院挖出五口棺材、道士叔叔出差遇白衣人搭顺风车、小张家门口的黑色雨靴与小区里自行晃动的太空漫步机、沈阳舞蹈附中那部不该响的座机、八十大寿后附在少年身上的两个鬼魂，以及一栋推倒重建的老宅与摔裂的财神像。两位主播逐则讲述并讨论，穿插对民间规则、风水忌讳与「怪谈如何变成传统」的观察，结尾聊到长大后对符纸从害怕到安心的心态转变。</itunes:summary>
+      <category>悬疑与奇闻</category>
+      <itunes:image href="https://media-one.wavpub.com/covers/2730900e-c40f-4920-8433-31b4275eb367/95c6015b65c90838.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82"/>
+      <itunes:duration>01:20:16</itunes:duration>
+      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
+        <psc:chapter start="00:00:32.000" title="临时改期：案件稿推倒重来，改做投稿合集" />
+        <psc:chapter start="00:01:32.000" title="兰州农家乐：渗水的地下室与后院五口棺材" />
+        <psc:chapter start="00:13:40.000" title="道士叔叔出差：后排的白衣人与酒店里的鬼压床" />
+        <psc:chapter start="00:17:26.000" title="主播讨论：孤魂野鬼为什么要说谢谢" />
+        <psc:chapter start="00:19:24.000" title="小张的第一件事：防火门背后的黑色雨靴" />
+        <psc:chapter start="00:25:26.000" title="小张的第二件事：晃了五分钟的太空漫步机" />
+        <psc:chapter start="00:35:38.000" title="沈阳舞蹈附中：一部不该响的座机" />
+        <psc:chapter start="00:45:25.000" title="主播讨论：舞蹈附中的苦与学校怪谈模板" />
+        <psc:chapter start="00:47:23.000" title="八十大寿之后：玉米粒身上的两个鬼魂" />
+        <psc:chapter start="00:59:17.000" title="主播讨论：横死、自杀与寿终正寝的「样子」" />
+        <psc:chapter start="01:01:13.000" title="推倒重建的老宅：癫痫的姐姐与被附身的奶奶" />
+        <psc:chapter start="01:12:34.000" title="跑题：摔裂的财神像怎么送走，和灶王爷掉菜" />
+        <psc:chapter start="01:15:11.000" title="从害怕到安心：怪谈如何变成民间传统" />
+        <psc:chapter start="01:17:33.000" title="收尾与花絮：投稿方式及投胎话题闲聊" />
+      </psc:chapters>
+      <podcast:chapters url="https://lucaslee1213.github.io/wavpub-discover-rss/chapters/WPTK_EDbXZzbF0Cf2ZbFk.json" type="application/json+chapters"/>
+      <enclosure url="https://tk.wavpub.com/WPTK_EDbXZzbF0Cf2ZbFk.m4a" length="77971888" type="audio/mp4"/>
+      <podcast:transcript url="https://wav.pub/feed/2730900e-c40f-4920-8433-31b4275eb367/transcripts/22cc3a8a-4cf5-4329-8f62-89fb51a58906.vtt" type="text/vtt" language="zh-CN" rel="captions"/>
+    </item>
+    <item>
+      <title>《复联5》十大败笔吐槽：数典忘祖，背弃人民，枪毙迪士尼！ — 非常突然</title>
+      <link>https://wav.pub/e/WPTK_Vih6UOTUWfi0jhoT</link>
+      <guid isPermaLink="true">https://wav.pub/e/WPTK_Vih6UOTUWfi0jhoT</guid>
+      <pubDate>Sun, 27 Dec 2026 01:51:44 +0800</pubDate>
+      <description><![CDATA[<p><a href="https://wav.pub/p/d9f70175-60f0-46bc-acb2-725604611eb6">非常突然</a> · 原发布于 2026-12-21 · 1 小时 37 分 · 分类：电影 · 声湃维度：主题清晰度 / 内容充实度</p>
+<p>──────────</p>
+<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>
+<p>哎，首映日看完复联5，走出影院，五味杂陈，总结观感，就一个字，烂！过了几天，还是不吐不快，于是我们录制了这期节目。当年官渡决战前，郭嘉给曹操献《十胜十败论》，咱也给复联5来个十胜十败论吧……哦，用韦小宝话说，复联5是胜笔基本没有，败笔不少，我们总结出十大败笔和十大BUG，欢迎大家一起来吐槽啊。</p><p><strong>————————号外————————</strong></p><p>我们的听友四群，也是第一个纯女性听友群正式建立喽，目前已经招募了七八十名听众，欢迎更多女性听友在【本页面最下方的小组件】内扫码直接入群，享受没有登味的交流环境！当然了，日后我们也会建个纯男群的，大哥们不要急。如果想进综合群的，欢迎添加小助手【fctr_777】，让他拉你进前三个听友大群。</p><p><strong>————————抽奖——————</strong></p><p><a href="https://image.xyzcdn.net/lnR642N9P23xH7Px__Tg72YaGewl.jpg">[查看原节目图片 1]</a></p><p>▎ 欢迎添加小助手【fctr_777】进听友群抽海报</p><p><strong>/节目音乐/</strong></p><p>片头：The End Of The World - SIENNA SPIRO - Avengers Doomsday</p><p>片尾：绿光 - 孙燕姿 - 风筝</p><p><strong>/封面图片/</strong></p><p>《复联5》海报</p><p><a href="https://image.xyzcdn.net/FonhsKxA3Ijp5ygoEwR9EakeqaiK.png">[查看原节目图片 2]</a></p><p><strong>/节目介绍/</strong></p><p>如果你看到一部书影音，总是按捺不住要刨根问底，有无数个冲动想找三五好友彻夜长谈，那欢迎你收听《非常突然》。影视编剧兼滞销书推手摸鱼王和屎上雕花的图书编辑童花顺，两个资深北漂东北人，一捧一逗，嬉笑怒骂，专注流行文化：电影图书，行业内幕，神鬼妖狐，玄学占卜，野史正传，音乐动漫，除了不煽动情绪，我们无所不谈。</p><p>这档节目的名字致敬银河映像经典电影《非常突然》，人生总有太多非常突然，不如认真玩一玩，或许你会发现生活好像就不再那么难。</p><p>节目已上线至小宇宙、豆瓣播客、网易云音乐、苹果、荔枝FM、bilibili，欢迎一台来一遍！</p><p><strong>/话事人/</strong></p><p>摸鱼王：弃理从文中年人，做过电影公号主编，失败的编剧，现在是滞销书幕后推手。</p><p>童花顺：毫无学术贡献的历史系毕业生，八年出版界行走的人，专注屎上雕花。</p><p><strong>/节目制作/</strong></p><p>剪辑&amp;制作：摸鱼王</p><p>文案&amp;配乐&amp;设计：童花顺</p><p><strong>/合作联系/</strong></p><p>听友群：添加VX小助手【fctr_777】</p><p>小🍠书：【是童花顺啊】【摸鱼王的奇妙冒险】</p><p>邮箱：1206742598@qq.com</p><br/><a href="https://oia.xiaoyuzhoufm.com/player/6b27e2b0f59d3cbe227149ce?openTranscript=true&amp;utm_source=rss&amp;as=cHQ9MTIyNjE5MjQ3JmN0PXJzcyZtdD04&amp;autoOpen=false">在小宇宙查看该单集文稿</a>
+<p>──────────</p>
+<p><strong>声湃 AI 推荐与精读</strong></p>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>对照《复联3》瓦坎达攻防战和《复联4》送手套群戏，讲清《复联5》战斗编排退化的具体机制。</li><li><strong>别处听不到的：</strong>主播提前一个月订观影团票被改三次时间、开场前五天取消，查猫眼发现疑似没向影院买票的维权经历。</li><li><strong>最打动人的：</strong>万磁王说「我刚才差点没下得去手」，X 教授说「我见不得我朋友这么难受」，俩人斗了一辈子活成了对方。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>两位主播用郭嘉的十胜十败论给《复联5》列了十败，从瓦坎达攻防战到终局之战送手套，逐场对照《复联3》《复联4》讲清楚战斗编排是怎么退化的。中间还插了一段主播提前一个月订观影团票、被改三次时间、开场前五天被取消、查猫眼发现疑似没买票的维权经历，最后因为电影太烂懒得去派出所。结尾聊了万磁王和 X 教授棋盘前那场戏，说这俩人斗了一辈子活成了对方。</p>
+<p><strong>本期概要</strong></p>
+<p>两位主播用「十败论」逐条拆解《复联5》的失败：战斗编排从《复联3》《复联4》的错落有致退化成「背景板站桩」，角色太多导致台词按人头分猪肉，电影里看不到任何普通人民，杜姆的智商全靠同行衬托，复活设定消解了所有悲壮，时间线全是 bug，三门大炮的逻辑根本不用拍，剪辑碎到人物凭空消失。中间穿插一段主播亲身经历的观影团维权故事——提前一个月订票被改三次时间、开场前五天被取消、发现观影团疑似没向影院买票，最后因为电影太烂懒得去派出所。结尾预测《复联6》秘密战争的可能走向，并指出全片唯一值得看的万磁王与 X 教授棋盘戏。</p>
+<p><strong>章节</strong></p><ul><li>00:34 开场：用郭嘉十胜十败论给《复联5》列十败 — 两位主播开场即定调「烂完了」，用郭嘉给曹操的十胜十败论做框架，给《复联5》列十败。提到《封神2》的类似观影体验，说看完《复联5》找回了去年春节档看《封神2》的感受。</li><li>02:55 观影团维权故事：提前一个月订票，开场前五天被取消 — 主播讲述自己在北京朝阳观影团订首映票的经历：被改三次时间，开场前五天被通知取消，查猫眼发现观影团疑似没向影院买票。与主理人在小红书对质，约好去派出所，结果看完电影太烂，懒得去了。</li><li>10:55 抽奖送海报与进入正题 — 主播介绍自己买的一张民间设计师做的《复联5》海报，将在听友群抽奖送出，然后开始逐条聊十败。</li><li>11:46 第一败：英雄越来越多，对位越来越少 — 对比《复联3》瓦坎达攻防战和《复联4》送手套群戏的错落有致，指出《复联5》除了 X 战警学院一场戏有对位，后面基本没有。山姆锁喉镭射眼、牌皇跟上汽五五开，都是错位。</li><li>20:46 第二败：背景板太多，台词按人头分猪肉 — 角色太多能打高等级战斗的没几个，剩下的只能分台词。山姆在美队雷神面前补充演讲，雷霆特工队成搞笑担当，红色守卫跟美队碰面一句话没有，沃克被塞至理名言式台词，巴基只抱了两下。</li><li>27:08 第三败：数典忘祖，电影里没有人民 — 《复联5》除了开场打棒球有观众，后面看不到老百姓。对比《复联4》互助会那场戏，一个普通人五年的生活状态被一场戏交代出来。质问超级英雄瞎折腾时眼睛里还有没有人民。</li><li>29:02 第四败：杜姆的智商全靠同行衬托 — 杜姆大部分时间站在后面用第三人称说话，所有交涉都是李德干的。李德号称最聪明却无条件信兄弟，X 教授读了心就信李德。杜姆怎么找到时间管理局、怎么杀洛基全在彩蛋里，电影直接给结果。</li><li>35:10 第五败：复活消解了所有悲壮 — MCU 铺垫了没有美队没有铁人的日子，然后告诉你胡汉三胡汉四胡汉五都回来了。蚁人跟女儿告别的戏变成「暗语」，托尼飞回来影院里在笑。主播说漫威告诉你复活也是一种智慧。</li><li>39:04 第六败：灭霸有信仰，杜姆只有私欲 — 灭霸的逻辑自洽，事后归隐种地，两条时间线都毅然赴死，对卡莫拉有真感情。杜姆自己带孩子做实验炸死老婆孩子，怪美队，毁灭几千个宇宙，既不去别的宇宙找孩子也不复活。</li><li>41:06 第七败：时间线全是 bug — 美队回过去跟佩吉跳舞是好结局，然后被拿回来背锅。盾牌逻辑说不通，两个美队还是同一个美队解释不了。美队在神奇四侠世界住十二年没见过杜姆照片，雷神最后十分钟才知道杜姆是斯塔克。</li><li>48:29 第八败：毫无末世感，黑雾戏纯好笑 — 对比《复联3》响指后巴基化灰、美队摸灰的悲壮，指出《复联5》黑雾戏里大家站成一排一个个往里送绿光，看不出赴死感。苏瑞亮一下黑豹衣服才知道人被收进去了。</li><li>51:09 第九败：三门大炮的逻辑根本不用拍 — 电影前一个半小时围绕三门大炮，主播质疑杜姆有那能力直接发波轰星球就行，折腾大炮干啥。前一个多小时大炮打不打 X 战警星球对剧情没影响。提出更合理的拍法：杜姆收集手办、李德造大炮、双方斗智。</li><li>59:58 第十败：剪辑碎到人物凭空消失 — 魔形女怎么死的不知道，夜行者动捕不知道跟谁对戏，巴基不知道在跟谁演。据外媒报道拍摄时一边拍一边写剧本，托尼被养在别墅里几个月不开工。主播说这放到当年香港是徐克才干的事。</li><li>01:10:06 十个 bug 逐条数：大炮、电话、手办、哨兵、宇宙毁灭 — 蚁人跨宇宙打电话、李德找不到手办、杜姆为啥要复活哨兵、一个宇宙毁灭到底毁的是星球还是宇宙、雷神一千年前去过的树跟洛基的树是不是同一棵、美队为啥突然拿不了锤子。</li><li>01:18:37 唯一值得说的优点：开场悲壮与万磁王 X 教授棋盘戏 — 开场两个地球毁灭那场戏悲壮感起来了，托比版蜘蛛侠掉下来那个眼神演得真好。万磁王跟 X 教授在棋盘前那场戏，俩人斗了一辈子活成了对方。主播说让写这场戏的人往下写不行吗。</li><li>01:23:42 畅想：如果康先搞事、杜姆再登场会不会更好 — 主播讨论如果第五集是康、第六集杜姆窃取胜利果实，故事会更丰富。批评杜姆登场没铺垫，观众提前两年知道唐尼演杜姆，电影里却让雷神最后才知道。还聊到剪辑版能不能救活这部电影。</li><li>01:32:44 预测《复联6》秘密战争与收尾 — 主播预测《复联6》斗界这帮人会发现杜姆说谎，漫画里是李德带富兰克林逃出来，电影里李德变成歌功颂德的那个，可能得靠美队和托尼联手。感慨漫威花七年培养接班人，最后还得靠美队钢铁侠。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>00:34 <strong>复联5</strong>（负面） — 整期批评对象，主播称「烂完了」</li><li>01:50 <strong>封神2</strong>（负面） — 主播说看《复联5》找回了看《封神2》的感受</li><li>02:54 <strong>小红书</strong>（中性） — 主播在小红书上找观影团、与主理人对质</li><li>05:45 <strong>猫眼</strong>（中性） — 主播查猫眼座位图发现观影团疑似没买票</li><li>12:10 <strong>复联3</strong>（正面） — 作为正面参照，战斗编排错落有致</li><li>12:25 <strong>雷霆特工队</strong>（负面） — 主播称其在《复联5》里成搞笑担当，一点用没有</li><li>14:06 <strong>复联4</strong>（正面） — 作为正面参照，送手套群戏和互助会戏</li><li>28:42 <strong>迪士尼</strong>（负面） — 主播提到罗素兄弟说迪士尼要求剪到两个半小时</li><li>44:45 <strong>雷神4</strong>（正面） — 主播引用格尔选择把女儿要回来，对比杜姆</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 偏男性 · 消费力中等<br/>适合：漫威电影观众</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏京派（80%）：两位主播以熟人局方式互相接话、抛梗、用《水浒》《三国》类比，结构松散，大量跑题被容忍，内容由个人观影经历与圈内见闻驱动。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_Vih6UOTUWfi0jhoT">在声湃查看详情与完整图文</a> | <a href="https://www.xiaoyuzhoufm.com/episode/6b27e2b0f59d3cbe227149ce?utm_source=rss">在小宇宙播放</a> | <a href="https://feed.xyzfm.space/qxmaluttwrk8">原节目 RSS</a> | <a href="https://wav.pub/feed/d9f70175-60f0-46bc-acb2-725604611eb6/transcripts/b9ef6d67-be58-452f-a00b-4c44cb80bf50.vtt">WebVTT 逐字稿</a></p>]]></description>
+      <content:encoded><![CDATA[<p><img src="https://media-one.wavpub.com/covers/d9f70175-60f0-46bc-acb2-725604611eb6/5bf03090bdbc9e89.jpg" alt="非常突然" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>
+<p><a href="https://wav.pub/p/d9f70175-60f0-46bc-acb2-725604611eb6">非常突然</a> · 原发布于 2026-12-21 · 1 小时 37 分 · 分类：电影 · 声湃维度：主题清晰度 / 内容充实度</p>
+<hr/>
+<h3>创作者写的节目说明（原节目 Shownotes）</h3>
+<p>哎，首映日看完复联5，走出影院，五味杂陈，总结观感，就一个字，烂！过了几天，还是不吐不快，于是我们录制了这期节目。当年官渡决战前，郭嘉给曹操献《十胜十败论》，咱也给复联5来个十胜十败论吧……哦，用韦小宝话说，复联5是胜笔基本没有，败笔不少，我们总结出十大败笔和十大BUG，欢迎大家一起来吐槽啊。</p><p><strong>————————号外————————</strong></p><p>我们的听友四群，也是第一个纯女性听友群正式建立喽，目前已经招募了七八十名听众，欢迎更多女性听友在【本页面最下方的小组件】内扫码直接入群，享受没有登味的交流环境！当然了，日后我们也会建个纯男群的，大哥们不要急。如果想进综合群的，欢迎添加小助手【fctr_777】，让他拉你进前三个听友大群。</p><p><strong>————————抽奖——————</strong></p><img src="https://image.xyzcdn.net/lnR642N9P23xH7Px__Tg72YaGewl.jpg" style="max-width:100%;height:auto;" loading="lazy" /><blockquote><p>欢迎添加小助手【fctr_777】进听友群抽海报</p></blockquote><p><strong>/节目音乐/</strong></p><p>片头：The End Of The World - SIENNA SPIRO - Avengers Doomsday</p><p>片尾：绿光 - 孙燕姿 - 风筝</p><p><strong>/封面图片/</strong></p><p>《复联5》海报</p><img src="https://image.xyzcdn.net/FonhsKxA3Ijp5ygoEwR9EakeqaiK.png" style="max-width:100%;height:auto;" loading="lazy" /><p><strong>/节目介绍/</strong></p><p>如果你看到一部书影音，总是按捺不住要刨根问底，有无数个冲动想找三五好友彻夜长谈，那欢迎你收听《非常突然》。影视编剧兼滞销书推手摸鱼王和屎上雕花的图书编辑童花顺，两个资深北漂东北人，一捧一逗，嬉笑怒骂，专注流行文化：电影图书，行业内幕，神鬼妖狐，玄学占卜，野史正传，音乐动漫，除了不煽动情绪，我们无所不谈。</p><p>这档节目的名字致敬银河映像经典电影《非常突然》，人生总有太多非常突然，不如认真玩一玩，或许你会发现生活好像就不再那么难。</p><p>节目已上线至小宇宙、豆瓣播客、网易云音乐、苹果、荔枝FM、bilibili，欢迎一台来一遍！</p><p><strong>/话事人/</strong></p><p>摸鱼王：弃理从文中年人，做过电影公号主编，失败的编剧，现在是滞销书幕后推手。</p><p>童花顺：毫无学术贡献的历史系毕业生，八年出版界行走的人，专注屎上雕花。</p><p><strong>/节目制作/</strong></p><p>剪辑&amp;制作：摸鱼王</p><p>文案&amp;配乐&amp;设计：童花顺</p><p><strong>/合作联系/</strong></p><p>听友群：添加VX小助手【fctr_777】</p><p>小🍠书：【是童花顺啊】【摸鱼王的奇妙冒险】</p><p>邮箱：1206742598@qq.com</p><br/><a href="https://oia.xiaoyuzhoufm.com/player/6b27e2b0f59d3cbe227149ce?openTranscript=true&amp;utm_source=rss&amp;as=cHQ9MTIyNjE5MjQ3JmN0PXJzcyZtdD04&amp;autoOpen=false">在小宇宙查看该单集文稿</a>
+<p><em>原节目图片（若客户端未显示内嵌图片，可点击查看）：</em><a href="https://image.xyzcdn.net/lnR642N9P23xH7Px__Tg72YaGewl.jpg">图片 1</a> | <a href="https://image.xyzcdn.net/FonhsKxA3Ijp5ygoEwR9EakeqaiK.png">图片 2</a></p>
+<hr/>
+<h3>声湃 AI 推荐与精读</h3>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>对照《复联3》瓦坎达攻防战和《复联4》送手套群戏，讲清《复联5》战斗编排退化的具体机制。</li><li><strong>别处听不到的：</strong>主播提前一个月订观影团票被改三次时间、开场前五天取消，查猫眼发现疑似没向影院买票的维权经历。</li><li><strong>最打动人的：</strong>万磁王说「我刚才差点没下得去手」，X 教授说「我见不得我朋友这么难受」，俩人斗了一辈子活成了对方。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>两位主播用郭嘉的十胜十败论给《复联5》列了十败，从瓦坎达攻防战到终局之战送手套，逐场对照《复联3》《复联4》讲清楚战斗编排是怎么退化的。中间还插了一段主播提前一个月订观影团票、被改三次时间、开场前五天被取消、查猫眼发现疑似没买票的维权经历，最后因为电影太烂懒得去派出所。结尾聊了万磁王和 X 教授棋盘前那场戏，说这俩人斗了一辈子活成了对方。</p>
+<p><strong>本期概要</strong></p>
+<p>两位主播用「十败论」逐条拆解《复联5》的失败：战斗编排从《复联3》《复联4》的错落有致退化成「背景板站桩」，角色太多导致台词按人头分猪肉，电影里看不到任何普通人民，杜姆的智商全靠同行衬托，复活设定消解了所有悲壮，时间线全是 bug，三门大炮的逻辑根本不用拍，剪辑碎到人物凭空消失。中间穿插一段主播亲身经历的观影团维权故事——提前一个月订票被改三次时间、开场前五天被取消、发现观影团疑似没向影院买票，最后因为电影太烂懒得去派出所。结尾预测《复联6》秘密战争的可能走向，并指出全片唯一值得看的万磁王与 X 教授棋盘戏。</p>
+<p><strong>章节</strong></p><ul><li>00:34 开场：用郭嘉十胜十败论给《复联5》列十败 — 两位主播开场即定调「烂完了」，用郭嘉给曹操的十胜十败论做框架，给《复联5》列十败。提到《封神2》的类似观影体验，说看完《复联5》找回了去年春节档看《封神2》的感受。</li><li>02:55 观影团维权故事：提前一个月订票，开场前五天被取消 — 主播讲述自己在北京朝阳观影团订首映票的经历：被改三次时间，开场前五天被通知取消，查猫眼发现观影团疑似没向影院买票。与主理人在小红书对质，约好去派出所，结果看完电影太烂，懒得去了。</li><li>10:55 抽奖送海报与进入正题 — 主播介绍自己买的一张民间设计师做的《复联5》海报，将在听友群抽奖送出，然后开始逐条聊十败。</li><li>11:46 第一败：英雄越来越多，对位越来越少 — 对比《复联3》瓦坎达攻防战和《复联4》送手套群戏的错落有致，指出《复联5》除了 X 战警学院一场戏有对位，后面基本没有。山姆锁喉镭射眼、牌皇跟上汽五五开，都是错位。</li><li>20:46 第二败：背景板太多，台词按人头分猪肉 — 角色太多能打高等级战斗的没几个，剩下的只能分台词。山姆在美队雷神面前补充演讲，雷霆特工队成搞笑担当，红色守卫跟美队碰面一句话没有，沃克被塞至理名言式台词，巴基只抱了两下。</li><li>27:08 第三败：数典忘祖，电影里没有人民 — 《复联5》除了开场打棒球有观众，后面看不到老百姓。对比《复联4》互助会那场戏，一个普通人五年的生活状态被一场戏交代出来。质问超级英雄瞎折腾时眼睛里还有没有人民。</li><li>29:02 第四败：杜姆的智商全靠同行衬托 — 杜姆大部分时间站在后面用第三人称说话，所有交涉都是李德干的。李德号称最聪明却无条件信兄弟，X 教授读了心就信李德。杜姆怎么找到时间管理局、怎么杀洛基全在彩蛋里，电影直接给结果。</li><li>35:10 第五败：复活消解了所有悲壮 — MCU 铺垫了没有美队没有铁人的日子，然后告诉你胡汉三胡汉四胡汉五都回来了。蚁人跟女儿告别的戏变成「暗语」，托尼飞回来影院里在笑。主播说漫威告诉你复活也是一种智慧。</li><li>39:04 第六败：灭霸有信仰，杜姆只有私欲 — 灭霸的逻辑自洽，事后归隐种地，两条时间线都毅然赴死，对卡莫拉有真感情。杜姆自己带孩子做实验炸死老婆孩子，怪美队，毁灭几千个宇宙，既不去别的宇宙找孩子也不复活。</li><li>41:06 第七败：时间线全是 bug — 美队回过去跟佩吉跳舞是好结局，然后被拿回来背锅。盾牌逻辑说不通，两个美队还是同一个美队解释不了。美队在神奇四侠世界住十二年没见过杜姆照片，雷神最后十分钟才知道杜姆是斯塔克。</li><li>48:29 第八败：毫无末世感，黑雾戏纯好笑 — 对比《复联3》响指后巴基化灰、美队摸灰的悲壮，指出《复联5》黑雾戏里大家站成一排一个个往里送绿光，看不出赴死感。苏瑞亮一下黑豹衣服才知道人被收进去了。</li><li>51:09 第九败：三门大炮的逻辑根本不用拍 — 电影前一个半小时围绕三门大炮，主播质疑杜姆有那能力直接发波轰星球就行，折腾大炮干啥。前一个多小时大炮打不打 X 战警星球对剧情没影响。提出更合理的拍法：杜姆收集手办、李德造大炮、双方斗智。</li><li>59:58 第十败：剪辑碎到人物凭空消失 — 魔形女怎么死的不知道，夜行者动捕不知道跟谁对戏，巴基不知道在跟谁演。据外媒报道拍摄时一边拍一边写剧本，托尼被养在别墅里几个月不开工。主播说这放到当年香港是徐克才干的事。</li><li>01:10:06 十个 bug 逐条数：大炮、电话、手办、哨兵、宇宙毁灭 — 蚁人跨宇宙打电话、李德找不到手办、杜姆为啥要复活哨兵、一个宇宙毁灭到底毁的是星球还是宇宙、雷神一千年前去过的树跟洛基的树是不是同一棵、美队为啥突然拿不了锤子。</li><li>01:18:37 唯一值得说的优点：开场悲壮与万磁王 X 教授棋盘戏 — 开场两个地球毁灭那场戏悲壮感起来了，托比版蜘蛛侠掉下来那个眼神演得真好。万磁王跟 X 教授在棋盘前那场戏，俩人斗了一辈子活成了对方。主播说让写这场戏的人往下写不行吗。</li><li>01:23:42 畅想：如果康先搞事、杜姆再登场会不会更好 — 主播讨论如果第五集是康、第六集杜姆窃取胜利果实，故事会更丰富。批评杜姆登场没铺垫，观众提前两年知道唐尼演杜姆，电影里却让雷神最后才知道。还聊到剪辑版能不能救活这部电影。</li><li>01:32:44 预测《复联6》秘密战争与收尾 — 主播预测《复联6》斗界这帮人会发现杜姆说谎，漫画里是李德带富兰克林逃出来，电影里李德变成歌功颂德的那个，可能得靠美队和托尼联手。感慨漫威花七年培养接班人，最后还得靠美队钢铁侠。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>00:34 <strong>复联5</strong>（负面） — 整期批评对象，主播称「烂完了」</li><li>01:50 <strong>封神2</strong>（负面） — 主播说看《复联5》找回了看《封神2》的感受</li><li>02:54 <strong>小红书</strong>（中性） — 主播在小红书上找观影团、与主理人对质</li><li>05:45 <strong>猫眼</strong>（中性） — 主播查猫眼座位图发现观影团疑似没买票</li><li>12:10 <strong>复联3</strong>（正面） — 作为正面参照，战斗编排错落有致</li><li>12:25 <strong>雷霆特工队</strong>（负面） — 主播称其在《复联5》里成搞笑担当，一点用没有</li><li>14:06 <strong>复联4</strong>（正面） — 作为正面参照，送手套群戏和互助会戏</li><li>28:42 <strong>迪士尼</strong>（负面） — 主播提到罗素兄弟说迪士尼要求剪到两个半小时</li><li>44:45 <strong>雷神4</strong>（正面） — 主播引用格尔选择把女儿要回来，对比杜姆</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 偏男性 · 消费力中等<br/>适合：漫威电影观众</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏京派（80%）：两位主播以熟人局方式互相接话、抛梗、用《水浒》《三国》类比，结构松散，大量跑题被容忍，内容由个人观影经历与圈内见闻驱动。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_Vih6UOTUWfi0jhoT">在声湃查看详情与完整图文</a> | <a href="https://www.xiaoyuzhoufm.com/episode/6b27e2b0f59d3cbe227149ce?utm_source=rss">在小宇宙播放</a> | <a href="https://feed.xyzfm.space/qxmaluttwrk8">原节目 RSS</a> | <a href="https://wav.pub/feed/d9f70175-60f0-46bc-acb2-725604611eb6/transcripts/b9ef6d67-be58-452f-a00b-4c44cb80bf50.vtt">WebVTT 逐字稿</a></p>]]></content:encoded>
+      <itunes:author>非常突然</itunes:author>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:subtitle>两位主播用郭嘉的十胜十败论给《复联5》列了十败，从瓦坎达攻防战到终局之战送手套，逐场对照《复联3》《复联4》讲清楚战斗编排是怎么退化的。中间还插了一段主播提前一个月订观影团票、被改三次时间、开场前五天被取消、查猫眼发现疑似没买票的维权经历…</itunes:subtitle>
+      <itunes:summary>【非常突然】 两位主播用郭嘉的十胜十败论给《复联5》列了十败，从瓦坎达攻防战到终局之战送手套，逐场对照《复联3》《复联4》讲清楚战斗编排是怎么退化的。中间还插了一段主播提前一个月订观影团票、被改三次时间、开场前五天被取消、查猫眼发现疑似没买票的维权经历，最后因为电影太烂懒得去派出所。结尾聊了万磁王和 X 教授棋盘前那场戏，说这俩人斗了一辈子活成了对方。 两位主播用「十败论」逐条拆解《复联5》的失败：战斗编排从《复联3》《复联4》的错落有致退化成「背景板站桩」，角色太多导致台词按人头分猪肉，电影里看不到任何普通人民，杜姆的智商全靠同行衬托，复活设定消解了所有悲壮，时间线全是 bug，三门大炮的逻辑根本不用拍，剪辑碎到人物凭空消失。中间穿插一段主播亲身经历的观影团维权故事——提前一个月订票被改三次时间、开场前五天被取消、发现观影团疑似没向影院买票，最后因为电影太烂懒得去派出所。结尾预测《复联6》秘密战争的可能走向，并指出全片唯一值得看的万磁王与 X 教授棋盘戏。</itunes:summary>
+      <category>电影</category>
+      <itunes:image href="https://media-one.wavpub.com/covers/d9f70175-60f0-46bc-acb2-725604611eb6/5bf03090bdbc9e89.jpg"/>
+      <itunes:duration>01:37:21</itunes:duration>
+      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
+        <psc:chapter start="00:00:34.000" title="开场：用郭嘉十胜十败论给《复联5》列十败" />
+        <psc:chapter start="00:02:55.000" title="观影团维权故事：提前一个月订票，开场前五天被取消" />
+        <psc:chapter start="00:10:55.000" title="抽奖送海报与进入正题" />
+        <psc:chapter start="00:11:46.000" title="第一败：英雄越来越多，对位越来越少" />
+        <psc:chapter start="00:20:46.000" title="第二败：背景板太多，台词按人头分猪肉" />
+        <psc:chapter start="00:27:08.000" title="第三败：数典忘祖，电影里没有人民" />
+        <psc:chapter start="00:29:02.000" title="第四败：杜姆的智商全靠同行衬托" />
+        <psc:chapter start="00:35:10.000" title="第五败：复活消解了所有悲壮" />
+        <psc:chapter start="00:39:04.000" title="第六败：灭霸有信仰，杜姆只有私欲" />
+        <psc:chapter start="00:41:06.000" title="第七败：时间线全是 bug" />
+        <psc:chapter start="00:48:29.000" title="第八败：毫无末世感，黑雾戏纯好笑" />
+        <psc:chapter start="00:51:09.000" title="第九败：三门大炮的逻辑根本不用拍" />
+        <psc:chapter start="00:59:58.000" title="第十败：剪辑碎到人物凭空消失" />
+        <psc:chapter start="01:10:06.000" title="十个 bug 逐条数：大炮、电话、手办、哨兵、宇宙毁灭" />
+        <psc:chapter start="01:18:37.000" title="唯一值得说的优点：开场悲壮与万磁王 X 教授棋盘戏" />
+        <psc:chapter start="01:23:42.000" title="畅想：如果康先搞事、杜姆再登场会不会更好" />
+        <psc:chapter start="01:32:44.000" title="预测《复联6》秘密战争与收尾" />
+      </psc:chapters>
+      <podcast:chapters url="https://lucaslee1213.github.io/wavpub-discover-rss/chapters/WPTK_Vih6UOTUWfi0jhoT.json" type="application/json+chapters"/>
+      <enclosure url="https://tk.wavpub.com/WPTK_Vih6UOTUWfi0jhoT.m4a" length="94567273" type="audio/mp4"/>
+      <podcast:transcript url="https://wav.pub/feed/d9f70175-60f0-46bc-acb2-725604611eb6/transcripts/b9ef6d67-be58-452f-a00b-4c44cb80bf50.vtt" type="text/vtt" language="zh-CN" rel="captions"/>
+    </item>
+    <item>
+      <title>法国院线24｜再评李沧东新作，印度版封神横空出世，《饥饿游戏》扑街 — 耐观影 播客</title>
+      <link>https://wav.pub/e/WPTK_1QrYIse2zpNST7vs</link>
+      <guid isPermaLink="true">https://wav.pub/e/WPTK_1QrYIse2zpNST7vs</guid>
+      <pubDate>Sun, 27 Dec 2026 01:50:44 +0800</pubDate>
+      <description><![CDATA[<p><a href="https://wav.pub/p/7c6d1ead-f8ae-4133-a4a0-0b67716b6287">耐观影 播客</a> · 原发布于 2026-12-07 · 1 小时 44 分 · 分类：电影 · 声湃维度：主题清晰度 / 价值兑现度</p>
+<p>──────────</p>
+<p><strong>创作者写的节目说明（原节目 Shownotes）</strong></p>
+<p>十一月法国院线集中上映了入围威尼斯、戛纳、柏林三大电影节主竞赛单元的影片， 包括李沧东的《可能的爱》,马丁麦克唐纳《野马九号》,一系列的战争片《核战阴云》、《穆兰》，动画片《钢铁小子》等等。此外，本月法国院线还有《罗摩衍那：传奇 崛起》、《哥斯拉-0.0》、《饥饿游戏：收获日出》等类型丰富的商业片。</p><br/><p>时间线：</p><p>00:23《可能的爱》—李沧东最新作品，威尼斯主竞赛入围影片</p><p>08:12《野马九号》 —《三块广告牌》导演马丁麦克唐纳最新作品，黑色幽默元素</p><p>16:22《优秀卒子》 —揭示职场的残酷和极端右派</p><p>26:30《15/18》 —法国青少年在精神病院的故事</p><p>30:56《核战阴云》—不推荐，枯燥无聊的战争片</p><p>32:10《纸老虎》— 演员阵容强大，评价两极分化</p><p>41:57《懦夫》—戛纳最佳双影帝获奖影片，整体令人失望</p><p>48:42《穆兰》—关于二战期间监狱审问的老套影片</p><p>51:12《夜店小子》—美国个人主义的温情商业片</p><p>55:10《钢铁男孩》—配乐优秀内容丰富的动画片</p><p>58:52《双重自由》—在远离的过程中接近深处</p><p>01:02:59《情话》—表演精湛，揭露法国社会的弊端</p><p>01:06:03《血潮》—注重视觉展现的类型片</p><p>01:10:03《玛丽 ·克莱尔事件》—法国社会禁止堕胎期间的故事</p><p>01:13:26《罗摩衍那：传奇崛起》—三小时的印度神片</p><p>01:18:47《哥斯拉-0.0》—漫画般的日本怪兽片</p><p>01:23:33《干一票大的》—不推荐，网络直播抢银行</p><p>01:25:43 《饥饿游戏：收获日出》—残酷的乌托邦如何在现实中吞噬个人</p><p>01:34:25《拜见岳父大人4》—美式喜剧片</p><p>01:36:16《寒夜怪谈》—改编自狄更斯的《圣诞颂歌》并加入了恐怖元素</p><p>01:38:16 《小羊肖恩3:怪兽来袭》—经典动画IP</p><p>01:39:47《40比0》——不推荐，贝克汉姆的儿子出演的烂片</p><br/><p>录制&amp;策划：Xavier、MarcLi、马德仁<br/>后期&amp;文案：Ming CHENG<br/>监制：齐马不很蓝</p>
+<p>──────────</p>
+<p><strong>声湃 AI 推荐与精读</strong></p>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>布塞职场系列十年三部曲梳理：文森特·林顿从超市保安演到企业CEO，对应法国社会从左到极右的转向。</li><li><strong>别处听不到的：</strong>扎维叶申请巴黎市政府放映资金，计划包场请精神科医生、教师和官员看《十五杠十八》。</li><li><strong>最打动人的：</strong>《钢铁男孩》里男孩戴着钢铁支架在稻田骑自行车，风吹稻浪，意大利唱诗班歌声响起。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>三位在巴黎的影迷用两小时聊完十一月法国院线二十多部片：李沧东《可能的爱》里那对纪录片导演夫妇如何从客观滑向主观，布塞《优秀卒子》中文森特·林顿从失业者演到CEO对应法国十年右转，还有《懦夫》拿双影帝却被批把一战拍成两个士兵的花园。同一部《野马九号》有人看到黑色幽默有人看到历史哀悼，分歧比共识更有意思。</p>
+<p><strong>本期概要</strong></p>
+<p>本期耐观影聚焦2026年11月法国院线，三位主播聊了二十余部影片。重点包括威尼斯主竞赛的李沧东《可能的爱》、马丁·麦克唐纳《野马九号》、史蒂芬·布塞《优秀卒子》，戛纳系的《纸老虎》《懦夫》《穆兰》，以及一种关注单元的《夜店小子》《钢铁男孩》《双重自由》《情话》，商业片《饥饿游戏：收获日出》《拜见岳父大人4》《寒夜怪谈》《小羊肖恩3》，还有印度神片《罗摩衍那：传奇崛起》和差评如潮的《四十比零》。节目呈现了法国院线年底集中上映三大电影节作品的结构特征，主播之间对多部影片评价分歧明显。</p>
+<p><strong>章节</strong></p><ul><li>00:01 开场与李沧东《可能的爱》 — 三位主播自我介绍，进入威尼斯主竞赛单元。德仁讲述《可能的爱》剧情：一对曾参与罢工的夫妇被纪录片导演跟拍，创伤在镜头前逐渐显影。扎维叶补充剧作分析，认为李沧东文本扎实、演员表演惊人，结尾开放式处理克制有力。</li><li>08:23 马丁·麦克唐纳《野马九号》的分歧 — 扎维叶直言不喜欢麦克唐纳的风格，马克和德仁分别给出喜欢的原因。马克谈黑色幽默与复活节岛设定，德仁认为影片核心是对历史与老杀手的哀悼，扁平化处理反而让死亡不再恐怖。</li><li>16:38 史蒂芬·布塞《优秀卒子》与职场系列 — 扎维叶回顾布塞职场三部曲，从《市场法则》到《开战》到《另一个世界》，文森特·林顿的角色从失业者演到CEO，对应法国社会十年右转。马克分析人力资源总监的道德困境与两次谈话的变脸讽刺。</li><li>26:49 《十五杠十八》与《核战阴云》 — 扎维叶介绍聚焦法国青少年精神病院的《十五杠十八》，认为前段真实后段收不住，并提到自己申请放映资金计划。随后差评《核战阴云》，认为核按钮题材被拍得枯燥无趣。</li><li>32:18 詹姆斯·格雷《纸老虎》 — 扎维叶不喜欢，马克认为故事老套但达四星水平，德仁分析格雷的反类型手法：通过俄罗斯反派刻画美国当局的无力与懦弱，结尾的家庭感动带有批评距离。</li><li>41:57 《懦夫》与戛纳双影帝争议 — 扎维叶对卢卡斯·德霍特新片极度失望，认为一战被架空成两个男孩的花园，双影帝过誉。德仁认同，批评台词做作、情愫发生莫名其妙，像布尔乔亚式的忧伤。</li><li>48:43 《穆兰》与戛纳二战题材扎堆 — 扎维叶介绍《穆兰》聚焦盖世太保审讯，认为沉闷老套，像《烈火中永生》的江姐叙事，建议没看的人不必看。</li><li>51:23 《夜店小子》与《钢铁男孩》 — 扎维叶讲述《夜店小子》排队观影经历，德仁认为故事俗套但情绪直接动人。扎维叶力荐动画《钢铁男孩》，描述男孩戴支架在稻田骑车的场景与唱诗班配乐。</li><li>58:51 《双重自由》与《情话》 — 德仁谈《双重自由》延续导演前作，日常劳作场景中有神性，适合都市人疗愈。扎维叶介绍《情话》，单亲妈妈与女儿认父主线，穿插宠物狗芯片等法国社会体制讽刺。</li><li>01:06:14 《血潮》的身体恐怖与职场焦虑 — 德仁喜欢《血潮》的视听呈现，认为结尾干脆利落，把乌托邦社会直接交代出来。影片讲年轻医学生实习后病变进化成高效但无性状的新人类，讽刺绩效体系。</li><li>01:10:03 《玛丽·克莱尔事件》与堕胎题材 — 扎维叶介绍七十年代法国少女被强奸怀孕、母亲帮助堕胎后被起诉的庭审故事，对比《正发生》的血腥直接，认为本片更重人性刻画与法律不健全的暴露。</li><li>01:13:37 印度神片《罗摩衍那：传奇崛起》 — 扎维叶形容像《封神》三部曲，德仁讲述三个多小时的剧情：反派崛起、主角练剑成长、流放边疆、小矛盾引发复仇。认为像连续剧拼凑，但佩服印度工业水准与文化输出决心。</li><li>01:18:48 《哥斯拉-0.0》的争议 — 扎维叶中途退场，讨厌人类戏份和小女孩。德仁认为影片有奇怪的散美情绪和意淫色彩，科学家角色话多做作，但某些调度不错，整体喜欢但没那么喜欢。</li><li>01:23:33 《如何抢银行》与《饥饿游戏：收获日出》开场 — 马克谈大卫·雷奇新片动作桥段不吸引人、观感拧巴。扎维叶开始吐槽《饥饿游戏：收获日出》，认为亚裔角色开场即炮灰、男主不死之身过于轻易。</li><li>01:26:01 《饥饿游戏》讨论与《拜见岳父大人4》 — 马克分析影片重心放在对抗系统与讽刺娱乐节目，德仁认为真正讨论的是残酷乌托邦如何通过游戏吞掉人。随后马克介绍《拜见岳父大人4》作为轻松周末喜剧。</li><li>01:36:16 《寒夜怪谈》《小羊肖恩3》与《四十比零》 — 马克谈《寒夜怪谈》改编《圣诞颂歌》加入恐怖元素。扎维叶介绍《小羊肖恩3》万圣节档儿童片。随后开始痛批《四十比零》，贝克汉姆二儿子主演，三代影帝影后配戏却烂到极致。</li><li>01:39:55 《四十比零》吐槽与收尾 — 扎维叶详细描述影片怼脸拍贝克汉姆儿子、网球比赛叫停去厕所等荒谬情节，建议不要看。最后总结本期聊了约二十部影片，预告十二月圣诞季继续分享。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>00:23 <strong>可能的爱</strong>（正面） — 李沧东新片，全度妍、薛景求主演</li><li>00:23 <strong>威尼斯电影节</strong>（中性） — 多部影片入围主竞赛</li><li>00:39 <strong>Netflix</strong>（中性） — 《可能的爱》上线网飞</li><li>08:11 <strong>野马九号</strong>（中性） — 马丁·麦克唐纳新片，主播评价分歧</li><li>19:32 <strong>优秀卒子</strong>（正面） — 史蒂芬·布塞职场系列新作，获最佳剧本</li><li>32:18 <strong>纸老虎</strong>（中性） — 詹姆斯·格雷新片，马克与德仁评价不同</li><li>32:18 <strong>戛纳电影节</strong>（中性） — 多部影片入围各单元</li><li>41:57 <strong>懦夫</strong>（负面） — 卢卡斯·德霍特新片，获戛纳双影帝，主播差评</li><li>55:10 <strong>钢铁男孩</strong>（正面） — 动画片，扎维叶力荐</li><li>01:06:13 <strong>血潮</strong>（正面） — 身体恐怖类型片，德仁喜欢其视听呈现</li><li>01:13:36 <strong>罗摩衍那：传奇崛起</strong>（中性） — 印度神话史诗，三个多小时</li><li>01:18:48 <strong>哥斯拉-0.0</strong>（负面） — 日本怪兽片，扎维叶中途退场</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 男女均衡 · 消费力中等<br/>适合：在法华人影迷</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏沪派（20%）：节目由三位固定影评人围绕当月院线片单逐部讨论，有明确问题意识与资料准备，主播承担编辑式组织与追问，闲聊被有意识收束。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_1QrYIse2zpNST7vs">在声湃查看详情与完整图文</a> | <a href="https://www.ximalaya.com/sound/1039021854">在喜马拉雅播放</a> | <a href="http://www.ximalaya.com/album/44405393.xml">原节目 RSS</a> | <a href="https://wav.pub/feed/7c6d1ead-f8ae-4133-a4a0-0b67716b6287/transcripts/d6b49a1a-d1d4-496d-861a-1775356b8d50.vtt">WebVTT 逐字稿</a></p>]]></description>
+      <content:encoded><![CDATA[<p><img src="https://media-one.wavpub.com/covers/7c6d1ead-f8ae-4133-a4a0-0b67716b6287/3a7ab9ae29cbf23b.jpg" alt="耐观影 播客" style="max-width:320px;height:auto;border-radius:8px;" loading="lazy" /></p>
+<p><a href="https://wav.pub/p/7c6d1ead-f8ae-4133-a4a0-0b67716b6287">耐观影 播客</a> · 原发布于 2026-12-07 · 1 小时 44 分 · 分类：电影 · 声湃维度：主题清晰度 / 价值兑现度</p>
+<hr/>
+<h3>创作者写的节目说明（原节目 Shownotes）</h3>
+<p>十一月法国院线集中上映了入围威尼斯、戛纳、柏林三大电影节主竞赛单元的影片， 包括李沧东的《可能的爱》,马丁麦克唐纳《野马九号》,一系列的战争片《核战阴云》、《穆兰》，动画片《钢铁小子》等等。此外，本月法国院线还有《罗摩衍那：传奇 崛起》、《哥斯拉-0.0》、《饥饿游戏：收获日出》等类型丰富的商业片。</p><br/><p>时间线：</p><p>00:23《可能的爱》—李沧东最新作品，威尼斯主竞赛入围影片</p><p>08:12《野马九号》 —《三块广告牌》导演马丁麦克唐纳最新作品，黑色幽默元素</p><p>16:22《优秀卒子》 —揭示职场的残酷和极端右派</p><p>26:30《15/18》 —法国青少年在精神病院的故事</p><p>30:56《核战阴云》—不推荐，枯燥无聊的战争片</p><p>32:10《纸老虎》— 演员阵容强大，评价两极分化</p><p>41:57《懦夫》—戛纳最佳双影帝获奖影片，整体令人失望</p><p>48:42《穆兰》—关于二战期间监狱审问的老套影片</p><p>51:12《夜店小子》—美国个人主义的温情商业片</p><p>55:10《钢铁男孩》—配乐优秀内容丰富的动画片</p><p>58:52《双重自由》—在远离的过程中接近深处</p><p>01:02:59《情话》—表演精湛，揭露法国社会的弊端</p><p>01:06:03《血潮》—注重视觉展现的类型片</p><p>01:10:03《玛丽 ·克莱尔事件》—法国社会禁止堕胎期间的故事</p><p>01:13:26《罗摩衍那：传奇崛起》—三小时的印度神片</p><p>01:18:47《哥斯拉-0.0》—漫画般的日本怪兽片</p><p>01:23:33《干一票大的》—不推荐，网络直播抢银行</p><p>01:25:43 《饥饿游戏：收获日出》—残酷的乌托邦如何在现实中吞噬个人</p><p>01:34:25《拜见岳父大人4》—美式喜剧片</p><p>01:36:16《寒夜怪谈》—改编自狄更斯的《圣诞颂歌》并加入了恐怖元素</p><p>01:38:16 《小羊肖恩3:怪兽来袭》—经典动画IP</p><p>01:39:47《40比0》——不推荐，贝克汉姆的儿子出演的烂片</p><br/><p>录制&amp;策划：Xavier、MarcLi、马德仁<br/>后期&amp;文案：Ming CHENG<br/>监制：齐马不很蓝<br/></p>
+<hr/>
+<h3>声湃 AI 推荐与精读</h3>
+<p><em>以下内容由声湃（wav.pub）AI 生成，非原节目 Shownotes。</em></p>
+<p><strong>本期看点</strong></p><ul><li><strong>最值得听的：</strong>布塞职场系列十年三部曲梳理：文森特·林顿从超市保安演到企业CEO，对应法国社会从左到极右的转向。</li><li><strong>别处听不到的：</strong>扎维叶申请巴黎市政府放映资金，计划包场请精神科医生、教师和官员看《十五杠十八》。</li><li><strong>最打动人的：</strong>《钢铁男孩》里男孩戴着钢铁支架在稻田骑自行车，风吹稻浪，意大利唱诗班歌声响起。</li></ul>
+<p><strong>为什么值得听</strong></p>
+<p>三位在巴黎的影迷用两小时聊完十一月法国院线二十多部片：李沧东《可能的爱》里那对纪录片导演夫妇如何从客观滑向主观，布塞《优秀卒子》中文森特·林顿从失业者演到CEO对应法国十年右转，还有《懦夫》拿双影帝却被批把一战拍成两个士兵的花园。同一部《野马九号》有人看到黑色幽默有人看到历史哀悼，分歧比共识更有意思。</p>
+<p><strong>本期概要</strong></p>
+<p>本期耐观影聚焦2026年11月法国院线，三位主播聊了二十余部影片。重点包括威尼斯主竞赛的李沧东《可能的爱》、马丁·麦克唐纳《野马九号》、史蒂芬·布塞《优秀卒子》，戛纳系的《纸老虎》《懦夫》《穆兰》，以及一种关注单元的《夜店小子》《钢铁男孩》《双重自由》《情话》，商业片《饥饿游戏：收获日出》《拜见岳父大人4》《寒夜怪谈》《小羊肖恩3》，还有印度神片《罗摩衍那：传奇崛起》和差评如潮的《四十比零》。节目呈现了法国院线年底集中上映三大电影节作品的结构特征，主播之间对多部影片评价分歧明显。</p>
+<p><strong>章节</strong></p><ul><li>00:01 开场与李沧东《可能的爱》 — 三位主播自我介绍，进入威尼斯主竞赛单元。德仁讲述《可能的爱》剧情：一对曾参与罢工的夫妇被纪录片导演跟拍，创伤在镜头前逐渐显影。扎维叶补充剧作分析，认为李沧东文本扎实、演员表演惊人，结尾开放式处理克制有力。</li><li>08:23 马丁·麦克唐纳《野马九号》的分歧 — 扎维叶直言不喜欢麦克唐纳的风格，马克和德仁分别给出喜欢的原因。马克谈黑色幽默与复活节岛设定，德仁认为影片核心是对历史与老杀手的哀悼，扁平化处理反而让死亡不再恐怖。</li><li>16:38 史蒂芬·布塞《优秀卒子》与职场系列 — 扎维叶回顾布塞职场三部曲，从《市场法则》到《开战》到《另一个世界》，文森特·林顿的角色从失业者演到CEO，对应法国社会十年右转。马克分析人力资源总监的道德困境与两次谈话的变脸讽刺。</li><li>26:49 《十五杠十八》与《核战阴云》 — 扎维叶介绍聚焦法国青少年精神病院的《十五杠十八》，认为前段真实后段收不住，并提到自己申请放映资金计划。随后差评《核战阴云》，认为核按钮题材被拍得枯燥无趣。</li><li>32:18 詹姆斯·格雷《纸老虎》 — 扎维叶不喜欢，马克认为故事老套但达四星水平，德仁分析格雷的反类型手法：通过俄罗斯反派刻画美国当局的无力与懦弱，结尾的家庭感动带有批评距离。</li><li>41:57 《懦夫》与戛纳双影帝争议 — 扎维叶对卢卡斯·德霍特新片极度失望，认为一战被架空成两个男孩的花园，双影帝过誉。德仁认同，批评台词做作、情愫发生莫名其妙，像布尔乔亚式的忧伤。</li><li>48:43 《穆兰》与戛纳二战题材扎堆 — 扎维叶介绍《穆兰》聚焦盖世太保审讯，认为沉闷老套，像《烈火中永生》的江姐叙事，建议没看的人不必看。</li><li>51:23 《夜店小子》与《钢铁男孩》 — 扎维叶讲述《夜店小子》排队观影经历，德仁认为故事俗套但情绪直接动人。扎维叶力荐动画《钢铁男孩》，描述男孩戴支架在稻田骑车的场景与唱诗班配乐。</li><li>58:51 《双重自由》与《情话》 — 德仁谈《双重自由》延续导演前作，日常劳作场景中有神性，适合都市人疗愈。扎维叶介绍《情话》，单亲妈妈与女儿认父主线，穿插宠物狗芯片等法国社会体制讽刺。</li><li>01:06:14 《血潮》的身体恐怖与职场焦虑 — 德仁喜欢《血潮》的视听呈现，认为结尾干脆利落，把乌托邦社会直接交代出来。影片讲年轻医学生实习后病变进化成高效但无性状的新人类，讽刺绩效体系。</li><li>01:10:03 《玛丽·克莱尔事件》与堕胎题材 — 扎维叶介绍七十年代法国少女被强奸怀孕、母亲帮助堕胎后被起诉的庭审故事，对比《正发生》的血腥直接，认为本片更重人性刻画与法律不健全的暴露。</li><li>01:13:37 印度神片《罗摩衍那：传奇崛起》 — 扎维叶形容像《封神》三部曲，德仁讲述三个多小时的剧情：反派崛起、主角练剑成长、流放边疆、小矛盾引发复仇。认为像连续剧拼凑，但佩服印度工业水准与文化输出决心。</li><li>01:18:48 《哥斯拉-0.0》的争议 — 扎维叶中途退场，讨厌人类戏份和小女孩。德仁认为影片有奇怪的散美情绪和意淫色彩，科学家角色话多做作，但某些调度不错，整体喜欢但没那么喜欢。</li><li>01:23:33 《如何抢银行》与《饥饿游戏：收获日出》开场 — 马克谈大卫·雷奇新片动作桥段不吸引人、观感拧巴。扎维叶开始吐槽《饥饿游戏：收获日出》，认为亚裔角色开场即炮灰、男主不死之身过于轻易。</li><li>01:26:01 《饥饿游戏》讨论与《拜见岳父大人4》 — 马克分析影片重心放在对抗系统与讽刺娱乐节目，德仁认为真正讨论的是残酷乌托邦如何通过游戏吞掉人。随后马克介绍《拜见岳父大人4》作为轻松周末喜剧。</li><li>01:36:16 《寒夜怪谈》《小羊肖恩3》与《四十比零》 — 马克谈《寒夜怪谈》改编《圣诞颂歌》加入恐怖元素。扎维叶介绍《小羊肖恩3》万圣节档儿童片。随后开始痛批《四十比零》，贝克汉姆二儿子主演，三代影帝影后配戏却烂到极致。</li><li>01:39:55 《四十比零》吐槽与收尾 — 扎维叶详细描述影片怼脸拍贝克汉姆儿子、网球比赛叫停去厕所等荒谬情节，建议不要看。最后总结本期聊了约二十部影片，预告十二月圣诞季继续分享。</li></ul>
+<p><strong>本期提到的品牌与产品</strong></p><ul><li>00:23 <strong>可能的爱</strong>（正面） — 李沧东新片，全度妍、薛景求主演</li><li>00:23 <strong>威尼斯电影节</strong>（中性） — 多部影片入围主竞赛</li><li>00:39 <strong>Netflix</strong>（中性） — 《可能的爱》上线网飞</li><li>08:11 <strong>野马九号</strong>（中性） — 马丁·麦克唐纳新片，主播评价分歧</li><li>19:32 <strong>优秀卒子</strong>（正面） — 史蒂芬·布塞职场系列新作，获最佳剧本</li><li>32:18 <strong>纸老虎</strong>（中性） — 詹姆斯·格雷新片，马克与德仁评价不同</li><li>32:18 <strong>戛纳电影节</strong>（中性） — 多部影片入围各单元</li><li>41:57 <strong>懦夫</strong>（负面） — 卢卡斯·德霍特新片，获戛纳双影帝，主播差评</li><li>55:10 <strong>钢铁男孩</strong>（正面） — 动画片，扎维叶力荐</li><li>01:06:13 <strong>血潮</strong>（正面） — 身体恐怖类型片，德仁喜欢其视听呈现</li><li>01:13:36 <strong>罗摩衍那：传奇崛起</strong>（中性） — 印度神话史诗，三个多小时</li><li>01:18:48 <strong>哥斯拉-0.0</strong>（负面） — 日本怪兽片，扎维叶中途退场</li></ul>
+<p><strong>这一期适合谁</strong></p>
+<p>25–34 岁为主 · 男女均衡 · 消费力中等<br/>适合：在法华人影迷</p>
+<p><strong>这一期偏哪一派</strong></p>
+<p>偏沪派（20%）：节目由三位固定影评人围绕当月院线片单逐部讨论，有明确问题意识与资料准备，主播承担编辑式组织与追问，闲聊被有意识收束。</p>
+<p><strong>在哪里听</strong></p><p><a href="https://wav.pub/e/WPTK_1QrYIse2zpNST7vs">在声湃查看详情与完整图文</a> | <a href="https://www.ximalaya.com/sound/1039021854">在喜马拉雅播放</a> | <a href="http://www.ximalaya.com/album/44405393.xml">原节目 RSS</a> | <a href="https://wav.pub/feed/7c6d1ead-f8ae-4133-a4a0-0b67716b6287/transcripts/d6b49a1a-d1d4-496d-861a-1775356b8d50.vtt">WebVTT 逐字稿</a></p>]]></content:encoded>
+      <itunes:author>耐观影 播客</itunes:author>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:subtitle>三位在巴黎的影迷用两小时聊完十一月法国院线二十多部片：李沧东《可能的爱》里那对纪录片导演夫妇如何从客观滑向主观，布塞《优秀卒子》中文森特·林顿从失业者演到CEO对应法国十年右转，还有《懦夫》拿双影帝却被批把一战拍成两个士兵的花园。同一部《…</itunes:subtitle>
+      <itunes:summary>【耐观影 播客】 三位在巴黎的影迷用两小时聊完十一月法国院线二十多部片：李沧东《可能的爱》里那对纪录片导演夫妇如何从客观滑向主观，布塞《优秀卒子》中文森特·林顿从失业者演到CEO对应法国十年右转，还有《懦夫》拿双影帝却被批把一战拍成两个士兵的花园。同一部《野马九号》有人看到黑色幽默有人看到历史哀悼，分歧比共识更有意思。 本期耐观影聚焦2026年11月法国院线，三位主播聊了二十余部影片。重点包括威尼斯主竞赛的李沧东《可能的爱》、马丁·麦克唐纳《野马九号》、史蒂芬·布塞《优秀卒子》，戛纳系的《纸老虎》《懦夫》《穆兰》，以及一种关注单元的《夜店小子》《钢铁男孩》《双重自由》《情话》，商业片《饥饿游戏：收获日出》《拜见岳父大人4》《寒夜怪谈》《小羊肖恩3》，还有印度神片《罗摩衍那：传奇崛起》和差评如潮的《四十比零》。节目呈现了法国院线年底集中上映三大电影节作品的结构特征，主播之间对多部影片评价分歧明显。</itunes:summary>
+      <category>电影</category>
+      <itunes:duration>01:43:30</itunes:duration>
+      <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
+        <psc:chapter start="00:00:01.000" title="开场与李沧东《可能的爱》" />
+        <psc:chapter start="00:08:23.000" title="马丁·麦克唐纳《野马九号》的分歧" />
+        <psc:chapter start="00:16:38.000" title="史蒂芬·布塞《优秀卒子》与职场系列" />
+        <psc:chapter start="00:26:49.000" title="《十五杠十八》与《核战阴云》" />
+        <psc:chapter start="00:32:18.000" title="詹姆斯·格雷《纸老虎》" />
+        <psc:chapter start="00:41:57.000" title="《懦夫》与戛纳双影帝争议" />
+        <psc:chapter start="00:48:43.000" title="《穆兰》与戛纳二战题材扎堆" />
+        <psc:chapter start="00:51:23.000" title="《夜店小子》与《钢铁男孩》" />
+        <psc:chapter start="00:58:51.000" title="《双重自由》与《情话》" />
+        <psc:chapter start="01:06:14.000" title="《血潮》的身体恐怖与职场焦虑" />
+        <psc:chapter start="01:10:03.000" title="《玛丽·克莱尔事件》与堕胎题材" />
+        <psc:chapter start="01:13:37.000" title="印度神片《罗摩衍那：传奇崛起》" />
+        <psc:chapter start="01:18:48.000" title="《哥斯拉-0.0》的争议" />
+        <psc:chapter start="01:23:33.000" title="《如何抢银行》与《饥饿游戏：收获日出》开场" />
+        <psc:chapter start="01:26:01.000" title="《饥饿游戏》讨论与《拜见岳父大人4》" />
+        <psc:chapter start="01:36:16.000" title="《寒夜怪谈》《小羊肖恩3》与《四十比零》" />
+        <psc:chapter start="01:39:55.000" title="《四十比零》吐槽与收尾" />
+      </psc:chapters>
+      <podcast:chapters url="https://lucaslee1213.github.io/wavpub-discover-rss/chapters/WPTK_1QrYIse2zpNST7vs.json" type="application/json+chapters"/>
+      <enclosure url="https://tk.wavpub.com/WPTK_1QrYIse2zpNST7vs.m4a" length="50270618" type="audio/mp4"/>
+      <podcast:transcript url="https://wav.pub/feed/7c6d1ead-f8ae-4133-a4a0-0b67716b6287/transcripts/d6b49a1a-d1d4-496d-861a-1775356b8d50.vtt" type="text/vtt" language="zh-CN" rel="captions"/>
+    </item>
     <item>
       <title>思辨｜他人即地狱：一个人应该怎样生活 — 谈谈哲学家那些事儿</title>
       <link>https://wav.pub/e/WPTK_O2qOvsybV2sTffX3</link>
@@ -2165,7 +2600,6 @@
       <itunes:subtitle>一位鼓手讲他如何被五位大师改变：每月坐火车去瑞士找 Jeff Ballard 上课，在慕尼黑俱乐部门口等到 Brian Blade 被写进 guest list，坐在鼓旁边看完整场三重奏。他拆解了“一个音承载足够信息就不必打第二个音”的演…</itunes:subtitle>
       <itunes:summary>【Why for Jazz】 一位鼓手讲他如何被五位大师改变：每月坐火车去瑞士找 Jeff Ballard 上课，在慕尼黑俱乐部门口等到 Brian Blade 被写进 guest list，坐在鼓旁边看完整场三重奏。他拆解了“一个音承载足够信息就不必打第二个音”的演奏观，也回应了海外媒体反复追问的“中国音乐家如何体现中国性”。 爵士鼓手徐之曈做客《Why for Jazz》，以对他影响最深的五位鼓手——Jeff Ballard、Brian Blade、Eric Harland、Roy Haynes、Elvin Jones——为线索，谈技术习惯与音乐审美的瓶颈、鼓声如何靠自然震动传得更远、现场演出如何改变年轻乐手的音乐观，以及两种鼓的表达逻辑。后半段他讲个人首张专辑《X SHAPE · 逍遥盼》的创作与翻译过程，回应“中国音乐家如何体现中国性”的追问，并介绍 2027 年 1 月四城巡演。</itunes:summary>
       <category>音乐人访谈</category>
-      <itunes:image href="https://media-one.wavpub.com/covers/bf661a64-0a6a-4d2e-9ee5-a1d75dc5e815/255c9674e66ff892.png"/>
       <itunes:duration>01:15:36</itunes:duration>
       <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
         <psc:chapter start="00:00:00.000" title="开场：新专辑与五位鼓手的框架" />
@@ -3503,7 +3937,7 @@
       <itunes:subtitle>三个背景完全不同的创业者坐在一起：一个把韩国男团的立体拍摄片段做成线下体验，两天三百人次，靠品牌方买单跑通闭环；一个在电路板上画福字，一千个会员卡只能挑出五百个良品；还有一个八十三人的团队，正职只有个位数，八成成员是中学生，把任务拆到小时…</itunes:subtitle>
       <itunes:summary>【明日公园·少数派播客】 三个背景完全不同的创业者坐在一起：一个把韩国男团的立体拍摄片段做成线下体验，两天三百人次，靠品牌方买单跑通闭环；一个在电路板上画福字，一千个会员卡只能挑出五百个良品；还有一个八十三人的团队，正职只有个位数，八成成员是中学生，把任务拆到小时级让任何人包括 AI 都能接替。他们聊谷子店为什么在关、AI 为什么替代不了设计师、以及第一笔投资是怎么来的。 一场线下创客论坛的对谈，三位背景迥异的创业者同台：做 XR 自媒体兼线下体验馆的团队，把韩国男团的立体拍摄片段做成沉浸式偶像体验，靠品牌方买单跑通商业闭环；工业设计师在电路板上做艺术，靠极致差异化拿下科技公司的定制订单，也坦承一千个会员卡只能挑出五百个良品；由高中生组成、八十三人却只有个位数正职的团队，用飞书和 AI 把任务拆到小时级，让任何人（包括 agent）都能接替任何位置。三人分别谈了谷子经济的市场变化、AI 陪伴产品的记忆技术、团队结构与资金来源，最后落到同一个问题：当工具门槛被削平，人的审美与创造力还剩下什么。</itunes:summary>
       <category>人工智能</category>
-      <itunes:image href="https://media-one.wavpub.com/covers/e07fd86e-382d-4756-a18c-b9a7a8c670f7/ep-62ceade3b21c25c4.jpg"/>
+      <itunes:image href="https://media-one.wavpub.com/covers/e07fd86e-382d-4756-a18c-b9a7a8c670f7/ep-62ceade3b21c25c4.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82"/>
       <itunes:duration>01:03:49</itunes:duration>
       <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
         <psc:chapter start="00:00:08.000" title="三位创业者登场：XR 体验馆、AI 视觉小说、电路板艺术" />
@@ -3573,7 +4007,6 @@
       <itunes:subtitle>一个在西湖边做了多年小生意的人，把九平米亭子年租三百万怎么赚回来、湖滨市集一万四一个摊位为什么像在给平台打工、灵隐寺冰箱贴怎么打败手串、汉服旅拍为什么看着火算下来亏，全用自己踩过的坑和具体数字讲了一遍。想碰文旅零售的人，能听到不少别处没有…</itunes:subtitle>
       <itunes:summary>【创业播客】 一个在西湖边做了多年小生意的人，把九平米亭子年租三百万怎么赚回来、湖滨市集一万四一个摊位为什么像在给平台打工、灵隐寺冰箱贴怎么打败手串、汉服旅拍为什么看着火算下来亏，全用自己踩过的坑和具体数字讲了一遍。想碰文旅零售的人，能听到不少别处没有的账本细节。 高健与连续创业者熊猫聊杭州西湖边的小生意：九平米亭子年租三百万的真实逻辑、湖滨市集一万四一个摊位的投流式成本、武林夜市的烟火气与消费力天花板、灵隐寺冰箱贴打败手串的消费降级、汉服旅拍看似火爆实则坪效低、淡旺季十倍差距，以及独立设计师如何从线上试水到线下寄售。最后介绍两人在武林路共创空间的合作邀请。</itunes:summary>
       <category>消费与零售</category>
-      <itunes:image href="https://media-one.wavpub.com/covers/78c53546-2d19-4693-b349-f4584ba5be26/a69e68e076e339d9.jpg"/>
       <itunes:duration>52:37</itunes:duration>
       <psc:chapters xmlns:psc="http://podlove.org/simple-chapters" version="1.2">
         <psc:chapter start="00:00:05.000" title="开场：九平米亭子年租三百万" />
