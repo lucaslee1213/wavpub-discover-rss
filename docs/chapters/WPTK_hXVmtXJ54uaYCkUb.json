@@ -1,0 +1,131 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 11,
+      "title": "开场：RSI 热词与两位嘉宾的立场",
+      "endTime": 217,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "主持人介绍本期要聊的 RSI 概念仍 open to debate，并请黄超与吴佳龙说明各自团队在做什么。黄超谈探索真正 RSI 的进化方向与落地场景，吴佳龙谈把数字世界已 develop 好的 RSI 技术应用到物理世界。"
+    },
+    {
+      "startTime": 218,
+      "title": "AI for AI 与 AI for Science：两个场景的难处",
+      "endTime": 388,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超把当下 RSI 归为 AI for AI 与 AI for Science。前者围绕模型训练，以 info 和 data 为主、算法权重降低，因 coding、SWE 等可量化而拥挤；后者数据与 info 不成熟，问题 specific、难泛化。"
+    },
+    {
+      "startTime": 388,
+      "title": "evaluation 的盲区：只报成绩不报成本",
+      "endTime": 494,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超指出所有报告只披露 benchmark performance，不披露 cost，而 RSI 强调更快迭代。他主张以「更少轮次达到更好效果」评估学习能力，不必重造 benchmark，只需改变 evaluation 方法。"
+    },
+    {
+      "startTime": 494,
+      "title": "把 RSI 统一成一个 loop",
+      "endTime": 617,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙从第一性原理给出统一框架：system 迭代到下一个 system，速度随能力增强而加快。产物可以是定理证明、分子式或人机协作的模型；迭代 skill 与 memory 的 harness 本质也是 RSI。"
+    },
+    {
+      "startTime": 617,
+      "title": "世界模型与 Physical RSI 的定位",
+      "endTime": 875,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙把世界模型定义为理解世界运转并预测下一状态，人类自身就是最好的 RSI 本体。Physical RSI 不追求推导相对论，而是先把 AI 的物理智商拉到小孩水平，再往研究生、博士推。"
+    },
+    {
+      "startTime": 876,
+      "title": "为什么选 code 而不是像素",
+      "endTime": 1002,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙论证视频是黑盒，局部编辑「负责重力的参数」几乎不可能；用 code 与 engine 建世界模型大部分是白的，可局部编辑、快速 fine-tune、快速对齐现实，从而 bypass 模型迭代的物理极限。"
+    },
+    {
+      "startTime": 1002,
+      "title": "researcher 的 taste 与 meta-learning",
+      "endTime": 1332,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超认为执行已很简单，稀缺的是 researcher 的 taste 与发现问题能力，而 taste 难以 label、AI for Science 的验证需要时间。吴佳龙提出更高层次是 meta-learning：设计让 AI 自己 expand 未知的原算法。"
+    },
+    {
+      "startTime": 1332,
+      "title": "模型与 harness：谁吃掉谁",
+      "endTime": 1662,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超认为模型与 harness 相辅相成，to B 对 harness 依赖更强。他给出 skill、harness、模型三层递归，指出模型太大只能自己进化自己，现状是用静态模型对付动态环境，充当 RSI 角色的其实是人。"
+    },
+    {
+      "startTime": 1662,
+      "title": "物理世界的 RSI：harness 加速数据回流",
+      "endTime": 1826,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙认为世界模型与 policy 本质都是 model，重训成本高且有增量性遗忘。harness 与上下文可快速 steer 模型行为，加速高质量数据收集，积累后再一次性训进新模型，但受模型上限约束。"
+    },
+    {
+      "startTime": 1826,
+      "title": "深圳数据工厂算不算 RSI",
+      "endTime": 2044,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "主持人描述深圳机器人数据工厂：agent 每天派发动作任务，数据 T+1 进入后训练。吴佳龙给出判定：纯人工采数据是某种 AI for Science；若 agent 分析上一版模型弱点来下发任务，RSI 就成立。"
+    },
+    {
+      "startTime": 2044,
+      "title": "数据、Code-as-World 与物理常识",
+      "endTime": 2339,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙认为物理世界有效预训练数据占比极少，Code-as-World 项目尝试把视频内容在物理完备的 code 面上逆向重建，像牛顿看苹果落地。难点是标注成本，以及如何 scale 长尾场景。"
+    },
+    {
+      "startTime": 2340,
+      "title": "self-play 的物理极限与算法缺口",
+      "endTime": 2487,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙设想机器人在场景中 self-play、自己 propose subgoal 并沉淀 subskill，目前无任何公司或 demo 做到。硬件之外，continual learning 与 test-time training 算法尚未突破，一旦突破 harness 可能被模型吞噬。"
+    },
+    {
+      "startTime": 2487,
+      "title": "黎曼猜想与「星辰大海的 RSI」",
+      "endTime": 2809,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超认为 AI 最强在 coding 与验证效率，RSI 抽象下是 search 与验证，但过程未披露资源成本。他把 RSI 分多个粒度，指出缺卡是卡住一切的第一点，实际的 RSI 与不计成本的星辰大海 RSI 差别最大。"
+    },
+    {
+      "startTime": 2809,
+      "title": "方法论创业：RSI 的商业 promise",
+      "endTime": 3143,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "主持人提出 RSI 是方法论创业。黄超认为核心是解决具体问题、降本增效，不要被词带着走。吴佳龙说他们做 model 与 harness co-design，RSI 的 promise 是解决一个场景后下一个更快，让 FDE 像装修队一样自进化。"
+    },
+    {
+      "startTime": 3144,
+      "title": "落地场景：游戏与动态策略",
+      "endTime": 3513,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超认为游戏是 RSI 最可能落地的场景，环境与对手都在变，需要 NPC 像队友一样进化。主持人举 AI 驱动历史游戏，指出模型随历史推进重新学习规律的能力不足，并提到赛车游戏与自动驾驶仿真的关联。"
+    },
+    {
+      "startTime": 3514,
+      "title": "跨本体泛化与「章鱼博士」",
+      "endTime": 3704,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙指出本体本身也是动态的，关节老化会让同一模型水平下降。他们刚发布的项目追问能否跨本体泛化：人形、单臂、双臂、太空与水下机器人、挖掘机，以及四根触手绑在维修工背上的「章鱼博士」。"
+    },
+    {
+      "startTime": 3704,
+      "title": "半年里推翻的东西：从上下文到策略",
+      "endTime": 3904,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "黄超说过去面对动态场景倾向用上下文，现在执行变便宜，重点转向策略与 online policy。他强调 RSI 是模型加 harness 加 infer 加 data 的系统，目前仍停留在单体 researcher 视角，容错率不允许完全放手。"
+    },
+    {
+      "startTime": 3904,
+      "title": "从视觉到 code：一次认知重塑与收尾",
+      "endTime": 4118,
+      "img": "https://media-one.wavpub.com/covers/1bd4a366-b327-4acf-bd5a-ab3cc9ed0cee/d439b60a51fc6d32.png",
+      "summary": "吴佳龙回顾自己从视频生成出身、曾相信视觉能产生智能，到今年看到 coding 的可修改性与可验证性后转向 symbolic 思维。主持人收尾：期待明年不再聊什么是 RSI，而是聊人与 AI 各自完成了哪些进化。"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 7,
+      "title": "从《模型一代》说起：AI时代人的价值由什么衡量",
+      "endTime": 128,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "主播介绍刷屏文章《模型一代》与嘉宾蒙克，抛出收入差距、大学意义、文科是否有用等核心问题。"
+    },
+    {
+      "startTime": 128,
+      "title": "拆开“年薪百万”：现金、期权与智能体的到来",
+      "endTime": 252,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "蒙克提醒先看薪酬结构，指出2026年智能体具备手脚，被替代的首先是写代码的人。"
+    },
+    {
+      "startTime": 252,
+      "title": "新手村的摧毁：年轻人失去成长阶梯",
+      "endTime": 437,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "AI产出相当于十年二十年经验者，企业不再招新人；高校青年教师同样面临水涨船高的期待。评价标准需要校准。"
+    },
+    {
+      "startTime": 437,
+      "title": "初次分配失灵：五千人的公司估值一点五万亿",
+      "endTime": 604,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "以Anthropic、泡泡玛特为例说明少数人创造巨大价值，传统按市场分配的模型垮塌，大模型价值隐藏于文明语料与用户注意力。"
+    },
+    {
+      "startTime": 604,
+      "title": "技术税与全民基本收入：分配模型如何重建",
+      "endTime": 765,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "蒙克主张对平台征收技术税、推行全民基本收入，回馈年轻人以刺激内需，并引用刘强东的暴利税说法。"
+    },
+    {
+      "startTime": 765,
+      "title": "三对关系：文科处理人与人、人与自己",
+      "endTime": 921,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "蒙克把人类文明要处理的关系分为人与自然、人与人、人与自己，指出技术跑在前面造成错位，文科正是弥补时差的力量。"
+    },
+    {
+      "startTime": 921,
+      "title": "人均GDP一万二千美元之后：从实用功能到情绪价值",
+      "endTime": 1211,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "越过节点后需求转向情绪价值，文科变得重要；但中国传统文科教育用理科思维考核，注定要转型。"
+    },
+    {
+      "startTime": 1211,
+      "title": "大学该教的两样东西：判断力与感知力",
+      "endTime": 1431,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "从执行力稀缺到判断力稀缺，需要价值判断与审美判断；同时要能感知真实世界，而学生深陷符号世界。"
+    },
+    {
+      "startTime": 1431,
+      "title": "为什么年轻人不敢建立关系：高压竞争与虚拟世界",
+      "endTime": 1729,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "容错率低使同龄人成为竞争对手，虚拟世界降低斩断关系的成本；蒙克主张认真思考人与人、人与自己的衡量方式。"
+    },
+    {
+      "startTime": 1729,
+      "title": "大学就是大不了自学：暴露于伟大成就",
+      "endTime": 2055,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "判断力可以在做判断中培养，taste来自接触人类伟大成就；大学是一段与现实保持距离、自我成长的时间。"
+    },
+    {
+      "startTime": 2055,
+      "title": "线下学习的意义与名校的一分为二",
+      "endTime": 2294,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "线下对话能激发新思想、训练感知他人诉求；名校筛选聪明人但也制造同质化环境，削弱与复杂人性互动的能力。"
+    },
+    {
+      "startTime": 2294,
+      "title": "多样性、算法茧房与触屏一代",
+      "endTime": 2587,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "父母应让孩子接触多样世界；短视频算法打造信息茧房，需要主动打破；触屏一代的人机关系从出生就不同。"
+    },
+    {
+      "startTime": 2587,
+      "title": "腾讯时间与字节时间：熟人社会的最后一代",
+      "endTime": 2773,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "微信是关系主导，字节系是人机关系主导；八零九零后经历熟人社会到陌生人社会的撕裂，零零后一零后则不同。"
+    },
+    {
+      "startTime": 2773,
+      "title": "《错位》与周期：用理论语言武装自己",
+      "endTime": 3218,
+      "img": "https://media-one.wavpub.com/covers/3f17a60f-c090-436d-93bb-9493b22e09d6/00701cc9edb6a588.jpg",
+      "summary": "蒙克谈新书用九位思想家解读当下困扰，回应悲剧感与宿命感，主张以周期眼光理解下行，拥有描述自身处境的语言才能穿越周期。"
+    }
+  ]
+}

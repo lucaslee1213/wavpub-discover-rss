@@ -1,0 +1,103 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 19,
+      "title": "开场：旧案进展与法医生态学家登场",
+      "endTime": 118,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "主播先同步索汉姆案凶手在狱中被打死的最新进展，再回顾此前讲过的法医生态学家，引出本期莎拉·佩恩案。"
+    },
+    {
+      "startTime": 138,
+      "title": "失踪：麦田缺口与白色面包车",
+      "endTime": 383,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "2000年7月1日，佩恩一家到海边村庄探望祖父母，八岁莎拉在麦田玩耍后独自走向奶奶家失踪。哥哥李看到一辆白色面包车掉头驶离，司机冲他露出诡异笑容。"
+    },
+    {
+      "startTime": 388,
+      "title": "嫌疑人惠廷与一张燃油收据",
+      "endTime": 685,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "警方从性犯罪者数据库筛出有前科的惠廷，他给出不在场证明。警察离开后他提包出门，一张十点钟的加油收据推翻了九点半到家的说法，警方将其拘捕。"
+    },
+    {
+      "startTime": 686,
+      "title": "四十八小时放人：证据不足的僵局",
+      "endTime": 992,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "惠廷车内搜出扎带、小刀、绳子、婴儿油等可疑物品，但无血迹；哥哥李在列队辨认中未能认出他，四十八小时后惠廷被释放，警方转为秘密监视并展开大规模搜索。"
+    },
+    {
+      "startTime": 1001,
+      "title": "遗体发现与A+级调查",
+      "endTime": 1155,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "十六天后莎拉遗体在A29公路旁被发现，腐败严重且遭动物啃食，通过牙科记录和DNA确认身份。案件转为谋杀案，代号枫叶行动，内部定为A+级。"
+    },
+    {
+      "startTime": 1155,
+      "title": "法医体系与死因、死亡时间推断",
+      "endTime": 1438,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "主播介绍英国法医科学服务局的半市场化运作。病理学家排除暴力手段，判断死因为窒息；昆虫学家马丁博士通过蝇类幼虫推断尸体在7月2日至6日间被放置。"
+    },
+    {
+      "startTime": 1439,
+      "title": "考古学家还原浅坑与十四厘米铲痕",
+      "endTime": 1598,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "法医考古学家清理浅坑，还原凶手铲草皮、挖浅坑、盖回草皮的埋尸过程，并用石膏拓下九处工具压痕，显示铲子宽约十四厘米，但不足以锁定嫌疑人。"
+    },
+    {
+      "startTime": 1598,
+      "title": "花粉图谱：独一无二的环境指纹",
+      "endTime": 1893,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "帕特里夏发现坑边荨麻因马尿磷酸盐疯长、针树因修剪几乎无花粉，生成独特花粉图谱，与铲子、现场头发和莎拉鼻腔冲洗液全部一致，证明莎拉被埋时可能还活着。"
+    },
+    {
+      "startTime": 1893,
+      "title": "黑色凉鞋、三百五十根纤维与嫌疑人落网",
+      "endTime": 2107,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "戴博拉在十字路口捡到莎拉失踪当天穿的黑色凉鞋。鞋扣上挑出三百五十根纤维，比对出小丑窗帘和红色上衣。惠廷偷车飙车被捕，货车被正式扣押拆解。"
+    },
+    {
+      "startTime": 2108,
+      "title": "窗帘来源、DNA匹配与证据链闭环",
+      "endTime": 2407,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "纤维比对锁定小丑窗帘，媒体征集线索找到窗帘流转至货车前主人的完整链条；红色上衣上唯一带毛囊的头发提取出DNA，与莎拉乳牙完全匹配，证据链闭环。"
+    },
+    {
+      "startTime": 2407,
+      "title": "庭审定罪与作案过程还原",
+      "endTime": 2642,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "惠廷被以绑架罪和谋杀罪起诉，陪审团一致裁定罪名成立，判处终身监禁。节目根据证据还原他当晚加油、摸黑埋尸、清洗车辆并可能用喷灯烧毁物证的过程。"
+    },
+    {
+      "startTime": 2644,
+      "title": "家人的创伤：自责、酗酒与离婚",
+      "endTime": 2788,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "哥哥李多年自责并产生幸存者内疚，妹妹夏洛特只记得父母不再幸福，父亲迈克尔患抑郁症酗酒，几年后与妻子离婚，四十五岁独自死在家中。"
+    },
+    {
+      "startTime": 2788,
+      "title": "莎拉法案：信息公开的漫长博弈",
+      "endTime": 3137,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "惠廷前科公布后民众哗然，莎拉妈妈推动类似梅根法案的制度。政府担忧登记率下降与私刑风险，最终在2008年落地为儿童性犯罪者信息披露计划，民间称莎拉法案。"
+    },
+    {
+      "startTime": 3137,
+      "title": "尾声：帕特里夏的转行与第一桩花粉案",
+      "endTime": 3444,
+      "img": "https://media-one.wavpub.com/covers/bebbb370-f0d8-4fa0-8f5c-92a293df9bfe/9501d9d1e8d57249.png",
+      "summary": "主播引用帕特里夏“盾牌与火把”的说法，回顾她五十岁前在伦敦国王学院教植物学，1994年因一桩黑帮焚尸案首次用花粉图谱推翻嫌疑人证词，此后经手三百多起案件。"
+    }
+  ]
+}
