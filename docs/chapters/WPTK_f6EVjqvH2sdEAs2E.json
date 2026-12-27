@@ -1,0 +1,82 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "开场：三件不挨着的事，底下是同一件事",
+      "endTime": 67,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "主播亮出本期总纲「AI时代还没真来，收税的人已经排好队」，并列出三则新闻：美国芯片法案与中国商务部回应、腾讯开源混元模型、SpaceX据报将大额采购英伟达芯片。"
+    },
+    {
+      "startTime": 67,
+      "title": "休战管关税，不管技术：市场在给反制预期定价",
+      "endTime": 193,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "解释贸易休战延长到2027年7月10日但芯片管制一天没松，关税是钱的事、技术是命的事。用12月25日A股放量普跌、红利股创新高、稀土活跃的资金流向，说明市场在给反制预期定价。"
+    },
+    {
+      "startTime": 193,
+      "title": "出口管制就是收税：用时间和代差缴",
+      "endTime": 292,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "把出口管制定义为「把算力变成特许经营」，税不用美元缴而用代差缴。对比关税的行政命令属性与芯片管制的法案加清单加许可证结构，指出管制只进不退。稀土牌的威力在于悬着，1月10日暂停到期是最便宜的反制。"
+    },
+    {
+      "startTime": 292,
+      "title": "封锁封的是集群：训练被卡，就在推理上找补",
+      "endTime": 451,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "区分题材股借机出货与算力链真挨打。指出封锁针对的是训练集群而非单张芯片，推理门槛低得多，因此中国公司在推理优化上卷出效率。以日本半导体被压、韩国上位为例，说明封锁会重排产业链座次，并分析盟友绕开美国体系的动力。"
+    },
+    {
+      "startTime": 451,
+      "title": "220B的仓库与12B的干活人：混元的经济账",
+      "endTime": 641,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "拆解混元总参数约220B、单次激活约12B、100万上下文的结构，说明这是冲着agent工作负载去的。讨论MoE路由派活准不准、电脑操作为何是必争之地、厂商自测分数要打折、有门槛的开源许可，以及长上下文不等于记得住的「中间遗忘」。"
+    },
+    {
+      "startTime": 641,
+      "title": "腾讯图的是生态位：模型不赚钱，入口赚钱",
+      "endTime": 693,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "解释腾讯开源的真实动机是铺路到自己的商场，类比安卓免费、生态收钱。评价5000万美元门槛的许可条款把条件摆在明面上，风险可计算就是好规则。"
+    },
+    {
+      "startTime": 693,
+      "title": "房东与租客：英伟达只租不售的新打法",
+      "endTime": 815,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "核对SpaceX 2500亿美元采购传闻的实锤程度，指出有文件支持的是513亿美元GPU设备主租赁。分析租赁与购买在芯片贬值承担上的差别，说明英伟达从供应商变成房东，模型公司表面比聪明、底下在交租。"
+    },
+    {
+      "startTime": 815,
+      "title": "光纤泡沫的剧本换了道具：残值会更难看",
+      "endTime": 927,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "追问SpaceX的钱从哪来，指出AI基建是把未来收入提前变现。类比电信泡沫铺光纤，但强调GPU三年落后一代，泡沫破时留下的是贬值的卡。解释英伟达敢只租不售的底气来自产能与软件生态护城河，以及中国公司三条腿走路的路线。"
+    },
+    {
+      "startTime": 927,
+      "title": "国内产品不好用，账本在芯片那一页",
+      "endTime": 1009,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "拆解国内用户体感差距的来源：顶尖能力差距存在但体感差距多来自响应慢、限流、上下文抠，背后是算力账。指出便宜模型解决推理成本、解决不了顶尖能力，分层与路由调度会成为新的收税点。"
+    },
+    {
+      "startTime": 1009,
+      "title": "竞争的单位变了：从比聪明到比算账",
+      "endTime": 1127,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "总结三件事的共同点：竞争单位从模型聪明变成账算得过来。指出独立开发者的机会在税还没覆盖的分发、垂直场景与脏活累活。回到腾讯的场景优势与开发者被锁的风险，并给出投资者看财报应盯经营现金流。"
+    },
+    {
+      "startTime": 1127,
+      "title": "带走一句话与三个问题：谁付钱、谁收钱、标准被谁改了",
+      "endTime": 1263,
+      "img": "https://media-one.wavpub.com/covers/ebef93d6-7518-4510-9722-e13e492eb8a4/hosted-b3c56299d1bff37a.jpg",
+      "summary": "给出本期结论「模型会越来越便宜，入口会越来越贵」。给普通人两件可做的事：列出可交给agent的重复劳动，以及用三问框架拆解任何AI新闻。预告下周三个观察时间点并收尾。"
+    }
+  ]
+}
