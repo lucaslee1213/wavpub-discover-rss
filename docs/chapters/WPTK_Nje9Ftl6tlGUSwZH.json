@@ -1,0 +1,68 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "开场：为什么先聊小宇宙改版",
+      "endTime": 132,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播说明本期是锐评类节目，将结合小宇宙 App 近期 UI 改版展开，并交代节目为即兴输出、无逐字稿。他提出核心问题：中文播客的疲倦感不能只归咎平台，节目做得丑是被低估的原因。"
+    },
+    {
+      "startTime": 142,
+      "title": "小宇宙仍是中文播客的注意力中心",
+      "endTime": 587,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播认为讨论中文播客绕不开小宇宙，尽管数据体量不及苹果播客和喜马拉雅。他回顾编辑精选、三个榜单和播客寻宝的定位，指出播客寻宝以周为单位，给节目带来的新听众转化优于日更榜单。"
+    },
+    {
+      "startTime": 587,
+      "title": "逐块拆解改版后的首页",
+      "endTime": 1224,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "详细描述新版首页：搜索框下分精选、发现、分类，默认进入发现；发现页含为你推荐、视频播客、三个榜单、发现更多无限流。精选页含编辑精选、为你精选的节目、小专题、播客寻宝；分类页做成十四个标签；十点页用 AI 提炼单集核心句。"
+    },
+    {
+      "startTime": 1225,
+      "title": "三个关键变化：精选降权、logo 放大、视频前置",
+      "endTime": 1517,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播总结改版要点：编辑精选不再第一眼可见；编辑精选里节目 logo 更醒目、单集标题和节目名被缩小下移；视频播客权重明显提前。他还提到共创节目的原创标只给主创，联创节目不会推送到订阅列表。"
+    },
+    {
+      "startTime": 1517,
+      "title": "界面太碎，听众被迫再做一道筛选",
+      "endTime": 1878,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播批评新版界面板块套板块、推荐套推荐，「为你推荐」与「为你精选」语义模糊。原本各板块定位清晰，现在每个都说自己个性化，听众反而要自己研判。推荐越泛滥，稀缺性和可信度越低。"
+    },
+    {
+      "startTime": 1878,
+      "title": "U 型转弯：难看的不是界面，是节目",
+      "endTime": 2242,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播话锋一转，提出小宇宙界面问题是「太碎」，但让人不想打开 App 的更主要原因是难看的节目太多。他区分对人不看外貌、对文化产品很「颜狗」，认为封面传递的是创作者是否认真对待这件事。"
+    },
+    {
+      "startTime": 2242,
+      "title": "洗澡时找不到一期想听的节目",
+      "endTime": 2752,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播用洗澡听播客的场景说明：他会避开有口播广告、完全陌生、听感不习惯的节目，但仍有大量关注很久的节目因封面或标题太丑被放弃。启动听一期节目只需要一丢丢兴致，丑恰好把它浇灭。"
+    },
+    {
+      "startTime": 2752,
+      "title": "视频播客封面与视觉疲劳",
+      "endTime": 3215,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播分析视频播客封面以人脸为核心，多人对谈就是一堆人脸，背景杂乱，横向排列加剧视觉疲劳。他提到 B 站、小红书已形成封面审美体系，而半路做视频的播客创作者对此认知不足。"
+    },
+    {
+      "startTime": 3217,
+      "title": "封面无字、个人照片与「俯视感」",
+      "endTime": 3695,
+      "img": "https://media-one.wavpub.com/covers/b43d8670-5d38-42e4-a3f8-e296bf1c6253/d39521dd49b9cdb3.png",
+      "summary": "主播讨论 logo 无字会让陌生听众不知道节目是谁做的；放个人照片对陌生人是无效信息，甚至被读成自恋，并以李诞播客为例。最后把「丑」扩展到观念层面：以「带你长见识」为定位的俯视姿态，也是一种审美上的不认可。"
+    }
+  ]
+}
