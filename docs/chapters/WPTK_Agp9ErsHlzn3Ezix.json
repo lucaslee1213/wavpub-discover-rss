@@ -1,0 +1,138 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 31,
+      "title": "拖更一个季度：展会、Demo 与融资",
+      "endTime": 194,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "两位主播为拖更致歉，解释原因：阿盐忙于《喵乐迪》Demo 开发与宣发，阿九公司筹备第二轮融资并频繁出差。两人约定先聊近况再进入冬促推荐。"
+    },
+    {
+      "startTime": 214,
+      "title": "三个月里发生了什么：展会与 Demo 上线",
+      "endTime": 319,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "回顾九月以来的行程：核聚变、CICF 广州漫展、十月新品节撞车导致 Demo 推迟到十一月四日上线，目前好评率 97%。"
+    },
+    {
+      "startTime": 319,
+      "title": "一条差评引发的推理：刷好评与差评来源",
+      "endTime": 745,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿盐讲述唯一差评的蹊跷之处，阿九拆解差评的几种来源与刷好评的封号风险，并谈到“被讨厌不需要理由”的心态转变。"
+    },
+    {
+      "startTime": 772,
+      "title": "好评率下滑的时代趋势与线下展会的治愈",
+      "endTime": 1013,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九判断未来游戏平均好评率可能比十年前低四到五个点，源于情绪与信息环境；阿盐分享线下展会收到玩家当面夸奖的治愈感。"
+    },
+    {
+      "startTime": 1013,
+      "title": "WePlay 入围与主持的双重身份",
+      "endTime": 1546,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "《喵乐迪》入围 WePlay 最佳视觉效果，阿盐既主持又参展，评委朋友的鼓励让他一度产生期待，最终奖项花落别家。两人讨论销量与口碑的取舍。"
+    },
+    {
+      "startTime": 1547,
+      "title": "音游模式与双人模式：把游戏做成量大管饱",
+      "endTime": 1663,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿盐介绍根据玩家反馈新增的音游模式与本地双人模式即将完成，之后只做创意工坊接入，不再改动框架。"
+    },
+    {
+      "startTime": 1665,
+      "title": "二月新品节取消：档期怎么排",
+      "endTime": 1841,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "Steam 取消二月新品节，两人讨论是否等六月新品节，阿九认为六月会非常拥挤，建议关注 Steam 官方日历与品类游戏节。"
+    },
+    {
+      "startTime": 1841,
+      "title": "流量叠加、时区选择与审核排队",
+      "endTime": 2107,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九详解新品节与游戏节流量叠加机制、发售时区对国内外市场的影响，以及审核排队从三到五天变成二十多天的现状。"
+    },
+    {
+      "startTime": 2108,
+      "title": "日历机制、改档风险与独立游戏的长板",
+      "endTime": 2311,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "讨论 Steam 日历机制两个月有效期、改档期损失流量，以及独立游戏应把长板做长而非补齐短板。话题转向今年大作扎堆。"
+    },
+    {
+      "startTime": 2312,
+      "title": "深空当铺：本体是积木，Mod 是宇宙",
+      "endTime": 2755,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九称《深空当铺》为年度独立游戏，详述上层区、修仙、后厨、酿酒、烟叶等大型 Mod，以及 AI 编程降低 Mod 门槛的现象。"
+    },
+    {
+      "startTime": 2755,
+      "title": "创意工坊的想象力：从星露谷到开箱与赌场",
+      "endTime": 3300,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "继续列举 Mod 生态：星露谷耕地、塔科夫搜打撤、CSGO 开箱、养殖与化学、装机修手机、蜜雪冰城、明日方舟周边店、线上赌场等。"
+    },
+    {
+      "startTime": 3301,
+      "title": "Mod 生态的感动与跨游戏传送门",
+      "endTime": 3692,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九分享钢塞芯片的搞笑经历、跨游戏传送门 Mod，以及看到官方吸收玩家功能后创作者主动下架 Mod 的感动。"
+    },
+    {
+      "startTime": 3692,
+      "title": "阿盐的解谜清单：死亡游戏调查报告与守墓人2",
+      "endTime": 4259,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿盐推荐《死亡游戏调查报告》，并长篇吐槽《守墓人2》节奏慢、无引导、箱子不互通，但承认其消磨时间能力。"
+    },
+    {
+      "startTime": 4259,
+      "title": "影之刃零：低开高走的争议",
+      "endTime": 4624,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿盐点评《影之刃零》序章演出油腻、第二章后明显提升，战斗系统鼓励进攻；阿九补充正结局通关率 49% 的数据。"
+    },
+    {
+      "startTime": 4625,
+      "title": "环世界入门与创意工坊的包容性",
+      "endTime": 4917,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九分享靠作弊和便利性 Mod 入门《环世界》的养老玩法，两人讨论创意工坊如何让游戏适配不同玩家状态。"
+    },
+    {
+      "startTime": 4917,
+      "title": "推理与破译：欺诈谜案、外星来信与沉星之序",
+      "endTime": 5551,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿盐对比《欺诈谜案》与《弗莱明庄园命案》，吐槽两款外星语言破译游戏的数学难度；阿九推荐《沉星之序》。"
+    },
+    {
+      "startTime": 5552,
+      "title": "图书管理员与幻兽帕鲁：治愈与游乐场",
+      "endTime": 6001,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九通关《图书管理员：整理魔法图书馆吧！》并称赞其书名与封面设计；两人讨论《幻兽帕鲁》作为游乐场型游戏的缝合与自洽。"
+    },
+    {
+      "startTime": 6002,
+      "title": "枪火重生：把 FPS 玩成幸存者 like",
+      "endTime": 6682,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "阿九详述《枪火重生》第九赛季符咒机制、法术符自动释放、武器与秘卷组合，以及长线运营带来的玩法进化。"
+    },
+    {
+      "startTime": 6682,
+      "title": "冬促收尾与新年祝福",
+      "endTime": 6959,
+      "img": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png",
+      "summary": "两人总结冬促推荐，阿盐补充《喵乐迪》Demo 可玩内容与双人模式测试计划，互道冬促快乐与新年快乐。"
+    }
+  ]
+}
