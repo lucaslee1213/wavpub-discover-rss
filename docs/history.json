@@ -155,10 +155,10 @@
     ],
     "ads": [],
     "notes_marks": [],
-    "details_version": 3,
-    "shownotes_fetched": true,
     "transcript_url": "https://wav.pub/feed/a64bef06-ccee-4733-8a35-edc08d2ba880/transcripts/f525694a-32bf-4144-b350-36496a957e59.vtt",
-    "audio_size": 4858444
+    "audio_size": 4858444,
+    "details_version": 3,
+    "shownotes_fetched": true
   },
   {
     "id": "86e37bcb-a442-43f0-b098-a60a34e3aa6d",
@@ -444,11 +444,11 @@
         "label": "春运驾驶终极总结"
       }
     ],
-    "details_version": 3,
-    "shownotes_fetched": true,
     "transcript_url": "https://wav.pub/feed/124a2162-b15c-4c21-ad34-6e2f0c7d4dba/transcripts/86e37bcb-a442-43f0-b098-a60a34e3aa6d.vtt",
+    "audio_size": 36190936,
     "artwork_url": "https://media-one.wavpub.com/covers/124a2162-b15c-4c21-ad34-6e2f0c7d4dba/9943dc82a59a9809.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82",
-    "audio_size": 36190936
+    "details_version": 3,
+    "shownotes_fetched": true
   },
   {
     "id": "b27dc123-1148-4281-ad54-6e6966ef2a27",
@@ -456,27 +456,17 @@
     "podcast_title": "她们的角落",
     "podcast_url": "https://wav.pub/p/83ec64e6-b1ec-4255-a479-a90ebc427458",
     "url": "https://wav.pub/e/WPTK_1DEQA2gOCsAbksEG",
-    "audio_url": "https://tk.wavpub.com/WPTK_1DEQA2gOCsAbksEG.m4a",
+    "audio_url": "https://tk.wavpub.com/WPTK_1DEQA2gOCsAbksEG-020957df1e7d.m4a",
     "audio_type": "audio/mp4",
     "duration_sec": 3224,
     "pub_date_orig": "2026-12-28",
     "date_text": "12 月 28 日",
     "dur_text": "54 分钟",
     "cover": "https://media-one.wavpub.com/covers/83ec64e6-b1ec-4255-a479-a90ebc427458/e92e40fbd50f8782.jpg",
-    "why": "赫赫的猫格瓦斯十一月底走了，它是节目logo上那只猫，也是两个女孩成为朋友的契机——当年赫赫临时回国，把猫托给刚认识不久的彤彤，后来遗嘱里写明彤彤是抚养人。这期她们讲格瓦斯五个月大做隐睾手术、被误诊过敏大半年、十岁离世，讲妹妹走后满屋子找哥哥，也讲猫七八岁就步入中老年、别用别人成功的经历折磨自己。",
-    "category": "宠物",
-    "dims": [
-      "独特性",
-      "主题清晰度"
-    ],
-    "facts": [
-      "25–34 岁为主 · 偏女性 · 消费力中等",
-      "更适合养猫养狗的人",
-      "提到 格瓦斯、乡村爱情、伟大的长征 +1",
-      "适合投放：宠物食品与用品、宠物医疗与保险、情感陪伴类应用",
-      "风格：典型京派",
-      "14 个章节"
-    ],
+    "why": "",
+    "category": "",
+    "dims": [],
+    "facts": [],
     "platform_label": "喜马拉雅",
     "platform_url": "https://www.ximalaya.com/sound/1045055285",
     "is_hero": false,
@@ -641,11 +631,11 @@
     ],
     "ads": [],
     "notes_marks": [],
-    "details_version": 3,
-    "shownotes_fetched": true,
     "transcript_url": "https://wav.pub/feed/83ec64e6-b1ec-4255-a479-a90ebc427458/transcripts/b27dc123-1148-4281-ad54-6e6966ef2a27.vtt",
+    "audio_size": 26103519,
     "artwork_url": "https://media-one.wavpub.com/covers/83ec64e6-b1ec-4255-a479-a90ebc427458/e92e40fbd50f8782.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82",
-    "audio_size": 26103519
+    "details_version": 3,
+    "shownotes_fetched": true
   },
   {
     "id": "0c5cced0-4316-4695-ba5e-f1f040201286",
@@ -1000,11 +990,11 @@
         "label": "《图书管理员"
       }
     ],
-    "details_version": 3,
-    "shownotes_fetched": true,
     "transcript_url": "https://wav.pub/feed/9f71c5d2-0e02-43d1-855c-ee32eb291062/transcripts/0c5cced0-4316-4695-ba5e-f1f040201286.vtt",
+    "audio_size": 85849763,
     "artwork_url": "https://media-one.wavpub.com/covers/9f71c5d2-0e02-43d1-855c-ee32eb291062/ep-3fb60a05cdfc0543.png?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82",
-    "audio_size": 85849763
+    "details_version": 3,
+    "shownotes_fetched": true
   },
   {
     "id": "a3dba821-b10c-46fc-ac36-b9da039d64d6",
@@ -1306,11 +1296,11 @@
         "label": "“你可以尽情谈恋爱、逃课"
       }
     ],
-    "details_version": 3,
-    "shownotes_fetched": true,
     "transcript_url": "https://wav.pub/feed/0c646248-8488-4f87-b68c-b9d91e5819f2/transcripts/a3dba821-b10c-46fc-ac36-b9da039d64d6.vtt",
+    "audio_size": 35666906,
     "artwork_url": "https://media-one.wavpub.com/covers/0c646248-8488-4f87-b68c-b9d91e5819f2/8ba191fb4ebc3b55.jpg?x-oss-process=image/resize,m_lfit,w_1400,h_1400/format,jpg/quality,q_82",
-    "audio_size": 35666906
+    "details_version": 3,
+    "shownotes_fetched": true
   },
   {
     "id": "29215202-3fcb-4951-9106-20358187120e",
@@ -1409,10 +1399,10 @@
     ],
     "ads": [],
     "notes_marks": [],
-    "details_version": 3,
-    "shownotes_fetched": true,
     "transcript_url": "https://wav.pub/feed/3407020b-ed05-4d60-8efc-dc5ed6e03272/transcripts/29215202-3fcb-4951-9106-20358187120e.vtt",
-    "audio_size": 4721607
+    "audio_size": 4721607,
+    "details_version": 3,
+    "shownotes_fetched": true
   },
   {
     "id": "05a3aafd-6e81-42b1-84aa-d048ccc48ad9",
