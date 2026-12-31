@@ -1,0 +1,89 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 5,
+      "title": "开场：一位研究叙事的宏观分析师",
+      "endTime": 128,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "主播尼蔻介绍嘉宾肖小跑——东南亚某金融机构中国区首席经济学家、播客墙裂坛主理人，另做单口播客发现叙事与科技数学类播客文理两开花。本期要聊她正在做的叙事 index 研究。"
+    },
+    {
+      "startTime": 128,
+      "title": "从席勒到相变：叙事如何影响市场",
+      "endTime": 436,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "肖小跑讲自己受罗伯特·席勒《叙事经济学》启发，转向用叙事而非结构化数据理解市场。人不是靠 DCF 做决定，而是被故事驱动。她提出叙事真正改变基本面的临界点叫「相变」，并引入索罗斯的反身性概念。"
+    },
+    {
+      "startTime": 437,
+      "title": "判断相变的三条标准与暗光纤案例",
+      "endTime": 860,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "肖小跑给出三条判断标准：物理世界是否留下痕迹、故事消失后客户是否还在、行业成本曲线是否永久下移。她用 2000 年暗光纤为例——泡沫破了但光纤留在地下，被谷歌、YouTube 白菜价买走，催生流媒体与云计算时代。她还提到要看叙事变化的密度与频率。"
+    },
+    {
+      "startTime": 861,
+      "title": "讲故事的人从不给时间线",
+      "endTime": 1150,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "尼蔻用小龙虾（个人助理）火了一年的例子引出讨论。肖小跑观察马斯克、黄仁勋的发言方式，发现他们几乎从不给明确时间线，制造出「未来已来」的感觉，而这与实际基本面分析之间存在时间差。"
+    },
+    {
+      "startTime": 1151,
+      "title": "杰文斯悖论与这一轮 AI 的结构性悖论",
+      "endTime": 1453,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "AI 大佬用杰文斯悖论论证 token 越便宜总盘子越大，但肖小跑指出他们没说兑现需要很长时间，很多公司资产负债表撑不到那天。她提出本轮 AI 的核心悖论：用软件的估值想象力，干重资产公共事业的活，资产端极度通胀、收入端极度通缩。"
+    },
+    {
+      "startTime": 1453,
+      "title": "纠偏信号：看给钱的人",
+      "endTime": 1616,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "尼蔻分享她盯 AI 泡沫的指标——大厂 capex 何时大幅下跌。肖小跑强调要看融资人条件：OpenAI 融资期限从五年缩到三年，信贷市场要么缩期限要么加五十个基点，CDS 利差扩大，这些都是前瞻指标，砍 capex 是下一步。"
+    },
+    {
+      "startTime": 1617,
+      "title": "叙事纠偏会过度，信噪比是核心工具",
+      "endTime": 1894,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "肖小跑讲叙事传导的特点：起点慢但放大速度快，纠偏时会纠得过分。她提出用信噪比对比叙事变化与真实基本面变化。她判断当前信噪比约五五分，偏乐观声音仍多，AI 行业真实的基本面出清才刚刚开始，应用端叙事还没展开。"
+    },
+    {
+      "startTime": 1894,
+      "title": "好叙事与坏叙事，以及民科现象",
+      "endTime": 2131,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "尼蔻提出叙事分好坏：capex 一直高、结果只是便宜 token，企业亏钱、用户能力没放大，未必是好叙事。肖小跑把叙事分两类——无基本面支撑的玄学式叙事（如币圈），和有基本面支撑的叙事，并引用投中网蒲凡关于「民科」的文章。"
+    },
+    {
+      "startTime": 2132,
+      "title": "信噪比坍塌与算法共振",
+      "endTime": 2305,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "肖小跑提出 AI 时代的新问题：信噪比坍塌，听谁说都有道理但谁都不能代表未来。民科观点多是问了一下 Claude 就发到网上。更麻烦的是算法共振——成百上千个交易模型用同样语料和权重，基本面没动也可能闪崩、逼空。"
+    },
+    {
+      "startTime": 2305,
+      "title": "一套可操作的叙事分析流程",
+      "endTime": 2936,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "肖小跑分享自己的方法：把研究员直觉拆成有标的、方向、时间跨度、置信度的 mechanism，包装成 belief atom（信念原子），连续追踪并可视化，像追踪传染病图谱一样观察因果机制的扩散、变异与衰减。积累三个月历史数据后可做前瞻预测并自我再训练。尼蔻把它类比为 RSI。"
+    },
+    {
+      "startTime": 2936,
+      "title": "benchmark 与二阶思维",
+      "endTime": 3216,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "两人讨论 RSI 式方法必须有经验研究员 setup benchmark，且预测与真实市场仍可能对不上，只能作辅助参考。尼蔻提出先建立对客观规律的基本框架，肖小跑称之为「螳螂捕蝉黄雀在后法」，即二阶思维，要跳出情绪范式用上帝视角看市场。"
+    },
+    {
+      "startTime": 3216,
+      "title": "2027 年展望：纠偏继续，宏大叙事与个人钱包的错配",
+      "endTime": 3660,
+      "img": "https://media-one.wavpub.com/covers/9c53a3c0-52af-47a0-bf7c-0411f183ec9e/7d3feaadd98041dc.png",
+      "summary": "肖小跑判断明年是今年的延续，AI 纠偏持续，2027 是落地年份。她指出宏大叙事关注总量均值，而个人活在边际与分配里，科技红利先流向资本，且 AI 周期与个人黄金期存在时间尺度错配。中国把就业内需提到最高位置，美股或有 5%-10% 调整但不会大规模崩溃。"
+    }
+  ]
+}
