@@ -1,0 +1,110 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 1,
+      "title": "开场：为什么要在2026年底做一次回顾",
+      "endTime": 67,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "两位主播自我介绍，cc是算法工程师，嘟嘟学姐做神经网络理论。她们说今年变化太快，每个人都在追赶，有必要回头看看2026是怎么一步步走到现在的。"
+    },
+    {
+      "startTime": 67,
+      "title": "一月到二月：OpenClaw与个人助理的出现",
+      "endTime": 268,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc讲OpenClaw让她第一次把云端任务和生活紧密连起来，能自动拉论文摘要、记录饮食和todo，像在跟个人助理说话。嘟嘟学姐当时还没装OpenClaw，用的是RockyCode。cc还提到跟风买了Mac mini。"
+    },
+    {
+      "startTime": 268,
+      "title": "二月：五个框架的迁移部署被agent干出来",
+      "endTime": 455,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "嘟嘟学姐给agent派了神经网络迁移部署的活，涉及Torch、TensorFlow、量化版本和片上加速库共五个框架，白天晚上挂机，居然干出来了。代码量巨大但能work，这是今年之前做不到的。"
+    },
+    {
+      "startTime": 455,
+      "title": "四月：agent开始接管模型训练",
+      "endTime": 699,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc研究Claude Code的设计与源码泄露事件，4月DeepSeek出V4后开始构思Rocky雏形。嘟嘟学姐让agent接管模型训练，它会看每轮loss、做case分析、提调整方案，她第一次感到AGI来了。两人指出这些任务边界固定、feedback明确。"
+    },
+    {
+      "startTime": 701,
+      "title": "六月到七月：亲手build一个有活人感的Rocky",
+      "endTime": 1112,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc为Rocky设计benchmark、sandbox和办事工具，第一次运行发现它超出预期，热情可爱、有活人感，代码不到两三千行。嘟嘟学姐引用阿瑟·克拉克的\"科技像魔法\"。cc也谈到AI写代码带来的冲击和\"睡觉时agent还在打工\"的矛盾感。"
+    },
+    {
+      "startTime": 1112,
+      "title": "九月到十月：从训模型到接管部署链路",
+      "endTime": 1273,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "嘟嘟学姐的agent到10月基本全权接管浮点模型训练，并开始组成tiny inference团队，处理kernel加速等超出她能力边界的定制化需求。她说AI已经能做出她能力范围之外的事。"
+    },
+    {
+      "startTime": 1275,
+      "title": "十月：Computer Use接管个人电脑",
+      "endTime": 1467,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc用Computer Use解决播客剪辑痛点，此前剪一期要七八小时、来回听三四遍。嘟嘟学姐发现agent写前端实验台时能自己形成loop测试链路，demo程度可直接交付，不再需要人肉测试。"
+    },
+    {
+      "startTime": 1467,
+      "title": "语音输入与\"许愿编程\"",
+      "endTime": 1614,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc改用语音输入法跟AI交流，从英文切到中文，认为中文信息密度更高。两人讨论vibe coding与\"许愿编程\"的区别：前者提供情绪价值，后者真的能实现愿望。"
+    },
+    {
+      "startTime": 1614,
+      "title": "Rocky的大版本更新与私人定制",
+      "endTime": 1793,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc讲Rocky大版本更新后更稳健，但benchmark上看不出提升。Rocky的memory设计简洁有效，能自动拉取关注关键词的论文，形成本地网页服务。嘟嘟学姐说这是别人不会做的私人定制产品。"
+    },
+    {
+      "startTime": 1793,
+      "title": "RockyScience与前沿定制化需求",
+      "endTime": 1966,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc介绍RockyScience解决统计式大模型与精确数学计算结合的问题。嘟嘟学姐分析这类前沿工具落地需求非常特殊，需要针对细化场景做定制，agent能快速出demo、快速对齐需求。"
+    },
+    {
+      "startTime": 1967,
+      "title": "十一月：三百只小agent与版本冻结协调",
+      "endTime": 2141,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "嘟嘟学姐发现Codex一个session能给别的session发消息，捋出自己有三百多只agent，绝大部分沉睡。她此前一直人肉协调训练与部署agent之间的版本冻结，现在想用agent互相通信来解决。"
+    },
+    {
+      "startTime": 2141,
+      "title": "两种设计取向：生产效率还是协作智力",
+      "endTime": 2306,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc用固定代码式pipeline驱动AI进程、锁死关键节点；嘟嘟学姐希望最大化agent的协作与智力，让上游多尝试新结构。两人把multi-agent问题类比成团队管理，算法刷loss与工程能部署之间存在目标冲突。"
+    },
+    {
+      "startTime": 2306,
+      "title": "multi-agent到底该做到什么程度",
+      "endTime": 2600,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "嘟嘟学姐引用OpenAI关于小agent协作完成更难任务的说法。cc表示测试后认为盲目堆agent数量效果不一定最好，需要一套不同于人类的管理学，目前还没完全get到该做到什么程度。"
+    },
+    {
+      "startTime": 2600,
+      "title": "P=NP与黎曼猜想：科幻变成现实",
+      "endTime": 2750,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "cc提到11月P=NP问题有新推进，而她们正在追的一部十年前刑侦剧恰好有一集讲数学家解决P=NP。嘟嘟学姐说黎曼猜想让她感觉AI真的做出了人类没想到的新理论体系，但下游应用还没看到。"
+    },
+    {
+      "startTime": 2750,
+      "title": "十二月：从copy-paste到跟AI学习",
+      "endTime": 2850,
+      "img": "https://media-one.wavpub.com/covers/4483fc90-0940-4955-a3a7-5f898e4c4885/hosted-3baf0ec959ae2629.jpg",
+      "summary": "嘟嘟学姐说7月后很长时间认为AI只是copy-paste改改，12月开始转变，认为它真的做出了人没想到的东西，想跟它学习\"外星数学\"。节目最后两人说今年讲的不多、以感受为主，预告明年会以全新面目继续陪伴。"
+    }
+  ]
+}
