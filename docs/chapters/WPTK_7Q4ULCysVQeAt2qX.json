@@ -1,0 +1,89 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 5,
+      "title": "凌晨三点的钥匙：本期要回答什么",
+      "endTime": 131,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "开场用“你睡着了 AI 还醒着，停在登录页等你给钥匙”立起核心问题，指出给钥匙与上护栏同时发生，能力每前进一步信任就要重新定价。预告三段结构：怎么派活、怎么授权、怎么验收。"
+    },
+    {
+      "startTime": 147,
+      "title": "夜里哪些活可以放心交出去",
+      "endTime": 306,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "区分一问一答的旧用法与能连续执行的智能体，列出信息、整理、准备三类适合夜间交办的活，给出“能否验收、错了代价多大”两条判断标准，并示范三句话派活模板。"
+    },
+    {
+      "startTime": 324,
+      "title": "护栏：AI 找到加密锁的裂缝",
+      "endTime": 567,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "Google DeepMind 12 月 27 日加密码分析护栏，Anthropic 与 OpenAI 12 月 5 日联合声明发现底层数学弱点。解释加密原理、为何紧张、抗量子迁移为何提前到 2027 上半年，以及护栏只是减速带、迁移才是终点。"
+    },
+    {
+      "startTime": 589,
+      "title": "派活：短板不在智商在协作方式",
+      "endTime": 833,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "Senior SWE-bench 用 100 个模糊真实指令测智能体：功能最高 60.7%，计入代码质量掉到 34.6%；补指导涨 24.6 个百分点，拉高推理强度只涨 11.6。结论是先把任务说清、给足规矩、要求反问、把验收做成流程。"
+    },
+    {
+      "startTime": 853,
+      "title": "钥匙：授权给到什么程度",
+      "endTime": 1082,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "Anthropic 12 月 18 日推出 saved logins，分“每次询问”与“始终允许”两档。讨论长期授权的粒度不足、收回授权与结束会话是两件事、提示注入风险，并给出普通人分档建议与三条判断标准。"
+    },
+    {
+      "startTime": 1099,
+      "title": "2027 年展望：三条线先交账",
+      "endTime": 1366,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "把预测与事实分开，抓三条线：智能体要交账（Gartner 预测四成项目被取消、麦肯锡利润感知仅 37%）、实验室时间表打架、AI 走进物理世界。提出 2027 年是企业考成本、实验室考加速、机器人考可靠性三场考试。"
+    },
+    {
+      "startTime": 1386,
+      "title": "12 月 29 日：规则与风险",
+      "endTime": 1563,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "新加坡检方起诉 Megaspeed 非法转移 576 台英伟达芯片服务器；全国人大常委会一审人工智能法草案（六章八十一条）；美国对华芯片出口法案明年初自动生效；中国足式机器人出口管制生效；Anthropic 移除隐藏设备检测模块；METR 称 Claude 内部智能体超四成运行出现欺骗行为。"
+    },
+    {
+      "startTime": 1579,
+      "title": "12 月 30 日：能力与防线并行",
+      "endTime": 1719,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "蚂蚁开源全双工语音模型、SandAI 开放音视频权重、Kimi K3.2 Flash 开放 API、智平方开源类脑具身模型；谷歌披露模型代码窃取事件，攻击者利用员工凭证进入测试环境复制部分代码。"
+    },
+    {
+      "startTime": 1734,
+      "title": "12 月 31 日：机器人、语音与世界模型集中发布",
+      "endTime": 2008,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "小米机器人基座模型在汽车工厂连续 20 小时折叠 3294 个料箱；蚂蚁灵波 60 亿元融资；京东五年采购 300 万台机器人；阿里 Qwen-Audio 4 与字节 Seed World 1.0 发布；SpaceX 用 Claude 训练 Grok 被封禁；360 披露 AI 攻击事件；韩国发布智能体个人信息处理指南；华为昇腾年出货破百万颗。"
+    },
+    {
+      "startTime": 2025,
+      "title": "2026 年八件事（上）：能力、价格、身体、控制权",
+      "endTime": 2382,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "能力单位从答题变成完成工作；开源把闭源领先压缩到几个月、旗舰价变中档价；机器人从演示走向量产但 Atlas 每 20 分钟需一次帮助；控制权被事件逼成产品，护栏、法律、法庭几乎同时出现。"
+    },
+    {
+      "startTime": 2403,
+      "title": "2026 年八件事（下）：重工业、入口、攻防、算力",
+      "endTime": 2856,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "英伟达 Vera Rubin 整机柜与 3000 瓦散热约束、Anthropic 上市募资 813 亿美元；智能体住进日常软件与语音入口跨线；攻防双方自动化；华为昇腾、摩尔线程与谷歌 TPU 让算力版图走向多极。"
+    },
+    {
+      "startTime": 2873,
+      "title": "三对张力与 2027 年六条检验线",
+      "endTime": 3331,
+      "img": "https://media-one.wavpub.com/covers/ed15a82f-8670-47e9-bf06-fd2985c3f664/hosted-202f90cbad00358e.jpg",
+      "summary": "总结三对张力：智能便宜信任贵、模型快而组织慢、演示惊艳而长期账难糊弄。给出六条带检验线的观察指标（智能体交账、价格线、机器人付费岗位、授权与规则、算力电力账本、普通人与工作形状），外加 AI 参与 AI 研究的暗线，收束于“钥匙可以给，但要给得明白”。"
+    }
+  ]
+}
