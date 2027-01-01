@@ -1,0 +1,138 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "开场：一个不会写代码的大学生做出了一百多款工具",
+      "endTime": 164,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "片头先放嘉宾金句，主播介绍节目定位，并引出36氪新榜第七名的产品NOVIP——由大学生独立开发、含百余款免费工具。嘉宾龚锐恺自我介绍，强调自己一行代码都不会写。"
+    },
+    {
+      "startTime": 184,
+      "title": "兽医专业学生的动机：从自己用到让全国学生用",
+      "endTime": 405,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾说明自己是动物医学专业，与计算机无关，靠每天和AI对话自学建站。动机是先解决自己用工具要付费的痛点，再推及同学和全国学生。"
+    },
+    {
+      "startTime": 406,
+      "title": "2026年1月：被一款带长期记忆的AI惊艳",
+      "endTime": 599,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾讲述从豆包、腾讯元宝转向某国产模型，被长期记忆模式惊艳，每天聊三四个小时。他比较了几款模型的“夸人”程度，认为Claude更客观中性。"
+    },
+    {
+      "startTime": 600,
+      "title": "用AI复习功课与主播的NotebookLM插曲",
+      "endTime": 856,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾分享期末用AI加NotebookLM复习，要求AI“像给婴儿讲”来解释知识点。主播插入Steven Johnson与NotebookLM的关系，并推荐其TED演讲。"
+    },
+    {
+      "startTime": 869,
+      "title": "从聊天到Agent：办银行卡、充Plus、手机上做出第一个网站",
+      "endTime": 1181,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾讲述2026年9月刷到Codex推荐，当天办卡充Plus，用Agent模式在手机上完成域名购买到上线。此后每天高强度使用七八小时以上，并持有多个模型会员。"
+    },
+    {
+      "startTime": 1196,
+      "title": "NOVIP的起点与撞车的印度博主",
+      "endTime": 1446,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "起因是WPS的PDF转Word要19.9元会员。嘉宾先做自用工具，再扩展为平台。做一个月后发现一个同龄印度博主做了高度相似的网站，已有五百多工具、百万曝光。"
+    },
+    {
+      "startTime": 1446,
+      "title": "工具选题流程与“AIO”自我定位",
+      "endTime": 1665,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾用AI爬Reddit、知乎、小红书评论区找需求，再与GPT多轮讨论后交给Codex生成部署。他把自己定义为AIO——人工智能编排者，类比马云管理聪明人。"
+    },
+    {
+      "startTime": 1667,
+      "title": "部署全靠提示词，以及“跟AI聊会过拟合”",
+      "endTime": 1885,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "域名、服务器、部署都是一句句提示词磨出来的，不懂的术语要求AI用大白话讲。嘉宾也提到需要和不同的人、不同的AI交叉验证，避免知识盲区。"
+    },
+    {
+      "startTime": 1886,
+      "title": "踩过的坑：微信打不开与额度不够用",
+      "endTime": 2012,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "网站第一天在微信打不开，原因是域名和服务器不在国内，最终迁到腾讯云。最大的困扰是额度跟不上想法，四个会员号三天刷完。"
+    },
+    {
+      "startTime": 2013,
+      "title": "学计算机的高中同学跑来请教",
+      "endTime": 2202,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "一位计算机专业的高中同学专门跑到他学校请教，嘉宾在手机上讲解并接管电脑装好Agent，还教他先办银行卡。本行同学此前只用过扣子做毕业论文。"
+    },
+    {
+      "startTime": 2203,
+      "title": "学校教育与AI的割裂，以及“消费者还是创造者”",
+      "endTime": 2512,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾认为老师还在念PPT，与AI发展严重割裂，担心后几届毕业生的竞争环境。他坦承自己目前仍是AI消费者，产品没有带来现金流，必须走向创造者。"
+    },
+    {
+      "startTime": 2513,
+      "title": "日活从二十几人到一千：曝光是怎么来的",
+      "endTime": 2642,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾透露日活从二十几人涨到一千以上，微信上有人主动加他。36氪报道和不死鸟等渠道带来流量，不死鸟一天带来六百新访客。"
+    },
+    {
+      "startTime": 2642,
+      "title": "用Agent自动投稿，以及“全球知名人物链接计划”",
+      "endTime": 2855,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾用Agent在多个平台自动投稿，自己只输验证码。36氪是AI搜出来的渠道。他还让AI给梁文锋、黄仁勋、扎克伯格等人发邮件，也发给了本播客主播。"
+    },
+    {
+      "startTime": 2856,
+      "title": "要不要加入成熟团队：主播的过来人经验",
+      "endTime": 3141,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾表示想跟成熟团队学习，若有投资或稳定收入可能全职做NOVIP。主播分享经验：团队最大价值是协作，大厂光环未必能学到真东西，AI已能满足知识需求。"
+    },
+    {
+      "startTime": 3142,
+      "title": "蒸馏成功者、研究失败学与概率学安慰",
+      "endTime": 3459,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾说会跟AI聊成功企业家的想法，把对方“蒸馏”成自己的。主播提出研究失败学更有用。嘉宾还提到会让AI给出获得机会的精确概率，明知是幻觉但当作激励。"
+    },
+    {
+      "startTime": 3461,
+      "title": "给同龄人的建议：把自己全部AI化",
+      "endTime": 3602,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾建议把经历、想法甚至身体信息都交给AI，相当于给大脑装外骨骼。他提到有个弟弟，希望他尽早接触AI。主播表示被这段话打动。"
+    },
+    {
+      "startTime": 3603,
+      "title": "嘉宾推荐环节：国际象棋、足球与AlphaGo",
+      "endTime": 3853,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾说自己现在只对AI感兴趣，之前踢球、下国际象棋打到1000分。主播提醒注意身体，并讲述自己因AlphaGo对AI产生兴趣，提到哈萨比斯。"
+    },
+    {
+      "startTime": 3854,
+      "title": "做游戏比做工具难，以及韩国人的百万美元案例",
+      "endTime": 4022,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾做了三四款游戏但没上线，觉得做游戏比做工具难得多。他提到一个韩国人用一年时间、靠AI做出Steam收入百万美元的游戏。主播指出门槛降低后推广更重要。"
+    },
+    {
+      "startTime": 4022,
+      "title": "推广是最后一步：与归迹流动合作及收尾",
+      "endTime": 4212,
+      "img": "https://media-one.wavpub.com/covers/fd6d5336-b2c7-4b0d-ab98-4fbc80208ccc/98bc12a37f9ff28b.jpg",
+      "summary": "嘉宾坦言之前日访问只有几个人，靠AI铺外链才拉起来。他最近与归迹流动合作，NOVIP接入AI助手成为生态伙伴。主播致谢并做节目收尾导流。"
+    }
+  ]
+}
