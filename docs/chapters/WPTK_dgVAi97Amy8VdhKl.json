@@ -1,0 +1,103 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 1,
+      "title": "开场：从马洛里失踪之谜到《神之山岭》",
+      "endTime": 207,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "主播介绍活动主题与嘉宾宋明蔚的身份，概述1924年马洛里与欧文珠峰失踪的悬案，以及漫画从一台疑似旧相机切入的故事起点。"
+    },
+    {
+      "startTime": 208,
+      "title": "马洛里之谜：两种证据与百年轮回",
+      "endTime": 715,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾解释马洛里登顶之谜的两种验证方式——相机与妻子照片，介绍纪录片《最狂野的梦想》复刻路线及1999年发现遗体的经过，并提到2024年欧文遗体被发现形成的百年巧合。"
+    },
+    {
+      "startTime": 716,
+      "title": "漫画背后的真实人物：森田胜与长谷川恒南",
+      "endTime": 1076,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾说明漫画还原度约六到七成，原型森田胜与长谷川恒南的真实经历，以及作者为何把森田胜的结局从大乔拉斯峰搬到珠峰。"
+    },
+    {
+      "startTime": 1076,
+      "title": "十五年后重读：虚构与真实的界限被打通",
+      "endTime": 1556,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾讲述自己从大学登山队到户外杂志编辑的十五年变化，重读漫画时被小搭档遇难那一段击中，并发现虚构与自己的非虚构写作有大量重合。"
+    },
+    {
+      "startTime": 1556,
+      "title": "谷口治郎与梦枕貘：克制画风如何成就热血故事",
+      "endTime": 2202,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾评价原著小说与漫画各自的优劣，分析谷口治郎写实克制的画风与梦枕貘宏大叙事的互补，以及两人合作的机缘。"
+    },
+    {
+      "startTime": 2202,
+      "title": "阿尔卑斯式攀登：轻装快速与公平自主",
+      "endTime": 2515,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾系统解释喜马拉雅式与阿尔卑斯式攀登的区别，用企业家坐直升机跳过营地的例子说明“公平”的含义，并解释无氧攀登的纯粹性追求。"
+    },
+    {
+      "startTime": 2515,
+      "title": "独攀的代价：冰裂缝、滑坠与爬两次",
+      "endTime": 3009,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾详述独攀者面临的三大风险，以及独自攀登时“爬两次”的体力消耗，并介绍珠峰路线与阿尔卑斯三大北壁的背景。"
+    },
+    {
+      "startTime": 3009,
+      "title": "风格比登顶更重要：登山者即艺术家",
+      "endTime": 3405,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾提出核心观点：对高水平攀登者而言风格比登顶更重要，并以毕加索作比；随后讨论商业登山的门槛与体能要求。"
+    },
+    {
+      "startTime": 3405,
+      "title": "马洛里的政治背景与“离群索居者”",
+      "endTime": 3775,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾提醒马洛里登山背后有大英帝国殖民扩张的政治动机，并借亚里士多德“离群索居者不是神灵就是野兽”解读漫画中神性与野兽性的并存。"
+    },
+    {
+      "startTime": 3775,
+      "title": "对谈收束：一本书的感召与推荐",
+      "endTime": 3948,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "主播分享看《徒手攀岩》的体验，两人分别用一句话推荐《神之山岭》，强调这本书让人进入超出自身经验的领域。"
+    },
+    {
+      "startTime": 3949,
+      "title": "观众提问：前人路线还算纯粹吗",
+      "endTime": 4439,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "观众质疑使用前人修好的路线是否还算纯粹，嘉宾解释阿尔卑斯式攀登的交替领攀、未登峰与新路线的区别，以及路线命名的意义。"
+    },
+    {
+      "startTime": 4439,
+      "title": "观众提问：登山有没有行业标准与审批",
+      "endTime": 4659,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "观众以鳌太线为例询问登山管理，嘉宾介绍国内登山许可证、体育局与林草局报备流程，以及高难度未登峰报备难获批导致的“偷登”现象。"
+    },
+    {
+      "startTime": 4659,
+      "title": "观众提问：日本登山文化为何丰厚",
+      "endTime": 5109,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾从日本阿尔卑斯山的命名、日本山岳会成立、山岳文学三大流派讲到日本大学登山社团的远征传统，并提到德国登山家正在挑战冬季无氧独攀珠峰。"
+    },
+    {
+      "startTime": 5109,
+      "title": "观众提问：中国高水平登山者是多了还是少了",
+      "endTime": 5579,
+      "img": "https://media-one.wavpub.com/covers/a08bb059-45ec-4f8a-ba47-2afbdf6e09f6/f655d7478cc460f3.jpg",
+      "summary": "嘉宾回答中国阿尔卑斯式攀登从2000年初起步，水平越来越高，心态从国家意志转向运动化；以金冰镐奖“必须活着下山”的规则说明登山界对牺牲的否定，并总结全书主题。"
+    }
+  ]
+}
