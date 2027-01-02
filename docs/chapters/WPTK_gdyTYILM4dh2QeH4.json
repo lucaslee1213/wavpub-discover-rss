@@ -1,0 +1,68 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "开场：从乌托邦承诺到「影子交通局」",
+      "endTime": 125,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "节目以网约车当年的两大承诺开场——让司机做自己的老板、让城市不再拥堵——随即指出现实复杂得多。平台已从单纯中介变成拥有上帝视角的调度中心、深谙心理学的 HR，甚至暗中接管城市交通局。"
+    },
+    {
+      "startTime": 125,
+      "title": "选择架构：为什么不告诉司机目的地",
+      "endTime": 221,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "引入行为科学的「选择架构」概念，用超市货架陈列作类比。平台不告知目的地，是为了防止司机只挑好单、让偏远和拥堵订单烂在系统里，从而保证乘客随叫随到的体验。"
+    },
+    {
+      "startTime": 221,
+      "title": "游戏化：热力图、任务系统与三个月清零",
+      "endTime": 336,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "平台用红色热力图、推送提示、quest 任务（连续十单奖 30 美元）和等级制度填补司机的心理空白。接单率要求极高、积分每三个月清零，利用损失厌恶让自由职业者比全职员工更拼命。"
+    },
+    {
+      "startTime": 337,
+      "title": "涨价留不住人：犹豫时间与取消补偿被压缩",
+      "endTime": 423,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "疫情后平台把平均时薪拉到 24 美元、涨 56%，但司机仍流失。前卡车司机因厌倦游戏而离开；Uber 把接单犹豫时间从 20 秒砍到约 5 秒，Lyft 把取消补偿从固定 5 美元改为弹性金额。"
+    },
+    {
+      "startTime": 423,
+      "title": "一口价：透明度换走了计费明细",
+      "endTime": 490,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "预付费用功能让司机提前看到收入，却取消了基础费率、里程与拥堵计费明细，只剩黑盒吐出的一口价。汽油、磨损、保险等成本实打实，风险被整体转嫁给司机。"
+    },
+    {
+      "startTime": 490,
+      "title": "司机的反击与平台的权宜让步",
+      "endTime": 628,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "86% 的司机多平台兼职，40% 每天在多个平台间切换；围绕算法出现博客、课程与预测收入 App 等微型产业链，前衍生品交易员用 Excel 记录五千多单后转做教练。平台的让步被视为供需所迫，算法黑盒并未开放。"
+    },
+    {
+      "startTime": 628,
+      "title": "数据垄断：市长蒙眼狂奔",
+      "endTime": 774,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "平台以商业机密为由拒绝向城市提供运营数据。东北大学与旧金山县交通管理局用爬虫扫描六周，测算出旧金山工作日网约车出行超 17 万辆次、占全城汽车出行 15%，且高度集中在东北部商业区。"
+    },
+    {
+      "startTime": 774,
+      "title": "网约车是输血还是抽血",
+      "endTime": 882,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "波士顿大都会区域规划委员会调查显示，40% 乘客原本会坐公交地铁，12% 原本步行或骑车。节目也承认其在交通沙漠社区和最后一公里的价值，并指出网约车抢客也反映公众对传统公交的不信任。"
+    },
+    {
+      "startTime": 882,
+      "title": "收束：权力与信息的不对称",
+      "endTime": 966,
+      "img": "https://media-one.wavpub.com/covers/5bb44d04-225f-4e31-bccf-c43258d89d92/fe4ba4861dc5cf12.jpg",
+      "summary": "对内用算法和游戏化控制司机，对外用数据垄断重写城市版图，内核都是权力与信息的不对称。节目最后把问题抛给听众：当考核软件和 KPI 弹窗出现时，你是否也成了那个想拿联机奖励的司机。"
+    }
+  ]
+}
